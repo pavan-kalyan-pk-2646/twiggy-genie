@@ -31,6 +31,7 @@ from ..services.guardrails import effective_constraints, normalise_allergens, st
 from ..tools import TOOLS
 from . import brief, nlu
 from .group import GroupPlanner, wants_group
+from .many import ManyItems, rs
 from .prompts import SYSTEM, context_note
 from .providers import ProviderError, make_provider
 from .providers.offline import OfflinePlanner
@@ -247,6 +248,7 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
     if understood and (known := _known(limits, said, taste)):
         yield "phase", _phase(trace, "check_preferences", known)
 
+    outcome: dict[str, dict] = {}  # the last result of each tool that changed something
     for round_no in range(cfg.llm_max_tool_rounds + 1):
         chunk, calls = "", []
         try:
@@ -254,9 +256,14 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
             head = next(events, None)
         except ProviderError as e:
             # Start again with the planner, but only while nothing has been said or changed in this turn.
-            changed = any(t["ok"] and t["name"] in ("add_to_cart", "preview_order", "place_order", "cancel_order") for t in trace if not t.get("phase"))
-            if isinstance(provider, OfflinePlanner) or not cfg.llm_fallback or changed or final:
+            if isinstance(provider, OfflinePlanner) or not cfg.llm_fallback or (final.strip() and not outcome):
                 raise
+            if outcome:  # something was done: say what, from the server's own answer, instead of failing
+                log.warning("the model stopped after the work was done: %s", e)
+                closing = _closing(outcome)
+                final += closing
+                yield "delta", {"text": closing}
+                break
             log.warning("falling back to the built-in planner: %s", e)
             provider, new, cards = OfflinePlanner(), [], []
             yield "reset", {}  # what the model was looking at is not what the planner will answer with
@@ -312,6 +319,9 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
             record_tool("agent", call.name, error is None, entry["error_code"], entry["ms"])
             yield "tool_end", entry
             if out is not None:
+                if call.name in ("add_to_cart", "preview_order", "place_order", "cancel_order"):
+                    outcome.pop(call.name, None)
+                    outcome[call.name] = out
                 _absorb(call.name, args, out, ctx)
                 if call.name in ("add_to_cart", "view_cart"):
                     yield "cart", out
@@ -367,6 +377,22 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
     yield "done", {"conversation_id": str(cid), "text": final, "tool_calls": sum(not t.get("phase") for t in trace), "latency_ms": round((time.perf_counter() - started) * 1000),
                    "usage": {"input_tokens": usage.input_tokens, "output_tokens": usage.output_tokens, "cost_usd": cost},
                    "provider": provider.name, "model": provider.model}
+
+
+def _closing(outcome: dict[str, dict]) -> str:
+    """The end of a reply the model could not finish, written from the last thing the server really did."""
+    name, out = list(outcome.items())[-1]
+    if name == "place_order":
+        return f"Your order **{out['code']}** is placed with {out['restaurant_name']}. Expect it in about {out['eta_minutes']} minutes. Payment and delivery are simulated."
+    if name == "cancel_order":
+        return f"Order **{out['code']}** is cancelled. Nothing was charged."
+    if name == "preview_order":
+        high = " It is above ₹2,000, so please check the bill carefully." if out["needs_high_value_approval"] else ""
+        over = " It is over your budget, so say yes only if you're happy with that." if out["needs_budget_approval"] else ""
+        return f"Here is your bill: {rs(out['cart']['totals']['total'])} from {out['cart']['restaurant_name']}.{over}{high} Do you confirm this order?"
+    if not out["items"]:
+        return "Your cart is empty now. What would you like instead?"
+    return f"Done. {ManyItems.receipt(out)}\n\nSay “place my order” to see the final bill."
 
 
 def _save(s, cid, msgs: list[dict]) -> None:

@@ -134,13 +134,24 @@ def test_a_model_over_its_limit_hands_over_to_the_planner_and_says_so(world, cus
     assert g.cart() == {"Dal Tadka": 2, "Paneer Tikka": 1} and "Added" in said and len(scripted["seen"]) == 1
 
 
-def test_no_hand_over_once_the_model_has_changed_the_cart(world, customer, scripted):
+def test_a_reply_cut_off_after_the_cart_changed_ends_with_the_real_cart(world, customer, scripted):
     c = customer()
     dish = c.get("/api/dishes", params={"q": "dal tadka"}).json()["dishes"][0]["dish_id"]
     scripted["script"] = [(200, {}, tool("add_to_cart", dish_id=dish, quantity=1)), (429, {"Retry-After": "3600"}, "daily limit")]
     r = c.post("/api/genie/chat", json={"message": "add dal tadka to my cart"}).text
-    assert "MODEL_UNAVAILABLE" in r and "usage limit" in r
+    said = next(json.loads(b.split("data: ", 1)[1])["text"] for b in r.split("\n\n") if b.startswith("event: done"))
+    total = c.get("/api/cart").json()["totals"]["total"]
+    assert "MODEL_UNAVAILABLE" not in r and "Done." in said and "Dal Tadka: 1 × ₹150" in said and f"{total:,.2f}".removesuffix(".00") in said
     assert [i["quantity"] for i in c.get("/api/cart").json()["items"]] == [1]   # added once, not again by the planner
+
+
+def test_a_bill_cut_off_by_the_limit_still_asks_for_a_yes(world, customer, scripted):
+    c = customer()
+    dish = c.get("/api/dishes", params={"q": "dal tadka"}).json()["dishes"][0]["dish_id"]
+    c.post("/api/cart/items", json={"dish_id": dish, "quantity": 1})
+    scripted["script"] = [(200, {}, tool("preview_order")), (429, {"Retry-After": "3600"}, "limit")]
+    r = c.post("/api/genie/chat", json={"message": "how much would it come to?"}).text
+    assert "Do you confirm this order?" in r and c.get("/api/orders").json() == []
 
 
 def test_the_model_reads_a_short_version_with_every_safety_fact(world, customer, scripted):

@@ -425,9 +425,11 @@ class Turn(ManyItems):
     def bundle(self, parts: list[tuple[str, int]], add: bool, skip: list[str] = ()) -> Plan:
         """Several things in one order, so one kitchen must have them all. Compares the kitchens that do, by total and rating."""
         ctx, budget, found = self.ctx, self.budget, {}
+        ctx["checking"] = True  # these searches and menus are for comparing; the reply names what matters
         for w, _ in parts[:2]:  # the first dish may be sold in many places and the second in few, so look from both sides
             r = yield from self.call("search_restaurants", query=w, limit=20)
             if not r["ok"]:
+                ctx["checking"] = False
                 return ""
             hits = {x["restaurant_id"]: x for x in r["result"]["restaurants"]}
             found = {k: x for k, x in found.items() if k in hits} or hits if found else hits
@@ -444,15 +446,17 @@ class Turn(ManyItems):
                 continue
             c = gp.bundle(m["result"]["restaurant"], wanted, budget)
             if cheapest is None or c["cheapest"] < cheapest[0]:
-                cheapest = (c["cheapest"], found[rid]["name"])
+                cheapest = (c["cheapest"], found[rid]["name"], [(min(hits, key=lambda d: d["price"]), n) for hits, n in wanted])
             if c["ok"] and (best is None or c["score"] > best[0]["score"]):
                 meal = next((d for d in sorted(menu, key=lambda d: d["price"]) if d["category"] == "Combo Meal" and all(n == 1 for _, n in parts)
                              and all(all(x.rstrip("s") in f"{d['name']} {d['description']}".lower() for x in w.split()) for w, _ in parts)), None)
                 best = (c, m["result"]["restaurant"], meal)
         names = ", ".join(w for w, _ in parts)
+        ctx["checking"] = False
         if best is None:
             if cheapest:
-                return f"{cheapest[1]} has all of that, but the lowest total is {rs(cheapest[0])}, which is over your {rs(budget)}. Shall I drop something, or would a higher budget be fine?"
+                items = "\n".join(f"- {n} × {d['name']}: {rs(d['price'] * n)}" for d, n in cheapest[2])
+                return f"{cheapest[1]} has all of that, but the lowest total is {rs(cheapest[0])} with fees and tax, which is over your {rs(budget)}:\n{items}\nTell me what to leave out, or give me a new budget, such as “{names} under ₹{int(-(-cheapest[0] // 50) * 50)}”."
             if skip:
                 return "No other open kitchen has all of that together."
             shown = self.show(self.match(ctx["options"], parts[0][0]), 3) if ctx["options"] else []

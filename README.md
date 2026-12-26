@@ -96,6 +96,7 @@ LLM_API_KEY=your-key
 # Groq. The free plan allows about 10 to 15 chat messages a day; after that the built-in planner answers and the chat says so.
 LLM_PROVIDER=openai_compatible
 LLM_MODEL=openai/gpt-oss-120b
+LLM_BACKUP_MODEL=openai/gpt-oss-20b
 LLM_BASE_URL=https://api.groq.com/openai/v1
 LLM_API_KEY=your-key
 

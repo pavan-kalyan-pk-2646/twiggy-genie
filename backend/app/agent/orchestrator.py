@@ -258,7 +258,8 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
             if isinstance(provider, OfflinePlanner) or not cfg.llm_fallback or changed or final:
                 raise
             log.warning("falling back to the built-in planner: %s", e)
-            provider, new = OfflinePlanner(), []
+            provider, new, cards = OfflinePlanner(), [], []
+            yield "reset", {}  # what the model was looking at is not what the planner will answer with
             yield "phase", _phase(trace, "model_unavailable", "the language model is busy or unreachable")
             events, head = provider.complete(system, messages, specs, state), None
         for ev in chain([head] if head else [], events):

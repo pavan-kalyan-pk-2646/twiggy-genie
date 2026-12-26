@@ -24,7 +24,7 @@ from pathlib import Path
 URL = os.environ.get("EVAL_DATABASE_URL", "postgresql://twiggy:twiggy@localhost:5432/twiggy_eval")
 if "eval" not in URL.rsplit("/", 1)[-1]:
     raise SystemExit("EVAL_DATABASE_URL must name a database containing 'eval'; its contents are erased.")
-os.environ.update(DATABASE_URL=URL, LOG_LEVEL="ERROR", SIMULATION_SPEED="20", LLM_FALLBACK="false", LLM_MAX_WAIT_SECONDS="65")
+os.environ.update(DATABASE_URL=URL, LOG_LEVEL="ERROR", SIMULATION_SPEED="20", LLM_FALLBACK="false", LLM_BACKUP_MODEL="", LLM_MAX_WAIT_SECONDS="65")
 
 from alembic import command  # noqa: E402
 from alembic.config import Config  # noqa: E402

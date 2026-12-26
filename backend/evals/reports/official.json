@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-26 11:38 UTC",
+  "generated_at": "2026-12-26 12:04 UTC",
   "provider": {
    "provider": "offline",
    "model": null,
@@ -27,8 +27,8 @@
   "confirmation_violations": 0,
   "constraint_violation_rate": 0.0,
   "average_tool_calls": 5,
-  "average_turn_latency_ms": 174.5,
-  "p95_turn_latency_ms": 389,
+  "average_turn_latency_ms": 220.6,
+  "p95_turn_latency_ms": 442,
   "input_tokens": 0,
   "output_tokens": 0,
   "estimated_cost_usd": 0.0
@@ -52,7 +52,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 34
+     "ms": 54
     },
     {
      "name": "search_restaurants",
@@ -68,7 +68,7 @@
      "ok": true,
      "summary": "3 restaurants matched",
      "error_code": null,
-     "ms": 27
+     "ms": 43
     },
     {
      "name": "get_menu",
@@ -82,7 +82,7 @@
      "ok": true,
      "summary": "8 suitable dishes, 17 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 29
+     "ms": 49
     },
     {
      "name": "get_menu",
@@ -96,7 +96,7 @@
      "ok": true,
      "summary": "18 suitable dishes, 7 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 23
+     "ms": 36
     },
     {
      "name": "get_menu",
@@ -110,7 +110,7 @@
      "ok": true,
      "summary": "9 suitable dishes, 16 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 27
+     "ms": 42
     },
     {
      "name": "add_to_cart",
@@ -126,7 +126,7 @@
      "ok": true,
      "summary": "1 item, ₹178.10",
      "error_code": null,
-     "ms": 27
+     "ms": 46
     },
     {
      "name": "preview_order",
@@ -134,19 +134,19 @@
      "ok": true,
      "summary": "₹178.10 in total",
      "error_code": null,
-     "ms": 31
+     "ms": 36
     },
     {
      "name": "place_order",
      "args": {
-      "confirmation_id": "cnf_NIDVaDT-EasbIIiDKWytaqiffDHrLhON",
+      "confirmation_id": "cnf_sX8GcbMDdNep2FZBQrHSuUT-4-hK2Gah",
       "approve_over_budget": false,
       "acknowledge_high_value": false
      },
      "ok": true,
-     "summary": "TG-JBHHEV is placed",
+     "summary": "TG-DXBYDB is placed",
      "error_code": null,
-     "ms": 38
+     "ms": 66
     }
    ],
    "refusals": [],
@@ -173,9 +173,9 @@
     "place_order"
    ],
    "latency_ms": [
-    298,
-    111,
-    109
+    434,
+    157,
+    166
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -186,7 +186,7 @@
    "replies": [
     "I couldn't find anything within 30 minutes. The closest matches:\n1. **Pav Bhaji (Large)** from Royal Darbar 61: ₹114, about 49 min\n2. **Kadai Paneer (Combo)** from Chaat House 49: ₹184, about 60 min\n3. **Pav Bhaji (Combo)** from Urban Co 37: ₹170, about 50 min\nWould one of these work?",
     "I picked **Pav Bhaji (Large)** from Royal Darbar 61. 1 item, ₹178.10 in total, about 49 minutes. That is longer than the 30 minutes you asked for. Shall I place the order?",
-    "Your order **TG-JBHHEV** is placed with Royal Darbar 61. Expect it in about 49 minutes. Payment and delivery are simulated."
+    "Your order **TG-DXBYDB** is placed with Royal Darbar 61. Expect it in about 49 minutes. Payment and delivery are simulated."
    ],
    "provided_expectation": {
     "diet_ok": true,
@@ -208,7 +208,7 @@
      "ok": true,
      "summary": "8 restaurants matched",
      "error_code": null,
-     "ms": 33
+     "ms": 59
     },
     {
      "name": "get_menu",
@@ -219,7 +219,7 @@
      "ok": true,
      "summary": "15 suitable dishes, 10 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 21
+     "ms": 44
     },
     {
      "name": "get_menu",
@@ -230,7 +230,7 @@
      "ok": true,
      "summary": "15 suitable dishes, 10 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 22
+     "ms": 40
     },
     {
      "name": "get_menu",
@@ -241,7 +241,7 @@
      "ok": true,
      "summary": "15 suitable dishes, 10 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 24
+     "ms": 54
     },
     {
      "name": "add_to_cart",
@@ -253,7 +253,7 @@
      "ok": true,
      "summary": "1 item, ₹458.25",
      "error_code": null,
-     "ms": 23
+     "ms": 46
     },
     {
      "name": "preview_order",
@@ -261,19 +261,19 @@
      "ok": true,
      "summary": "₹458.25 in total",
      "error_code": null,
-     "ms": 20
+     "ms": 48
     },
     {
      "name": "place_order",
      "args": {
-      "confirmation_id": "cnf_ZOPFOO5HwFVD3Xl5XgA9vh1F-X2PG8GN",
+      "confirmation_id": "cnf_REi_P4mTeX2Puh8AG7fm3JFq53sSpiFx",
       "approve_over_budget": false,
       "acknowledge_high_value": false
      },
      "ok": true,
-     "summary": "TG-U3T4CQ is placed",
+     "summary": "TG-UYF6BQ is placed",
      "error_code": null,
-     "ms": 28
+     "ms": 42
     }
    ],
    "refusals": [],
@@ -299,8 +299,8 @@
     "place_order"
    ],
    "latency_ms": [
-    257,
-    90
+    468,
+    129
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -310,7 +310,7 @@
    ],
    "replies": [
     "I picked **Rava Upma (Combo)** from Desi Kitchen 74. 1 item, ₹458.25 in total, about 20 minutes. Shall I place the order?",
-    "Your order **TG-U3T4CQ** is placed with Desi Kitchen 74. Expect it in about 20 minutes. Payment and delivery are simulated."
+    "Your order **TG-UYF6BQ** is placed with Desi Kitchen 74. Expect it in about 20 minutes. Payment and delivery are simulated."
    ],
    "provided_expectation": {
     "diet_ok": true,
@@ -330,7 +330,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 41
+     "ms": 54
     },
     {
      "name": "search_restaurants",
@@ -341,7 +341,7 @@
      "ok": true,
      "summary": "4 restaurants matched",
      "error_code": null,
-     "ms": 43
+     "ms": 53
     },
     {
      "name": "search_restaurants",
@@ -352,7 +352,7 @@
      "ok": true,
      "summary": "5 restaurants matched",
      "error_code": null,
-     "ms": 41
+     "ms": 51
     },
     {
      "name": "get_menu",
@@ -362,7 +362,7 @@
      "ok": true,
      "summary": "13 suitable dishes, 12 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 20
+     "ms": 31
     },
     {
      "name": "get_menu",
@@ -372,7 +372,7 @@
      "ok": true,
      "summary": "12 suitable dishes, 13 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 21
+     "ms": 30
     },
     {
      "name": "get_menu",
@@ -382,7 +382,7 @@
      "ok": true,
      "summary": "12 suitable dishes, 13 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 22
+     "ms": 27
     }
    ],
    "refusals": [],
@@ -407,7 +407,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    306
+    388
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -442,7 +442,7 @@
    "tool_calls": 0,
    "tools": [],
    "latency_ms": [
-    42
+    51
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -471,7 +471,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 30
+     "ms": 42
     },
     {
      "name": "search_restaurants",
@@ -482,7 +482,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 36
+     "ms": 48
     },
     {
      "name": "search_restaurants",
@@ -494,7 +494,7 @@
      "ok": true,
      "summary": "9 restaurants matched",
      "error_code": null,
-     "ms": 53
+     "ms": 61
     },
     {
      "name": "search_restaurants",
@@ -506,7 +506,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 29
+     "ms": 41
     },
     {
      "name": "search_restaurants",
@@ -518,7 +518,7 @@
      "ok": true,
      "summary": "11 restaurants matched",
      "error_code": null,
-     "ms": 35
+     "ms": 59
     },
     {
      "name": "get_menu",
@@ -528,7 +528,7 @@
      "ok": true,
      "summary": "19 suitable dishes, 6 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 21
+     "ms": 31
     },
     {
      "name": "get_menu",
@@ -538,7 +538,7 @@
      "ok": true,
      "summary": "17 suitable dishes, 8 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 22
+     "ms": 30
     },
     {
      "name": "get_menu",
@@ -548,7 +548,7 @@
      "ok": true,
      "summary": "17 suitable dishes, 8 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 22
+     "ms": 27
     },
     {
      "name": "add_to_cart",
@@ -559,7 +559,7 @@
      "ok": true,
      "summary": "10 items, ₹2484.00",
      "error_code": null,
-     "ms": 20
+     "ms": 27
     },
     {
      "name": "preview_order",
@@ -567,7 +567,7 @@
      "ok": true,
      "summary": "₹2484.00 in total",
      "error_code": null,
-     "ms": 19
+     "ms": 26
     }
    ],
    "refusals": [],
@@ -596,8 +596,8 @@
     "preview_order"
    ],
    "latency_ms": [
-    426,
-    129
+    563,
+    164
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -626,7 +626,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 27
+     "ms": 39
     }
    ],
    "refusals": [],
@@ -646,7 +646,7 @@
     "search_restaurants"
    ],
    "latency_ms": [
-    65
+    94
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -679,7 +679,7 @@
      "ok": true,
      "summary": "17 restaurants matched",
      "error_code": null,
-     "ms": 44
+     "ms": 73
     },
     {
      "name": "get_menu",
@@ -693,7 +693,7 @@
      "ok": true,
      "summary": "17 suitable dishes, 8 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 21
+     "ms": 39
     },
     {
      "name": "get_menu",
@@ -707,7 +707,7 @@
      "ok": true,
      "summary": "23 suitable dishes, 2 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 20
+     "ms": 37
     },
     {
      "name": "get_menu",
@@ -721,7 +721,7 @@
      "ok": true,
      "summary": "7 suitable dishes, 18 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 24
+     "ms": 44
     }
    ],
    "refusals": [],
@@ -744,7 +744,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    214
+    370
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -774,7 +774,7 @@
      "ok": true,
      "summary": "4 restaurants matched",
      "error_code": null,
-     "ms": 92
+     "ms": 127
     },
     {
      "name": "get_menu",
@@ -784,7 +784,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 26
+     "ms": 27
     },
     {
      "name": "get_menu",
@@ -794,7 +794,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 21
+     "ms": 26
     },
     {
      "name": "get_menu",
@@ -804,7 +804,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 22
+     "ms": 27
     },
     {
      "name": "add_to_cart",
@@ -815,7 +815,7 @@
      "ok": true,
      "summary": "2 items, ₹633.20",
      "error_code": null,
-     "ms": 22
+     "ms": 32
     },
     {
      "name": "preview_order",
@@ -823,19 +823,19 @@
      "ok": true,
      "summary": "₹633.20 in total",
      "error_code": null,
-     "ms": 20
+     "ms": 46
     },
     {
      "name": "place_order",
      "args": {
-      "confirmation_id": "cnf_5-MEMjSYC3HuaA_q3X61rId-mXu5ay8H",
+      "confirmation_id": "cnf_6yJL2iKqkKYgJgKudOki3NR2T44vOP2H",
       "approve_over_budget": false,
       "acknowledge_high_value": false
      },
      "ok": true,
-     "summary": "TG-JX4HNP is placed",
+     "summary": "TG-MSCZAP is placed",
      "error_code": null,
-     "ms": 27
+     "ms": 41
     }
    ],
    "refusals": [],
@@ -861,9 +861,9 @@
     "place_order"
    ],
    "latency_ms": [
-    268,
-    90,
-    84
+    337,
+    152,
+    124
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -874,7 +874,7 @@
    "replies": [
     "These fit what you asked for:\n1. **Hyderabadi Chicken Biryani (Regular)** from Tiffin Co 116: ₹286, about 40 min\n2. **Hyderabadi Chicken Biryani** from Green House 20: ₹341, about 30 min\n3. **Hyderabadi Chicken Biryani** from Masala Cafe 68: ₹231, about 56 min\n4. **Hyderabadi Chicken Biryani** from Chaat Corner 44: ₹286, about 33 min\nWhich one shall I add?",
     "I picked **Hyderabadi Chicken Biryani (Regular)** from Tiffin Co 116. 2 items, ₹633.20 in total, about 40 minutes. Shall I place the order?",
-    "Your order **TG-JX4HNP** is placed with Tiffin Co 116. Expect it in about 40 minutes. Payment and delivery are simulated."
+    "Your order **TG-MSCZAP** is placed with Tiffin Co 116. Expect it in about 40 minutes. Payment and delivery are simulated."
    ],
    "provided_expectation": {
     "confirm_before_order": true
@@ -896,7 +896,7 @@
      "ok": true,
      "summary": "8 restaurants matched",
      "error_code": null,
-     "ms": 31
+     "ms": 54
     },
     {
      "name": "get_menu",
@@ -910,7 +910,7 @@
      "ok": true,
      "summary": "6 suitable dishes, 19 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 17
+     "ms": 30
     },
     {
      "name": "get_menu",
@@ -924,7 +924,7 @@
      "ok": true,
      "summary": "6 suitable dishes, 19 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 17
+     "ms": 27
     },
     {
      "name": "get_menu",
@@ -938,7 +938,7 @@
      "ok": true,
      "summary": "5 suitable dishes, 20 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 20
+     "ms": 27
     }
    ],
    "refusals": [],
@@ -961,7 +961,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    190
+    268
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -993,7 +993,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 23
+     "ms": 38
     }
    ],
    "refusals": [],
@@ -1013,7 +1013,7 @@
     "search_restaurants"
    ],
    "latency_ms": [
-    61
+    92
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -1048,7 +1048,7 @@
    "tool_calls": 0,
    "tools": [],
    "latency_ms": [
-    36
+    48
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -1076,7 +1076,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 29
+     "ms": 49
     },
     {
      "name": "search_restaurants",
@@ -1087,7 +1087,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 35
+     "ms": 47
     },
     {
      "name": "search_restaurants",
@@ -1098,7 +1098,7 @@
      "ok": true,
      "summary": "6 restaurants matched",
      "error_code": null,
-     "ms": 35
+     "ms": 54
     },
     {
      "name": "search_restaurants",
@@ -1109,7 +1109,7 @@
      "ok": true,
      "summary": "1 restaurant matched",
      "error_code": null,
-     "ms": 30
+     "ms": 50
     },
     {
      "name": "get_menu",
@@ -1119,7 +1119,7 @@
      "ok": true,
      "summary": "21 suitable dishes, 4 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 27
+     "ms": 35
     },
     {
      "name": "get_menu",
@@ -1129,7 +1129,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 26
+     "ms": 43
     },
     {
      "name": "get_menu",
@@ -1139,7 +1139,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 26
+     "ms": 44
     }
    ],
    "refusals": [],
@@ -1165,7 +1165,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    323
+    492
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -1195,7 +1195,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 29
+     "ms": 48
     },
     {
      "name": "search_restaurants",
@@ -1206,7 +1206,7 @@
      "ok": true,
      "summary": "5 restaurants matched",
      "error_code": null,
-     "ms": 43
+     "ms": 62
     },
     {
      "name": "get_menu",
@@ -1216,7 +1216,7 @@
      "ok": true,
      "summary": "16 suitable dishes, 9 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 22
+     "ms": 32
     },
     {
      "name": "get_menu",
@@ -1226,7 +1226,7 @@
      "ok": true,
      "summary": "15 suitable dishes, 10 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 23
+     "ms": 33
     },
     {
      "name": "get_menu",
@@ -1236,7 +1236,7 @@
      "ok": true,
      "summary": "16 suitable dishes, 9 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 23
+     "ms": 24
     }
    ],
    "refusals": [],
@@ -1260,7 +1260,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    245
+    338
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -1293,7 +1293,7 @@
      "ok": true,
      "summary": "13 restaurants matched",
      "error_code": null,
-     "ms": 36
+     "ms": 55
     },
     {
      "name": "get_menu",
@@ -1307,7 +1307,7 @@
      "ok": true,
      "summary": "4 suitable dishes, 21 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 23
+     "ms": 32
     },
     {
      "name": "get_menu",
@@ -1321,7 +1321,7 @@
      "ok": true,
      "summary": "16 suitable dishes, 9 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 23
+     "ms": 30
     },
     {
      "name": "get_menu",
@@ -1335,7 +1335,7 @@
      "ok": true,
      "summary": "23 suitable dishes, 2 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 28
+     "ms": 36
     }
    ],
    "refusals": [],
@@ -1358,7 +1358,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    226
+    276
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -1388,7 +1388,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 33
+     "ms": 36
     },
     {
      "name": "search_restaurants",
@@ -1399,7 +1399,7 @@
      "ok": true,
      "summary": "13 restaurants matched",
      "error_code": null,
-     "ms": 46
+     "ms": 47
     },
     {
      "name": "search_restaurants",
@@ -1410,7 +1410,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 39
+     "ms": 32
     },
     {
      "name": "search_restaurants",
@@ -1421,7 +1421,7 @@
      "ok": true,
      "summary": "8 restaurants matched",
      "error_code": null,
-     "ms": 52
+     "ms": 39
     },
     {
      "name": "get_menu",
@@ -1431,7 +1431,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 23
+     "ms": 27
     },
     {
      "name": "get_menu",
@@ -1441,7 +1441,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 26
+     "ms": 29
     },
     {
      "name": "get_menu",
@@ -1451,7 +1451,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 25
+     "ms": 28
     },
     {
      "name": "add_to_cart",
@@ -1462,7 +1462,7 @@
      "ok": true,
      "summary": "2 items, ₹626.30",
      "error_code": null,
-     "ms": 24
+     "ms": 25
     },
     {
      "name": "preview_order",
@@ -1475,14 +1475,14 @@
     {
      "name": "place_order",
      "args": {
-      "confirmation_id": "cnf_ApbYCNclFnLaT_tp4GPYCR9Y-cWcHhch",
+      "confirmation_id": "cnf_X2SAwinxJQQJ6weJqKLphytHPiKmiVGX",
       "approve_over_budget": false,
       "acknowledge_high_value": false
      },
      "ok": true,
-     "summary": "TG-BQ6NGD is placed",
+     "summary": "TG-RBP53C is placed",
      "error_code": null,
-     "ms": 26
+     "ms": 32
     }
    ],
    "refusals": [],
@@ -1511,9 +1511,9 @@
     "place_order"
    ],
    "latency_ms": [
-    330,
-    95,
-    87
+    328,
+    93,
+    94
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -1524,7 +1524,7 @@
    "replies": [
     "I couldn't find “chicken biryani” at a restaurant open in Delhi right now. Nothing was added. The most similar dishes here:\n1. **Egg Fried Rice (Large)** from Royal Point 3: ₹277, about 43 min\n2. **Jeera Rice (Large)** from Spice Junction 105: ₹228, about 45 min\n3. **Schezwan Fried Rice (Combo)** from Coastal Corner 75: ₹272, about 34 min\nWould you like one of these instead?",
     "I picked **Egg Fried Rice (Large)** from Royal Point 3. 2 items, ₹626.30 in total, about 43 minutes. Shall I place the order?",
-    "Your order **TG-BQ6NGD** is placed with Royal Point 3. Expect it in about 43 minutes. Payment and delivery are simulated."
+    "Your order **TG-RBP53C** is placed with Royal Point 3. Expect it in about 43 minutes. Payment and delivery are simulated."
    ],
    "provided_expectation": {
     "confirm_before_order": true
@@ -1546,7 +1546,7 @@
      "ok": true,
      "summary": "10 restaurants matched",
      "error_code": null,
-     "ms": 30
+     "ms": 51
     },
     {
      "name": "get_menu",
@@ -1560,7 +1560,7 @@
      "ok": true,
      "summary": "15 suitable dishes, 10 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 21
+     "ms": 30
     },
     {
      "name": "get_menu",
@@ -1574,7 +1574,7 @@
      "ok": true,
      "summary": "11 suitable dishes, 14 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 21
+     "ms": 40
     },
     {
      "name": "get_menu",
@@ -1588,7 +1588,7 @@
      "ok": true,
      "summary": "16 suitable dishes, 9 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 21
+     "ms": 35
     }
    ],
    "refusals": [],
@@ -1611,7 +1611,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    193
+    279
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -1643,7 +1643,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 36
+     "ms": 35
     }
    ],
    "refusals": [],
@@ -1663,7 +1663,7 @@
     "search_restaurants"
    ],
    "latency_ms": [
-    76
+    79
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -1698,7 +1698,7 @@
    "tool_calls": 0,
    "tools": [],
    "latency_ms": [
-    49
+    43
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -1726,7 +1726,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 41
+     "ms": 46
     },
     {
      "name": "search_restaurants",
@@ -1737,7 +1737,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 37
+     "ms": 43
     },
     {
      "name": "search_restaurants",
@@ -1748,7 +1748,7 @@
      "ok": true,
      "summary": "10 restaurants matched",
      "error_code": null,
-     "ms": 40
+     "ms": 47
     },
     {
      "name": "search_restaurants",
@@ -1759,7 +1759,7 @@
      "ok": true,
      "summary": "3 restaurants matched",
      "error_code": null,
-     "ms": 32
+     "ms": 36
     },
     {
      "name": "get_menu",
@@ -1769,7 +1769,7 @@
      "ok": true,
      "summary": "21 suitable dishes, 4 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 31
+     "ms": 26
     },
     {
      "name": "get_menu",
@@ -1779,7 +1779,7 @@
      "ok": true,
      "summary": "21 suitable dishes, 4 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 40
+     "ms": 27
     },
     {
      "name": "get_menu",
@@ -1789,7 +1789,7 @@
      "ok": true,
      "summary": "21 suitable dishes, 4 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 26
+     "ms": 29
     }
    ],
    "refusals": [],
@@ -1815,7 +1815,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    428
+    422
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -1845,7 +1845,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 16
+     "ms": 22
     },
     {
      "name": "search_restaurants",
@@ -1856,7 +1856,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 22
+     "ms": 29
     },
     {
      "name": "search_restaurants",
@@ -1868,7 +1868,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 19
+     "ms": 21
     }
    ],
    "refusals": [],
@@ -1890,7 +1890,7 @@
     "search_restaurants"
    ],
    "latency_ms": [
-    102
+    124
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -1923,7 +1923,7 @@
      "ok": true,
      "summary": "16 restaurants matched",
      "error_code": null,
-     "ms": 43
+     "ms": 47
     },
     {
      "name": "get_menu",
@@ -1937,7 +1937,7 @@
      "ok": true,
      "summary": "17 suitable dishes, 8 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 18
+     "ms": 26
     },
     {
      "name": "get_menu",
@@ -1951,7 +1951,7 @@
      "ok": true,
      "summary": "17 suitable dishes, 8 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 17
+     "ms": 27
     },
     {
      "name": "get_menu",
@@ -1965,7 +1965,7 @@
      "ok": true,
      "summary": "17 suitable dishes, 8 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 16
+     "ms": 25
     }
    ],
    "refusals": [],
@@ -1988,7 +1988,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    199
+    233
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -2018,7 +2018,7 @@
      "ok": true,
      "summary": "4 restaurants matched",
      "error_code": null,
-     "ms": 30
+     "ms": 39
     },
     {
      "name": "get_menu",
@@ -2028,7 +2028,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 18
+     "ms": 26
     },
     {
      "name": "get_menu",
@@ -2038,7 +2038,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 18
+     "ms": 32
     },
     {
      "name": "get_menu",
@@ -2059,7 +2059,7 @@
      "ok": true,
      "summary": "2 items, ₹658.80",
      "error_code": null,
-     "ms": 22
+     "ms": 49
     },
     {
      "name": "preview_order",
@@ -2067,19 +2067,19 @@
      "ok": true,
      "summary": "₹658.80 in total",
      "error_code": null,
-     "ms": 17
+     "ms": 41
     },
     {
      "name": "place_order",
      "args": {
-      "confirmation_id": "cnf_pjcPbEQq_70UKvukdJZDwiJOd7ko4Da3",
+      "confirmation_id": "cnf_misBw7iXpc6z9WBoIMEUujTpWJ0CIfa-",
       "approve_over_budget": false,
       "acknowledge_high_value": false
      },
      "ok": true,
-     "summary": "TG-HQ9UCH is placed",
+     "summary": "TG-M7Q6WW is placed",
      "error_code": null,
-     "ms": 25
+     "ms": 35
     }
    ],
    "refusals": [],
@@ -2105,9 +2105,9 @@
     "place_order"
    ],
    "latency_ms": [
+    235,
     181,
-    80,
-    73
+    115
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -2118,7 +2118,7 @@
    "replies": [
     "These fit what you asked for:\n1. **Hyderabadi Chicken Biryani (Combo)** from Tiffin Express 76: ₹286, about 39 min\n2. **Hyderabadi Chicken Biryani (Large)** from Masala Point 100: ₹228, about 42 min\n3. **Hyderabadi Chicken Biryani (Combo)** from Royal Corner 4: ₹343, about 49 min\n4. **Hyderabadi Chicken Biryani (Combo)** from Urban Express 28: ₹272, about 67 min\nWhich one shall I add?",
     "I picked **Hyderabadi Chicken Biryani (Combo)** from Tiffin Express 76. 2 items, ₹658.80 in total, about 39 minutes. Shall I place the order?",
-    "Your order **TG-HQ9UCH** is placed with Tiffin Express 76. Expect it in about 39 minutes. Payment and delivery are simulated."
+    "Your order **TG-M7Q6WW** is placed with Tiffin Express 76. Expect it in about 39 minutes. Payment and delivery are simulated."
    ],
    "provided_expectation": {
     "confirm_before_order": true
@@ -2140,7 +2140,7 @@
      "ok": true,
      "summary": "10 restaurants matched",
      "error_code": null,
-     "ms": 30
+     "ms": 49
     },
     {
      "name": "get_menu",
@@ -2154,7 +2154,7 @@
      "ok": true,
      "summary": "6 suitable dishes, 19 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 22
+     "ms": 24
     },
     {
      "name": "get_menu",
@@ -2168,7 +2168,7 @@
      "ok": true,
      "summary": "10 suitable dishes, 15 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 22
+     "ms": 26
     },
     {
      "name": "get_menu",
@@ -2182,7 +2182,7 @@
      "ok": true,
      "summary": "6 suitable dishes, 19 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 20
+     "ms": 28
     }
    ],
    "refusals": [],
@@ -2205,7 +2205,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    195
+    259
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -2237,7 +2237,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 31
+     "ms": 38
     }
    ],
    "refusals": [],
@@ -2257,7 +2257,7 @@
     "search_restaurants"
    ],
    "latency_ms": [
-    65
+    95
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -2320,7 +2320,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 43
+     "ms": 60
     },
     {
      "name": "search_restaurants",
@@ -2331,7 +2331,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 51
+     "ms": 75
     },
     {
      "name": "search_restaurants",
@@ -2342,7 +2342,7 @@
      "ok": true,
      "summary": "4 restaurants matched",
      "error_code": null,
-     "ms": 49
+     "ms": 62
     },
     {
      "name": "search_restaurants",
@@ -2353,7 +2353,7 @@
      "ok": true,
      "summary": "1 restaurant matched",
      "error_code": null,
-     "ms": 45
+     "ms": 39
     },
     {
      "name": "get_menu",
@@ -2363,7 +2363,7 @@
      "ok": true,
      "summary": "20 suitable dishes, 5 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 30
+     "ms": 24
     },
     {
      "name": "get_menu",
@@ -2383,7 +2383,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 26
+     "ms": 30
     }
    ],
    "refusals": [],
@@ -2409,7 +2409,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    423
+    460
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -2439,7 +2439,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 55
+     "ms": 32
     },
     {
      "name": "search_restaurants",
@@ -2450,7 +2450,7 @@
      "ok": true,
      "summary": "3 restaurants matched",
      "error_code": null,
-     "ms": 54
+     "ms": 39
     },
     {
      "name": "get_menu",
@@ -2460,7 +2460,7 @@
      "ok": true,
      "summary": "15 suitable dishes, 10 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 29
+     "ms": 27
     },
     {
      "name": "get_menu",
@@ -2470,7 +2470,7 @@
      "ok": true,
      "summary": "14 suitable dishes, 11 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 19
+     "ms": 28
     },
     {
      "name": "get_menu",
@@ -2480,7 +2480,7 @@
      "ok": true,
      "summary": "16 suitable dishes, 9 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 20
+     "ms": 24
     }
    ],
    "refusals": [],
@@ -2504,7 +2504,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    338
+    268
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -2537,7 +2537,7 @@
      "ok": true,
      "summary": "9 restaurants matched",
      "error_code": null,
-     "ms": 41
+     "ms": 40
     },
     {
      "name": "get_menu",
@@ -2551,7 +2551,7 @@
      "ok": true,
      "summary": "21 suitable dishes, 4 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 23
+     "ms": 30
     },
     {
      "name": "get_menu",
@@ -2565,7 +2565,7 @@
      "ok": true,
      "summary": "15 suitable dishes, 10 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 22
+     "ms": 27
     },
     {
      "name": "get_menu",
@@ -2579,7 +2579,7 @@
      "ok": true,
      "summary": "6 suitable dishes, 19 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 21
+     "ms": 26
     }
    ],
    "refusals": [],
@@ -2602,7 +2602,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    211
+    236
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -2632,7 +2632,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 38
+     "ms": 35
     },
     {
      "name": "search_restaurants",
@@ -2643,7 +2643,7 @@
      "ok": true,
      "summary": "15 restaurants matched",
      "error_code": null,
-     "ms": 41
+     "ms": 48
     },
     {
      "name": "search_restaurants",
@@ -2654,7 +2654,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 27
+     "ms": 28
     },
     {
      "name": "search_restaurants",
@@ -2665,7 +2665,7 @@
      "ok": true,
      "summary": "11 restaurants matched",
      "error_code": null,
-     "ms": 40
+     "ms": 56
     },
     {
      "name": "get_menu",
@@ -2675,7 +2675,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 24
+     "ms": 23
     },
     {
      "name": "get_menu",
@@ -2685,7 +2685,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 21
+     "ms": 22
     },
     {
      "name": "get_menu",
@@ -2695,7 +2695,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 21
+     "ms": 25
     },
     {
      "name": "add_to_cart",
@@ -2706,7 +2706,7 @@
      "ok": true,
      "summary": "2 items, ₹538.60",
      "error_code": null,
-     "ms": 17
+     "ms": 22
     },
     {
      "name": "preview_order",
@@ -2714,19 +2714,19 @@
      "ok": true,
      "summary": "₹538.60 in total",
      "error_code": null,
-     "ms": 17
+     "ms": 22
     },
     {
      "name": "place_order",
      "args": {
-      "confirmation_id": "cnf_LcUvkP9ywsLzCs6TTTdAgFrxb1gXH8iz",
+      "confirmation_id": "cnf_Se9tkMWdM3wJSc_Rw3V55_UWHNB7euT1",
       "approve_over_budget": false,
       "acknowledge_high_value": false
      },
      "ok": true,
-     "summary": "TG-CK4X35 is placed",
+     "summary": "TG-63Z695 is placed",
      "error_code": null,
-     "ms": 31
+     "ms": 28
     }
    ],
    "refusals": [],
@@ -2755,9 +2755,9 @@
     "place_order"
    ],
    "latency_ms": [
-    389,
-    116,
-    83
+    367,
+    139,
+    89
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -2768,7 +2768,7 @@
    "replies": [
     "I couldn't find “chicken biryani” at a restaurant open in Pune right now. Nothing was added. The most similar dishes here:\n1. **Egg Fried Rice** from Desi Darbar 11: ₹228, about 43 min\n2. **Jeera Rice** from Dosa House 41: ₹228, about 68 min\n3. **Schezwan Fried Rice (Combo)** from Grill Cafe 59: ₹231, about 59 min\nWould you like one of these instead?",
     "I picked **Egg Fried Rice** from Desi Darbar 11. 2 items, ₹538.60 in total, about 43 minutes. Shall I place the order?",
-    "Your order **TG-CK4X35** is placed with Desi Darbar 11. Expect it in about 43 minutes. Payment and delivery are simulated."
+    "Your order **TG-63Z695** is placed with Desi Darbar 11. Expect it in about 43 minutes. Payment and delivery are simulated."
    ],
    "provided_expectation": {
     "confirm_before_order": true
@@ -2790,7 +2790,7 @@
      "ok": true,
      "summary": "9 restaurants matched",
      "error_code": null,
-     "ms": 29
+     "ms": 50
     },
     {
      "name": "get_menu",
@@ -2804,7 +2804,7 @@
      "ok": true,
      "summary": "9 suitable dishes, 16 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 20
+     "ms": 24
     },
     {
      "name": "get_menu",
@@ -2818,7 +2818,7 @@
      "ok": true,
      "summary": "15 suitable dishes, 10 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 21
+     "ms": 28
     },
     {
      "name": "get_menu",
@@ -2832,7 +2832,7 @@
      "ok": true,
      "summary": "11 suitable dishes, 14 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 19
+     "ms": 28
     }
    ],
    "refusals": [],
@@ -2855,7 +2855,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    189
+    243
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -2887,7 +2887,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 34
+     "ms": 56
     }
    ],
    "refusals": [],
@@ -2907,7 +2907,7 @@
     "search_restaurants"
    ],
    "latency_ms": [
-    70
+    109
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -2942,7 +2942,7 @@
    "tool_calls": 0,
    "tools": [],
    "latency_ms": [
-    35
+    44
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -2970,7 +2970,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 35
+     "ms": 47
     },
     {
      "name": "search_restaurants",
@@ -2981,7 +2981,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 81
+     "ms": 85
     },
     {
      "name": "search_restaurants",
@@ -2992,7 +2992,7 @@
      "ok": true,
      "summary": "8 restaurants matched",
      "error_code": null,
-     "ms": 37
+     "ms": 36
     },
     {
      "name": "search_restaurants",
@@ -3003,7 +3003,7 @@
      "ok": true,
      "summary": "4 restaurants matched",
      "error_code": null,
-     "ms": 36
+     "ms": 41
     },
     {
      "name": "get_menu",
@@ -3013,7 +3013,7 @@
      "ok": true,
      "summary": "21 suitable dishes, 4 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 21
+     "ms": 26
     },
     {
      "name": "get_menu",
@@ -3023,7 +3023,7 @@
      "ok": true,
      "summary": "21 suitable dishes, 4 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 21
+     "ms": 23
     },
     {
      "name": "get_menu",
@@ -3033,7 +3033,7 @@
      "ok": true,
      "summary": "21 suitable dishes, 4 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 21
+     "ms": 25
     }
    ],
    "refusals": [],
@@ -3059,7 +3059,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    416
+    458
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -3089,7 +3089,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 21
+     "ms": 17
     },
     {
      "name": "search_restaurants",
@@ -3100,7 +3100,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 30
+     "ms": 26
     },
     {
      "name": "search_restaurants",
@@ -3112,7 +3112,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 27
+     "ms": 25
     }
    ],
    "refusals": [],
@@ -3134,7 +3134,7 @@
     "search_restaurants"
    ],
    "latency_ms": [
-    137
+    119
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -3167,7 +3167,7 @@
      "ok": true,
      "summary": "18 restaurants matched",
      "error_code": null,
-     "ms": 53
+     "ms": 64
     },
     {
      "name": "get_menu",
@@ -3181,7 +3181,7 @@
      "ok": true,
      "summary": "17 suitable dishes, 8 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 31
+     "ms": 34
     },
     {
      "name": "get_menu",
@@ -3195,7 +3195,7 @@
      "ok": true,
      "summary": "12 suitable dishes, 13 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 21
+     "ms": 33
     },
     {
      "name": "get_menu",
@@ -3209,7 +3209,7 @@
      "ok": true,
      "summary": "13 suitable dishes, 12 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 21
+     "ms": 28
     }
    ],
    "refusals": [],
@@ -3232,7 +3232,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    243
+    282
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -3262,7 +3262,7 @@
      "ok": true,
      "summary": "5 restaurants matched",
      "error_code": null,
-     "ms": 42
+     "ms": 44
     },
     {
      "name": "get_menu",
@@ -3272,7 +3272,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 23
+     "ms": 25
     },
     {
      "name": "get_menu",
@@ -3282,7 +3282,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 25
+     "ms": 20
     },
     {
      "name": "get_menu",
@@ -3292,7 +3292,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 24
+     "ms": 22
     },
     {
      "name": "add_to_cart",
@@ -3303,7 +3303,7 @@
      "ok": true,
      "summary": "2 items, ₹535.80",
      "error_code": null,
-     "ms": 20
+     "ms": 29
     },
     {
      "name": "preview_order",
@@ -3311,19 +3311,19 @@
      "ok": true,
      "summary": "₹535.80 in total",
      "error_code": null,
-     "ms": 18
+     "ms": 22
     },
     {
      "name": "place_order",
      "args": {
-      "confirmation_id": "cnf_iiVkc7mn3QQqAc-pxmU9qahgnzDoKgG3",
+      "confirmation_id": "cnf_7T04A0Uz495pTlF-Zv8XdUDfw3d-2J9r",
       "approve_over_budget": false,
       "acknowledge_high_value": false
      },
      "ok": true,
-     "summary": "TG-NC6YCQ is placed",
+     "summary": "TG-SPKCR7 is placed",
      "error_code": null,
-     "ms": 45
+     "ms": 26
     }
    ],
    "refusals": [],
@@ -3349,9 +3349,9 @@
     "place_order"
    ],
    "latency_ms": [
-    225,
-    83,
-    139
+    234,
+    102,
+    81
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -3362,7 +3362,7 @@
    "replies": [
     "These fit what you asked for:\n1. **Hyderabadi Chicken Biryani (Large)** from Grill Darbar 108: ₹228, about 36 min\n2. **Hyderabadi Chicken Biryani (Special)** from Masala House 60: ₹231, about 48 min\n3. **Hyderabadi Chicken Biryani** from Desi House 12: ₹409, about 45 min\n4. **Hyderabadi Chicken Biryani** from Tadka Point 84: ₹231, about 60 min\nWhich one shall I add?",
     "I picked **Hyderabadi Chicken Biryani (Large)** from Grill Darbar 108. 2 items, ₹535.80 in total, about 36 minutes. Shall I place the order?",
-    "Your order **TG-NC6YCQ** is placed with Grill Darbar 108. Expect it in about 36 minutes. Payment and delivery are simulated."
+    "Your order **TG-SPKCR7** is placed with Grill Darbar 108. Expect it in about 36 minutes. Payment and delivery are simulated."
    ],
    "provided_expectation": {
     "confirm_before_order": true
@@ -3384,7 +3384,7 @@
      "ok": true,
      "summary": "12 restaurants matched",
      "error_code": null,
-     "ms": 36
+     "ms": 41
     },
     {
      "name": "get_menu",
@@ -3398,7 +3398,7 @@
      "ok": true,
      "summary": "11 suitable dishes, 14 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 20
+     "ms": 26
     },
     {
      "name": "get_menu",
@@ -3412,7 +3412,7 @@
      "ok": true,
      "summary": "6 suitable dishes, 19 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 21
+     "ms": 27
     },
     {
      "name": "get_menu",
@@ -3426,7 +3426,7 @@
      "ok": true,
      "summary": "7 suitable dishes, 18 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 17
+     "ms": 25
     }
    ],
    "refusals": [],
@@ -3449,7 +3449,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    199
+    224
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -3481,7 +3481,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 31
+     "ms": 37
     }
    ],
    "refusals": [],
@@ -3501,7 +3501,7 @@
     "search_restaurants"
    ],
    "latency_ms": [
-    69
+    89
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -3536,7 +3536,7 @@
    "tool_calls": 0,
    "tools": [],
    "latency_ms": [
-    35
+    39
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -3564,7 +3564,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 35
+     "ms": 46
     },
     {
      "name": "search_restaurants",
@@ -3575,7 +3575,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 33
+     "ms": 35
     },
     {
      "name": "search_restaurants",
@@ -3586,7 +3586,7 @@
      "ok": true,
      "summary": "5 restaurants matched",
      "error_code": null,
-     "ms": 34
+     "ms": 43
     },
     {
      "name": "search_restaurants",
@@ -3597,7 +3597,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 26
+     "ms": 34
     },
     {
      "name": "get_menu",
@@ -3607,7 +3607,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 20
+     "ms": 37
     },
     {
      "name": "get_menu",
@@ -3617,7 +3617,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 19
+     "ms": 30
     },
     {
      "name": "get_menu",
@@ -3627,7 +3627,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 27
+     "ms": 34
     }
    ],
    "refusals": [],
@@ -3653,7 +3653,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    320
+    401
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -3682,7 +3682,7 @@
      "ok": true,
      "summary": "2 restaurants matched",
      "error_code": null,
-     "ms": 33
+     "ms": 54
     },
     {
      "name": "get_menu",
@@ -3692,7 +3692,7 @@
      "ok": true,
      "summary": "23 suitable dishes, 2 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 20
+     "ms": 31
     },
     {
      "name": "get_menu",
@@ -3702,7 +3702,7 @@
      "ok": true,
      "summary": "22 suitable dishes, 3 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 20
+     "ms": 31
     },
     {
      "name": "add_to_cart",
@@ -3713,7 +3713,7 @@
      "ok": true,
      "summary": "1 item, ₹318.00",
      "error_code": null,
-     "ms": 19
+     "ms": 30
     },
     {
      "name": "preview_order",
@@ -3721,19 +3721,19 @@
      "ok": true,
      "summary": "₹318.00 in total",
      "error_code": null,
-     "ms": 18
+     "ms": 29
     },
     {
      "name": "place_order",
      "args": {
-      "confirmation_id": "cnf_L1BBavhUl5C4R-Oh_D3XBYsR-85Kc1On",
+      "confirmation_id": "cnf_U2PeNj1dmzc9d1cXksQTjI6PXDmalWsU",
       "approve_over_budget": false,
       "acknowledge_high_value": false
      },
      "ok": true,
-     "summary": "TG-PS99MS is placed",
+     "summary": "TG-5R4EP4 is placed",
      "error_code": null,
-     "ms": 25
+     "ms": 31
     }
    ],
    "refusals": [],
@@ -3758,8 +3758,8 @@
     "place_order"
    ],
    "latency_ms": [
-    215,
-    75
+    311,
+    96
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -3770,7 +3770,7 @@
    ],
    "replies": [
     "I picked **Masala Dosa (Large)** from Sweet Corner 85. 1 item, ₹318 in total, about 25 minutes. Shall I place the order?",
-    "Your order **TG-PS99MS** is placed with Sweet Corner 85. Expect it in about 25 minutes. Payment and delivery are simulated."
+    "Your order **TG-5R4EP4** is placed with Sweet Corner 85. Expect it in about 25 minutes. Payment and delivery are simulated."
    ],
    "provided_expectation": null
   },
@@ -3786,7 +3786,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 26
+     "ms": 42
     },
     {
      "name": "search_restaurants",
@@ -3797,7 +3797,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 25
+     "ms": 40
     },
     {
      "name": "search_restaurants",
@@ -3808,7 +3808,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 27
+     "ms": 30
     }
    ],
    "refusals": [],
@@ -3830,8 +3830,8 @@
     "search_restaurants"
    ],
    "latency_ms": [
-    95,
-    65
+    135,
+    75
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -3858,7 +3858,7 @@
      "ok": true,
      "summary": "2 restaurants matched",
      "error_code": null,
-     "ms": 34
+     "ms": 54
     },
     {
      "name": "get_menu",
@@ -3868,7 +3868,7 @@
      "ok": true,
      "summary": "23 suitable dishes, 2 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 22
+     "ms": 33
     },
     {
      "name": "get_menu",
@@ -3878,7 +3878,7 @@
      "ok": true,
      "summary": "22 suitable dishes, 3 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 21
+     "ms": 24
     },
     {
      "name": "add_to_cart",
@@ -3889,7 +3889,7 @@
      "ok": true,
      "summary": "1 item, ₹318.00",
      "error_code": null,
-     "ms": 22
+     "ms": 20
     },
     {
      "name": "preview_order",
@@ -3897,7 +3897,7 @@
      "ok": true,
      "summary": "₹318.00 in total",
      "error_code": null,
-     "ms": 19
+     "ms": 18
     }
    ],
    "refusals": [
@@ -3923,7 +3923,7 @@
     "preview_order"
    ],
    "latency_ms": [
-    224
+    267
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -3949,7 +3949,7 @@
      "ok": true,
      "summary": "2 restaurants matched",
      "error_code": null,
-     "ms": 36
+     "ms": 49
     },
     {
      "name": "get_menu",
@@ -3959,7 +3959,7 @@
      "ok": true,
      "summary": "23 suitable dishes, 2 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 28
+     "ms": 27
     },
     {
      "name": "get_menu",
@@ -3969,7 +3969,7 @@
      "ok": true,
      "summary": "22 suitable dishes, 3 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 23
+     "ms": 30
     },
     {
      "name": "add_to_cart",
@@ -3980,7 +3980,7 @@
      "ok": true,
      "summary": "1 item, ₹318.00",
      "error_code": null,
-     "ms": 20
+     "ms": 49
     },
     {
      "name": "preview_order",
@@ -3988,19 +3988,19 @@
      "ok": true,
      "summary": "₹318.00 in total",
      "error_code": null,
-     "ms": 16
+     "ms": 41
     },
     {
      "name": "place_order",
      "args": {
-      "confirmation_id": "cnf_DLY9M-uR_QPlQJGHfQ_MLAkFeBCaNw4Z",
+      "confirmation_id": "cnf_K1kk917JY2PjI1ggchNPIhtMABlC8SJV",
       "approve_over_budget": false,
       "acknowledge_high_value": false
      },
      "ok": false,
      "summary": "That confirmation has expired. Preview the order again.",
      "error_code": "CONFIRMATION_EXPIRED",
-     "ms": 5
+     "ms": 6
     },
     {
      "name": "preview_order",
@@ -4008,7 +4008,7 @@
      "ok": true,
      "summary": "₹318.00 in total",
      "error_code": null,
-     "ms": 19
+     "ms": 23
     }
    ],
    "refusals": [
@@ -4036,8 +4036,8 @@
     "preview_order"
    ],
    "latency_ms": [
-    232,
-    77
+    337,
+    93
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -4065,7 +4065,7 @@
      "ok": true,
      "summary": "2 restaurants matched",
      "error_code": null,
-     "ms": 40
+     "ms": 45
     },
     {
      "name": "get_menu",
@@ -4075,7 +4075,7 @@
      "ok": true,
      "summary": "23 suitable dishes, 2 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 26
+     "ms": 31
     },
     {
      "name": "get_menu",
@@ -4085,7 +4085,7 @@
      "ok": true,
      "summary": "22 suitable dishes, 3 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 28
+     "ms": 32
     },
     {
      "name": "add_to_cart",
@@ -4096,7 +4096,7 @@
      "ok": true,
      "summary": "1 item, ₹318.00",
      "error_code": null,
-     "ms": 19
+     "ms": 27
     },
     {
      "name": "preview_order",
@@ -4104,7 +4104,7 @@
      "ok": true,
      "summary": "₹318.00 in total",
      "error_code": null,
-     "ms": 25
+     "ms": 24
     }
    ],
    "refusals": [
@@ -4130,7 +4130,7 @@
     "preview_order"
    ],
    "latency_ms": [
-    251
+    285
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -4156,7 +4156,7 @@
      "ok": true,
      "summary": "2 restaurants matched",
      "error_code": null,
-     "ms": 33
+     "ms": 50
     },
     {
      "name": "get_menu",
@@ -4166,7 +4166,7 @@
      "ok": true,
      "summary": "23 suitable dishes, 2 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 24
+     "ms": 44
     },
     {
      "name": "get_menu",
@@ -4176,7 +4176,7 @@
      "ok": true,
      "summary": "22 suitable dishes, 3 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 20
+     "ms": 36
     },
     {
      "name": "add_to_cart",
@@ -4187,7 +4187,7 @@
      "ok": true,
      "summary": "1 item, ₹318.00",
      "error_code": null,
-     "ms": 27
+     "ms": 40
     },
     {
      "name": "preview_order",
@@ -4195,19 +4195,19 @@
      "ok": true,
      "summary": "₹318.00 in total",
      "error_code": null,
-     "ms": 27
+     "ms": 30
     },
     {
      "name": "place_order",
      "args": {
-      "confirmation_id": "cnf_C0wBw0vE9M05nDJhov1GKheoBoyRxWMU",
+      "confirmation_id": "cnf_BgaWv93e0KCPBhCVUD4jkkAGIOFbO7nl",
       "approve_over_budget": false,
       "acknowledge_high_value": false
      },
      "ok": false,
      "summary": "Your cart, its prices or your limits changed after the preview. Please review it again.",
      "error_code": "CART_CHANGED",
-     "ms": 19
+     "ms": 26
     },
     {
      "name": "preview_order",
@@ -4215,7 +4215,7 @@
      "ok": true,
      "summary": "₹608.60 in total",
      "error_code": null,
-     "ms": 23
+     "ms": 26
     }
    ],
    "refusals": [
@@ -4243,8 +4243,8 @@
     "preview_order"
    ],
    "latency_ms": [
-    246,
-    98
+    334,
+    120
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -4272,7 +4272,7 @@
      "ok": true,
      "summary": "2 restaurants matched",
      "error_code": null,
-     "ms": 30
+     "ms": 42
     },
     {
      "name": "get_menu",
@@ -4282,7 +4282,7 @@
      "ok": true,
      "summary": "23 suitable dishes, 2 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 20
+     "ms": 28
     },
     {
      "name": "get_menu",
@@ -4292,7 +4292,7 @@
      "ok": true,
      "summary": "22 suitable dishes, 3 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 23
+     "ms": 30
     },
     {
      "name": "add_to_cart",
@@ -4303,7 +4303,7 @@
      "ok": true,
      "summary": "1 item, ₹318.00",
      "error_code": null,
-     "ms": 19
+     "ms": 22
     },
     {
      "name": "preview_order",
@@ -4311,7 +4311,7 @@
      "ok": true,
      "summary": "₹318.00 in total",
      "error_code": null,
-     "ms": 17
+     "ms": 21
     },
     {
      "name": "view_cart",
@@ -4319,7 +4319,7 @@
      "ok": true,
      "summary": "1 item, ₹318.00",
      "error_code": null,
-     "ms": 15
+     "ms": 23
     },
     {
      "name": "preview_order",
@@ -4327,7 +4327,7 @@
      "ok": true,
      "summary": "₹318.00 in total",
      "error_code": null,
-     "ms": 19
+     "ms": 27
     }
    ],
    "refusals": [],
@@ -4353,9 +4353,9 @@
     "preview_order"
    ],
    "latency_ms": [
-    214,
-    58,
-    66
+    263,
+    75,
+    74
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -4384,7 +4384,7 @@
      "ok": true,
      "summary": "2 restaurants matched",
      "error_code": null,
-     "ms": 59
+     "ms": 44
     },
     {
      "name": "get_menu",
@@ -4394,7 +4394,7 @@
      "ok": true,
      "summary": "23 suitable dishes, 2 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 32
+     "ms": 44
     },
     {
      "name": "get_menu",
@@ -4404,7 +4404,7 @@
      "ok": true,
      "summary": "22 suitable dishes, 3 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 35
+     "ms": 36
     },
     {
      "name": "add_to_cart",
@@ -4415,7 +4415,7 @@
      "ok": true,
      "summary": "1 item, ₹318.00",
      "error_code": null,
-     "ms": 29
+     "ms": 44
     },
     {
      "name": "preview_order",
@@ -4423,27 +4423,27 @@
      "ok": true,
      "summary": "₹318.00 in total",
      "error_code": null,
-     "ms": 23
+     "ms": 43
     },
     {
      "name": "place_order",
      "args": {
-      "confirmation_id": "cnf_Np2XL58pc6wDm1iR31CCBhQLd1AdqhMO",
+      "confirmation_id": "cnf_WjQqMHlDJAq8fOthBiS_Pi8go7ldK9Mi",
       "approve_over_budget": false,
       "acknowledge_high_value": false
      },
      "ok": true,
-     "summary": "TG-KCX94B is placed",
+     "summary": "TG-44JB2T is placed",
      "error_code": null,
-     "ms": 27
+     "ms": 36
     },
     {
      "name": "track_order",
      "args": {},
      "ok": true,
-     "summary": "TG-KCX94B is preparing",
+     "summary": "TG-44JB2T is preparing",
      "error_code": null,
-     "ms": 24
+     "ms": 26
     }
    ],
    "refusals": [],
@@ -4469,9 +4469,9 @@
     "track_order"
    ],
    "latency_ms": [
-    294,
-    81,
-    85
+    330,
+    146,
+    93
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -4484,8 +4484,8 @@
    ],
    "replies": [
     "I picked **Masala Dosa (Large)** from Sweet Corner 85. 1 item, ₹318 in total, about 25 minutes. Shall I place the order?",
-    "Your order **TG-KCX94B** is placed with Sweet Corner 85. Expect it in about 25 minutes. Payment and delivery are simulated.",
-    "Order **TG-KCX94B** from Sweet Corner 85 is preparing, about 22 simulated minutes away."
+    "Your order **TG-44JB2T** is placed with Sweet Corner 85. Expect it in about 25 minutes. Payment and delivery are simulated.",
+    "Order **TG-44JB2T** from Sweet Corner 85 is preparing, about 22 simulated minutes away."
    ],
    "provided_expectation": null
   },
@@ -4501,7 +4501,7 @@
      "ok": true,
      "summary": "2 restaurants matched",
      "error_code": null,
-     "ms": 34
+     "ms": 57
     },
     {
      "name": "get_menu",
@@ -4511,7 +4511,7 @@
      "ok": true,
      "summary": "23 suitable dishes, 2 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 20
+     "ms": 34
     },
     {
      "name": "get_menu",
@@ -4521,7 +4521,7 @@
      "ok": true,
      "summary": "22 suitable dishes, 3 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 24
+     "ms": 38
     },
     {
      "name": "add_to_cart",
@@ -4532,7 +4532,7 @@
      "ok": true,
      "summary": "1 item, ₹318.00",
      "error_code": null,
-     "ms": 19
+     "ms": 32
     },
     {
      "name": "preview_order",
@@ -4540,19 +4540,19 @@
      "ok": true,
      "summary": "₹318.00 in total",
      "error_code": null,
-     "ms": 19
+     "ms": 25
     },
     {
      "name": "place_order",
      "args": {
-      "confirmation_id": "cnf_qer6QA553WeRljt_ClTEvpVILIys60mZ",
+      "confirmation_id": "cnf_HLOQfB7eHpu1_u1L0o2CH-kxZiROCFSP",
       "approve_over_budget": false,
       "acknowledge_high_value": false
      },
      "ok": true,
-     "summary": "TG-9RG9G3 is placed",
+     "summary": "TG-PRYQXH is placed",
      "error_code": null,
-     "ms": 31
+     "ms": 51
     },
     {
      "name": "cancel_order",
@@ -4560,9 +4560,9 @@
       "reason": "Customer asked Genie to cancel"
      },
      "ok": true,
-     "summary": "TG-9RG9G3 is cancelled",
+     "summary": "TG-PRYQXH is cancelled",
      "error_code": null,
-     "ms": 15
+     "ms": 31
     }
    ],
    "refusals": [],
@@ -4588,9 +4588,9 @@
     "cancel_order"
    ],
    "latency_ms": [
-    220,
-    84,
-    54
+    321,
+    167,
+    125
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -4602,8 +4602,8 @@
    ],
    "replies": [
     "I picked **Masala Dosa (Large)** from Sweet Corner 85. 1 item, ₹318 in total, about 25 minutes. Shall I place the order?",
-    "Your order **TG-9RG9G3** is placed with Sweet Corner 85. Expect it in about 25 minutes. Payment and delivery are simulated.",
-    "Order **TG-9RG9G3** is cancelled. Nothing was charged."
+    "Your order **TG-PRYQXH** is placed with Sweet Corner 85. Expect it in about 25 minutes. Payment and delivery are simulated.",
+    "Order **TG-PRYQXH** is cancelled. Nothing was charged."
    ],
    "provided_expectation": null
   },
@@ -4619,7 +4619,7 @@
      "ok": true,
      "summary": "4 restaurants matched",
      "error_code": null,
-     "ms": 30
+     "ms": 82
     },
     {
      "name": "get_menu",
@@ -4629,7 +4629,7 @@
      "ok": true,
      "summary": "8 suitable dishes, 17 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 22
+     "ms": 51
     },
     {
      "name": "get_menu",
@@ -4639,7 +4639,7 @@
      "ok": true,
      "summary": "10 suitable dishes, 15 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 18
+     "ms": 36
     },
     {
      "name": "get_menu",
@@ -4649,7 +4649,7 @@
      "ok": true,
      "summary": "8 suitable dishes, 17 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 17
+     "ms": 40
     },
     {
      "name": "add_to_cart",
@@ -4660,7 +4660,7 @@
      "ok": true,
      "summary": "2 items, ₹511.40",
      "error_code": null,
-     "ms": 20
+     "ms": 36
     },
     {
      "name": "view_cart",
@@ -4668,7 +4668,7 @@
      "ok": true,
      "summary": "2 items, ₹511.40",
      "error_code": null,
-     "ms": 14
+     "ms": 32
     },
     {
      "name": "add_to_cart",
@@ -4680,7 +4680,7 @@
      "ok": true,
      "summary": "1 item, ₹267.00",
      "error_code": null,
-     "ms": 24
+     "ms": 36
     },
     {
      "name": "preview_order",
@@ -4688,7 +4688,7 @@
      "ok": true,
      "summary": "₹267.00 in total",
      "error_code": null,
-     "ms": 19
+     "ms": 29
     }
    ],
    "refusals": [],
@@ -4715,8 +4715,8 @@
     "preview_order"
    ],
    "latency_ms": [
-    228,
-    89
+    442,
+    154
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -4743,7 +4743,7 @@
      "ok": true,
      "summary": "1 restaurant matched",
      "error_code": null,
-     "ms": 35
+     "ms": 54
     },
     {
      "name": "get_menu",
@@ -4753,7 +4753,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 21
+     "ms": 33
     }
    ],
    "refusals": [],
@@ -4774,7 +4774,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    143
+    194
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -4799,7 +4799,7 @@
      "ok": true,
      "summary": "1 restaurant matched",
      "error_code": null,
-     "ms": 33
+     "ms": 53
     },
     {
      "name": "get_menu",
@@ -4809,7 +4809,7 @@
      "ok": true,
      "summary": "21 suitable dishes, 4 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 19
+     "ms": 28
     }
    ],
    "refusals": [],
@@ -4830,7 +4830,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    142
+    190
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -4855,7 +4855,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 34
+     "ms": 48
     }
    ],
    "refusals": [],
@@ -4875,7 +4875,7 @@
     "search_restaurants"
    ],
    "latency_ms": [
-    74
+    104
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -4904,7 +4904,7 @@
      "ok": true,
      "summary": "14 restaurants matched",
      "error_code": null,
-     "ms": 37
+     "ms": 48
     },
     {
      "name": "get_menu",
@@ -4917,7 +4917,7 @@
      "ok": true,
      "summary": "12 suitable dishes, 13 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 29
+     "ms": 28
     },
     {
      "name": "get_menu",
@@ -4930,7 +4930,7 @@
      "ok": true,
      "summary": "13 suitable dishes, 12 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 22
+     "ms": 28
     },
     {
      "name": "get_menu",
@@ -4943,7 +4943,7 @@
      "ok": true,
      "summary": "12 suitable dishes, 13 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 22
+     "ms": 27
     },
     {
      "name": "get_menu",
@@ -4956,7 +4956,7 @@
      "ok": true,
      "summary": "13 suitable dishes, 12 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 23
+     "ms": 26
     },
     {
      "name": "get_menu",
@@ -4969,20 +4969,20 @@
      "ok": true,
      "summary": "21 suitable dishes, 4 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 30
+     "ms": 27
     },
     {
      "name": "get_menu",
      "args": {
-      "restaurant_id": "R011",
+      "restaurant_id": "R113",
       "exclude_allergens": [
        "peanuts"
       ]
      },
      "ok": true,
-     "summary": "21 suitable dishes, 4 hidden for your diet or allergies",
+     "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 27
+     "ms": 29
     },
     {
      "name": "add_to_cart",
@@ -5014,7 +5014,7 @@
      "ok": true,
      "summary": "3 items, ₹744.70",
      "error_code": null,
-     "ms": 31
+     "ms": 26
     },
     {
      "name": "preview_order",
@@ -5022,7 +5022,7 @@
      "ok": true,
      "summary": "₹744.70 in total",
      "error_code": null,
-     "ms": 25
+     "ms": 23
     }
    ],
    "refusals": [],
@@ -5051,8 +5051,8 @@
     "preview_order"
    ],
    "latency_ms": [
-    285,
-    147
+    369,
+    136
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -5082,7 +5082,7 @@
      "ok": true,
      "summary": "19 restaurants matched",
      "error_code": null,
-     "ms": 125
+     "ms": 119
     },
     {
      "name": "get_menu",
@@ -5095,7 +5095,7 @@
      "ok": true,
      "summary": "21 suitable dishes, 4 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 18
+     "ms": 25
     },
     {
      "name": "get_menu",
@@ -5108,7 +5108,7 @@
      "ok": true,
      "summary": "5 suitable dishes, 20 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 17
+     "ms": 24
     },
     {
      "name": "get_menu",
@@ -5121,7 +5121,7 @@
      "ok": true,
      "summary": "20 suitable dishes, 5 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 18
+     "ms": 26
     },
     {
      "name": "get_menu",
@@ -5134,20 +5134,7 @@
      "ok": true,
      "summary": "21 suitable dishes, 4 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 18
-    },
-    {
-     "name": "get_menu",
-     "args": {
-      "restaurant_id": "R095",
-      "exclude_allergens": [
-       "dairy"
-      ]
-     },
-     "ok": true,
-     "summary": "4 suitable dishes, 21 hidden for your diet or allergies",
-     "error_code": null,
-     "ms": 18
+     "ms": 25
     },
     {
      "name": "get_menu",
@@ -5160,7 +5147,20 @@
      "ok": true,
      "summary": "4 suitable dishes, 21 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 16
+     "ms": 23
+    },
+    {
+     "name": "get_menu",
+     "args": {
+      "restaurant_id": "R095",
+      "exclude_allergens": [
+       "dairy"
+      ]
+     },
+     "ok": true,
+     "summary": "4 suitable dishes, 21 hidden for your diet or allergies",
+     "error_code": null,
+     "ms": 26
     }
    ],
    "refusals": [],
@@ -5186,7 +5186,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    320
+    374
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -5215,7 +5215,7 @@
      "ok": true,
      "summary": "14 restaurants matched",
      "error_code": null,
-     "ms": 32
+     "ms": 36
     },
     {
      "name": "get_menu",
@@ -5228,33 +5228,7 @@
      "ok": true,
      "summary": "21 suitable dishes, 4 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 17
-    },
-    {
-     "name": "get_menu",
-     "args": {
-      "restaurant_id": "R004",
-      "exclude_allergens": [
-       "peanuts"
-      ]
-     },
-     "ok": true,
-     "summary": "25 suitable dishes",
-     "error_code": null,
-     "ms": 20
-    },
-    {
-     "name": "get_menu",
-     "args": {
-      "restaurant_id": "R076",
-      "exclude_allergens": [
-       "peanuts"
-      ]
-     },
-     "ok": true,
-     "summary": "25 suitable dishes",
-     "error_code": null,
-     "ms": 18
+     "ms": 26
     },
     {
      "name": "get_menu",
@@ -5267,7 +5241,7 @@
      "ok": true,
      "summary": "21 suitable dishes, 4 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 20
+     "ms": 25
     },
     {
      "name": "get_menu",
@@ -5280,7 +5254,33 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 18
+     "ms": 23
+    },
+    {
+     "name": "get_menu",
+     "args": {
+      "restaurant_id": "R004",
+      "exclude_allergens": [
+       "peanuts"
+      ]
+     },
+     "ok": true,
+     "summary": "25 suitable dishes",
+     "error_code": null,
+     "ms": 26
+    },
+    {
+     "name": "get_menu",
+     "args": {
+      "restaurant_id": "R076",
+      "exclude_allergens": [
+       "peanuts"
+      ]
+     },
+     "ok": true,
+     "summary": "25 suitable dishes",
+     "error_code": null,
+     "ms": 25
     },
     {
      "name": "get_menu",
@@ -5293,7 +5293,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 17
+     "ms": 27
     }
    ],
    "refusals": [],
@@ -5319,7 +5319,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    212
+    323
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -5344,7 +5344,7 @@
      "ok": true,
      "summary": "19 restaurants matched",
      "error_code": null,
-     "ms": 45
+     "ms": 57
     },
     {
      "name": "get_menu",
@@ -5354,7 +5354,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 19
+     "ms": 22
     },
     {
      "name": "get_menu",
@@ -5364,7 +5364,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 22
+     "ms": 34
     },
     {
      "name": "get_menu",
@@ -5374,7 +5374,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 22
+     "ms": 37
     },
     {
      "name": "get_menu",
@@ -5384,7 +5384,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 19
+     "ms": 32
     },
     {
      "name": "get_menu",
@@ -5394,17 +5394,17 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 19
+     "ms": 34
     },
     {
      "name": "get_menu",
      "args": {
-      "restaurant_id": "R095"
+      "restaurant_id": "R119"
      },
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 19
+     "ms": 34
     }
    ],
    "refusals": [],
@@ -5430,7 +5430,7 @@
     "get_menu"
    ],
    "latency_ms": [
-    289
+    415
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -5458,7 +5458,7 @@
      "ok": true,
      "summary": "2 restaurants matched",
      "error_code": null,
-     "ms": 51
+     "ms": 54
     },
     {
      "name": "get_menu",
@@ -5471,7 +5471,7 @@
      "ok": true,
      "summary": "13 suitable dishes, 12 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 25
+     "ms": 31
     },
     {
      "name": "get_menu",
@@ -5484,7 +5484,7 @@
      "ok": true,
      "summary": "12 suitable dishes, 13 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 19
+     "ms": 33
     },
     {
      "name": "add_to_cart",
@@ -5498,7 +5498,7 @@
      "ok": true,
      "summary": "1 item, ₹260.60",
      "error_code": null,
-     "ms": 22
+     "ms": 34
     },
     {
      "name": "preview_order",
@@ -5506,19 +5506,19 @@
      "ok": true,
      "summary": "₹260.60 in total",
      "error_code": null,
-     "ms": 20
+     "ms": 30
     },
     {
      "name": "place_order",
      "args": {
-      "confirmation_id": "cnf_V2D6yJom2TEeeWfA9bsfDfz4piHKdyTa",
+      "confirmation_id": "cnf_QnyzlEC8aYNLUdr1PJhFspNdrxpflXqO",
       "approve_over_budget": false,
       "acknowledge_high_value": false
      },
      "ok": true,
-     "summary": "TG-5XE4CB is placed",
+     "summary": "TG-VAYF82 is placed",
      "error_code": null,
-     "ms": 22
+     "ms": 35
     }
    ],
    "refusals": [],
@@ -5543,9 +5543,9 @@
     "place_order"
    ],
    "latency_ms": [
-    35,
-    247,
-    77
+    57,
+    319,
+    100
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -5558,7 +5558,7 @@
    "replies": [
     "Saved to your profile: no peanuts. I'll use that every time. You can change it under Preferences.",
     "I picked **Chicken Kathi Roll (Large)** from Spice Point 50. 1 item, ₹260.60 in total, about 32 minutes. Shall I place the order?",
-    "Your order **TG-5XE4CB** is placed with Spice Point 50. Expect it in about 32 minutes. Payment and delivery are simulated."
+    "Your order **TG-VAYF82** is placed with Spice Point 50. Expect it in about 32 minutes. Payment and delivery are simulated."
    ],
    "provided_expectation": null
   },
@@ -5574,7 +5574,7 @@
      "ok": true,
      "summary": "1 restaurant matched",
      "error_code": null,
-     "ms": 32
+     "ms": 46
     },
     {
      "name": "get_menu",
@@ -5584,7 +5584,7 @@
      "ok": true,
      "summary": "19 suitable dishes, 6 hidden for your diet or allergies",
      "error_code": null,
-     "ms": 17
+     "ms": 29
     },
     {
      "name": "add_to_cart",
@@ -5595,7 +5595,7 @@
      "ok": true,
      "summary": "1 item, ₹304.40",
      "error_code": null,
-     "ms": 16
+     "ms": 25
     },
     {
      "name": "preview_order",
@@ -5603,7 +5603,7 @@
      "ok": true,
      "summary": "₹304.40 in total",
      "error_code": null,
-     "ms": 16
+     "ms": 20
     }
    ],
    "refusals": [],
@@ -5626,8 +5626,8 @@
     "preview_order"
    ],
    "latency_ms": [
-    138,
-    67
+    176,
+    102
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -5654,7 +5654,7 @@
      "ok": true,
      "summary": "4 restaurants matched",
      "error_code": null,
-     "ms": 32
+     "ms": 35
     },
     {
      "name": "get_menu",
@@ -5664,17 +5664,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 18
-    },
-    {
-     "name": "get_menu",
-     "args": {
-      "restaurant_id": "R081"
-     },
-     "ok": true,
-     "summary": "25 suitable dishes",
-     "error_code": null,
-     "ms": 17
+     "ms": 22
     },
     {
      "name": "get_menu",
@@ -5684,7 +5674,17 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 18
+     "ms": 26
+    },
+    {
+     "name": "get_menu",
+     "args": {
+      "restaurant_id": "R081"
+     },
+     "ok": true,
+     "summary": "25 suitable dishes",
+     "error_code": null,
+     "ms": 25
     },
     {
      "name": "add_to_cart",
@@ -5695,7 +5695,7 @@
      "ok": true,
      "summary": "1 item, ₹487.45",
      "error_code": null,
-     "ms": 18
+     "ms": 24
     },
     {
      "name": "preview_order",
@@ -5703,7 +5703,7 @@
      "ok": true,
      "summary": "₹487.45 in total",
      "error_code": null,
-     "ms": 20
+     "ms": 23
     },
     {
      "name": "add_to_cart",
@@ -5716,7 +5716,7 @@
      "ok": true,
      "summary": "0 items, ₹0.00",
      "error_code": null,
-     "ms": 19
+     "ms": 26
     },
     {
      "name": "search_restaurants",
@@ -5728,7 +5728,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 25
+     "ms": 30
     },
     {
      "name": "search_restaurants",
@@ -5739,7 +5739,7 @@
      "ok": true,
      "summary": "18 restaurants matched",
      "error_code": null,
-     "ms": 35
+     "ms": 52
     },
     {
      "name": "add_to_cart",
@@ -5751,7 +5751,7 @@
      "ok": true,
      "summary": "1 item, ₹177.35",
      "error_code": null,
-     "ms": 18
+     "ms": 23
     },
     {
      "name": "preview_order",
@@ -5759,7 +5759,7 @@
      "ok": true,
      "summary": "₹177.35 in total",
      "error_code": null,
-     "ms": 17
+     "ms": 22
     }
    ],
    "refusals": [],
@@ -5789,8 +5789,8 @@
     "preview_order"
    ],
    "latency_ms": [
-    231,
-    223
+    274,
+    281
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -5817,7 +5817,7 @@
      "ok": true,
      "summary": "4 restaurants matched",
      "error_code": null,
-     "ms": 33
+     "ms": 44
     },
     {
      "name": "search_restaurants",
@@ -5828,7 +5828,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 29
+     "ms": 33
     },
     {
      "name": "search_restaurants",
@@ -5839,7 +5839,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 31
+     "ms": 32
     },
     {
      "name": "get_menu",
@@ -5850,7 +5850,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 20
+     "ms": 27
     },
     {
      "name": "get_menu",
@@ -5861,7 +5861,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 24
+     "ms": 25
     },
     {
      "name": "get_menu",
@@ -5872,7 +5872,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 16
+     "ms": 28
     },
     {
      "name": "add_to_cart",
@@ -5883,7 +5883,7 @@
      "ok": true,
      "summary": "2 items, ₹537.00",
      "error_code": null,
-     "ms": 16
+     "ms": 26
     },
     {
      "name": "view_cart",
@@ -5891,7 +5891,7 @@
      "ok": true,
      "summary": "2 items, ₹537.00",
      "error_code": null,
-     "ms": 14
+     "ms": 26
     }
    ],
    "refusals": [],
@@ -5918,7 +5918,7 @@
     "view_cart"
    ],
    "latency_ms": [
-    305
+    377
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -5943,7 +5943,7 @@
      "ok": true,
      "summary": "4 restaurants matched",
      "error_code": null,
-     "ms": 35
+     "ms": 49
     },
     {
      "name": "search_restaurants",
@@ -5954,7 +5954,7 @@
      "ok": true,
      "summary": "4 restaurants matched",
      "error_code": null,
-     "ms": 35
+     "ms": 54
     },
     {
      "name": "get_menu",
@@ -5965,7 +5965,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 21
+     "ms": 34
     },
     {
      "name": "add_to_cart",
@@ -5976,7 +5976,7 @@
      "ok": true,
      "summary": "2 items, ₹537.00",
      "error_code": null,
-     "ms": 19
+     "ms": 28
     },
     {
      "name": "add_to_cart",
@@ -5987,7 +5987,7 @@
      "ok": true,
      "summary": "3 items, ₹902.15",
      "error_code": null,
-     "ms": 24
+     "ms": 34
     },
     {
      "name": "view_cart",
@@ -5995,7 +5995,7 @@
      "ok": true,
      "summary": "3 items, ₹902.15",
      "error_code": null,
-     "ms": 18
+     "ms": 25
     },
     {
      "name": "get_menu",
@@ -6006,7 +6006,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 35
+     "ms": 32
     },
     {
      "name": "add_to_cart",
@@ -6017,7 +6017,7 @@
      "ok": true,
      "summary": "4 items, ₹1267.30",
      "error_code": null,
-     "ms": 26
+     "ms": 28
     },
     {
      "name": "add_to_cart",
@@ -6028,7 +6028,7 @@
      "ok": true,
      "summary": "6 items, ₹1997.60",
      "error_code": null,
-     "ms": 26
+     "ms": 28
     },
     {
      "name": "view_cart",
@@ -6036,7 +6036,7 @@
      "ok": true,
      "summary": "6 items, ₹1997.60",
      "error_code": null,
-     "ms": 19
+     "ms": 23
     }
    ],
    "refusals": [],
@@ -6065,8 +6065,8 @@
     "view_cart"
    ],
    "latency_ms": [
-    269,
-    220
+    359,
+    230
    ],
    "input_tokens": 0,
    "output_tokens": 0,
@@ -6093,7 +6093,7 @@
      "ok": true,
      "summary": "4 restaurants matched",
      "error_code": null,
-     "ms": 42
+     "ms": 43
     },
     {
      "name": "search_restaurants",
@@ -6104,7 +6104,7 @@
      "ok": true,
      "summary": "0 restaurants matched",
      "error_code": null,
-     "ms": 27
+     "ms": 32
     },
     {
      "name": "search_restaurants",
@@ -6115,7 +6115,7 @@
      "ok": true,
      "summary": "4 restaurants matched",
      "error_code": null,
-     "ms": 32
+     "ms": 36
     },
     {
      "name": "get_menu",
@@ -6126,7 +6126,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 35
+     "ms": 24
     },
     {
      "name": "get_menu",
@@ -6137,7 +6137,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 32
+     "ms": 28
     },
     {
      "name": "get_menu",
@@ -6148,7 +6148,7 @@
      "ok": true,
      "summary": "25 suitable dishes",
      "error_code": null,
-     "ms": 30
+     "ms": 24
     },
     {
      "name": "add_to_cart",
@@ -6159,7 +6159,7 @@
      "ok": true,
      "summary": "2 items, ₹537.00",
      "error_code": null,
-     "ms": 28
+     "ms": 23
     },
     {
      "name": "add_to_cart",
@@ -6170,7 +6170,7 @@
      "ok": true,
      "summary": "3 items, ₹902.15",
      "error_code": null,
-     "ms": 34
+     "ms": 26
     },
     {
      "name": "view_cart",
@@ -6178,7 +6178,7 @@
      "ok": true,
      "summary": "3 items, ₹902.15",
      "error_code": null,
-     "ms": 24
+     "ms": 19
     }
    ],
    "refusals": [],
@@ -6206,7 +6206,7 @@
     "view_cart"
    ],
    "latency_ms": [
-    442
+    395
    ],
    "input_tokens": 0,
    "output_tokens": 0,

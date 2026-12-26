@@ -37,7 +37,7 @@ _KNOWN = set("""paneer butter masala chicken mutton fish prawn crab egg veg biry
 curry kadai dal makhani rogan josh chettinad tikka tikki tandoori kebab korma kofta mutter matar palak saag aloo gobi bhindi baingan rajma chana chole bhature paratha naan roti kulcha puri pani bhel pav bhaji dabeli chaat samosa kachori
 kathi roll wrap sandwich burger pizza pasta momo spring soup salad bowl quinoa millet khichdi sprout grilled thali gulab jamun rasmalai custard fruit brownie chocolate chikki peanut cake cheesecake ice cream kulfi kheer halwa
 jalebi ladoo lassi coffee tea latte mojito juice soda milkshake smoothie coke cola pepsi sprite fanta water mango orange watermelon strawberry oreo mint lime sushi taco burrito ramen steak ham bacon pork beef turkey tofu mushroom
-corn cheese garlic bread nacho nugget wing frie french peri loaded waffle pancake donut toast omelette pulao raita papad pickle papdi falafel hummus shawarma lasagna risotto margherita farmhouse
+corn cheese garlic bread nacho nugget wing fries french peri loaded waffle pancake donut toast omelette pulao raita papad pickle papdi falafel hummus shawarma lasagna risotto margherita farmhouse
 south north indian chinese italian coastal seafood street food healthy dessert snack beverage drink starter sweet combo meal fast jain spicy crispy sour hot cold creamy cheesy crunchy""".split())
 MEAT = {"chicken", "mutton", "fish", "prawn", "crab", "beef", "pork", "ham", "bacon", "turkey", "seafood", "nugget", "wing"}
 _SEA = {"fish", "prawn", "crab", "seafood", "lobster", "squid"}
@@ -49,6 +49,8 @@ def known(w: str) -> bool:
 
 
 def _singular(w: str) -> str:
+    if w == "fries":
+        return w  # "frie" would also begin "fried rice"
     return w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w
 
 
@@ -136,7 +138,7 @@ _FAMILY = [
     ("biryani", r"biryani|pulao"), ("rice", r"\brice|pulao"), ("plain rice", r"(?:jeera|lemon|curd|steamed) rice|khichdi|pulao"), ("wok", r"noodle|fried rice|schezwan"), ("curry", r"curry|makhani|kadai|korma|josh|kofta|butter (?:masala|chicken)|chettinad|(?:crab|prawn|fish|paneer|chicken|mutton) masala|\bdal\b|palak|rajma"),
     ("chinese", r"manchurian|chilli|kung pao|noodle|spring roll|momo"), ("south", r"dosa|idli|vada\b(?! pav)|upma|uttapam"), ("chaat", r"\bpuri|chaat|\bpav\b|dabeli|bhel|samosa|kachori"),
     ("sweet", r"jamun|rasmalai|custard|brownie|chikki|cake|cheesecake|ice cream|kheer|halwa|kulfi|jalebi|ladoo|waffle|donut|dessert|sweet"), ("salad", r"salad|bowl|sprout"), ("bread", r"paratha|naan|roti\b|kulcha|bhature"), ("thali", r"thali"),
-    ("handheld", r"burger|sandwich|wrap|kathi|shawarma|\btaco|burrito|vada pav"), ("pizza", r"pizza"), ("fried", r"\bfrie\b|nacho|nugget|wing|cheese ball|garlic bread"),
+    ("handheld", r"burger|sandwich|wrap|kathi|shawarma|\btaco|burrito|vada pav"), ("pizza", r"pizza"), ("fried", r"fries\b|nacho|nugget|wing|cheese ball|garlic bread"),
     ("drink", r"milkshake|juice|coffee|\btea\b|latte|soda|mojito|smoothie|lassi|lagoon|coke|cola|pepsi|sprite|fanta|limca|drink|beverage"), ("sea", r"fish|prawn|crab|seafood"),
 ]
 # What to look for when a dish is not sold, by family. These are words that search understands.

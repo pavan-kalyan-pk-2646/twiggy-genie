@@ -59,6 +59,8 @@ class Settings(BaseSettings):
     # A short rate limit is waited out. A longer one, or a model that is down, is answered by the built-in planner, and the chat says so.
     llm_max_wait_seconds: float = 15
     llm_fallback: bool = True
+    # Another model at the same address, asked when the first is over its limit. Groq counts each model's limit separately.
+    llm_backup_model: str = ""
     llm_price_input_per_million: float | None = None
     llm_price_output_per_million: float | None = None
 

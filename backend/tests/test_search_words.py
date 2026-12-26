@@ -12,9 +12,13 @@ def test_names_spellings_and_aliases_mean_the_dish(asked, dish):
     assert food.fit(food.read(asked), dish) == food.EXACT
 
 
-@pytest.mark.parametrize("asked, dish", [("egg", "Veggie Burger"), ("coke", "Chocolate Lava Cake"), ("paneer butter masala", "Masala Dosa"), ("masala dosa", "Crab Masala"), ("cola", "Chocolate Brownie"), ("paneer butter masala", "Fish Fry"), ("vada pav", "Medu Vada")])
+@pytest.mark.parametrize("asked, dish", [("egg", "Veggie Burger"), ("coke", "Chocolate Lava Cake"), ("paneer butter masala", "Masala Dosa"), ("masala dosa", "Crab Masala"), ("cola", "Chocolate Brownie"), ("paneer butter masala", "Fish Fry"), ("vada pav", "Medu Vada"), ("fries", "Veg Fried Rice"), ("french fries", "Pan-Fried Momos"), ("fries", "Fish Fry")])
 def test_letters_inside_other_words_do_not_count(asked, dish):
     assert food.fit(food.read(asked), dish) == food.NONE
+
+
+def test_fries_are_still_found():
+    assert food.fit(food.read("fries"), "Peri Peri French Fries") == food.NAME and food.fit(food.read("french fries"), "Golden French Fries") == food.EXACT
 
 
 def test_a_partial_name_finds_the_dish_but_the_exact_one_comes_first():

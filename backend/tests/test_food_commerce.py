@@ -246,7 +246,8 @@ def test_meal_of_several_dishes_within_a_budget(chat):
 
 def test_impossible_meal_budget_gives_the_real_minimum(chat):
     g = chat()
-    assert "lowest total is" in g.say("I want a burger, fries and a cold coffee under ₹250") and g.cart() == {}
+    said = g.say("I want a burger, fries and a cold coffee under ₹250")
+    assert "lowest total is" in said and g.cart() == {} and "Golden French Fries" in said and "Rice" not in said and "Momos" not in said
 
 
 def test_drink_with_what_is_already_in_the_cart(chat):

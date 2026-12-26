@@ -14,7 +14,7 @@ def make_provider() -> Provider:
         raise ProviderError("LLM_MODEL is not set. Set it in backend/.env, or use LLM_PROVIDER=offline.")
     if kind == "openai_compatible":
         from .openai_compatible import OpenAICompatible
-        return OpenAICompatible(c.llm_model, c.llm_api_key, c.llm_base_url, c.llm_timeout_seconds, c.llm_max_wait_seconds)
+        return OpenAICompatible(c.llm_model, c.llm_api_key, c.llm_base_url, c.llm_timeout_seconds, c.llm_max_wait_seconds, c.llm_backup_model)
     if kind == "anthropic":
         from .anthropic import Anthropic
         return Anthropic(c.llm_model, c.llm_api_key, c.llm_base_url, c.llm_timeout_seconds)

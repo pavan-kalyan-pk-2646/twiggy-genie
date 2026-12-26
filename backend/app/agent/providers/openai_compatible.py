@@ -17,8 +17,8 @@ log = logging.getLogger("twiggy.llm")
 class OpenAICompatible:
     name = "openai_compatible"
 
-    def __init__(self, model: str, api_key: str, base_url: str, timeout: float, max_wait: float = 0):
-        self.max_wait = max_wait
+    def __init__(self, model: str, api_key: str, base_url: str, timeout: float, max_wait: float = 0, backup: str = ""):
+        self.max_wait, self.backup = max_wait, backup if backup != model else ""
         self.model, self.key, self.url, self.timeout = model, api_key, (base_url or "https://api.openai.com/v1").rstrip("/"), timeout
 
     def _messages(self, system, messages):
@@ -36,10 +36,12 @@ class OpenAICompatible:
     def complete(self, system, messages, tools, state) -> Iterator[Event]:
         body = {"model": self.model, "messages": self._messages(system, messages), "stream": True, "stream_options": {"include_usage": True},
                 "tools": [{"type": "function", "function": {"name": t["name"], "description": t["description"], "parameters": t["schema"]}} for t in tools]}
-        if "gpt-oss" in self.model:
-            body["reasoning_effort"] = "low"  # quicker, and it leaves more of a small token allowance for the answer
         headers = {"Authorization": f"Bearer {self.key}"} if self.key else {}
         for tried in range(100):
+            body["model"] = self.model
+            body.pop("reasoning_effort", None)
+            if "gpt-oss" in self.model:
+                body["reasoning_effort"] = "low"  # quicker, and it leaves more of a small token allowance for the answer
             wait = yield from self._ask(body, headers, tried)
             if wait is None:
                 return
@@ -53,6 +55,10 @@ class OpenAICompatible:
                 if r.status_code >= 400:
                     r.read()
                     log.error("model endpoint returned %s: %s", r.status_code, r.text[:500])
+                    if r.status_code in (413, 429) and self.backup:
+                        log.warning("%s is over its limit, asking %s", self.model, self.backup)
+                        self.model, self.backup = self.backup, ""  # for the rest of this reply
+                        return 0
                     if (wait := patience(r.status_code, r.headers.get("retry-after"), r.text, tried, self.max_wait)) is not None:
                         return wait
                     if r.status_code in (413, 429):

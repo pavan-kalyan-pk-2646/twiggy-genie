@@ -110,6 +110,22 @@ def test_a_short_limit_and_a_garbled_tool_call_are_tried_again(endpoint, scripte
     assert len(scripted["seen"]) == 3 and scripted["seen"][0]["reasoning_effort"] == "low"
 
 
+def test_a_second_model_is_asked_before_giving_up(endpoint, scripted):
+    from app.config import get_settings
+    scripted["script"] = [(429, {"Retry-After": "35"}, "tokens per minute"), (200, {}, answer("Hello from the second"))]
+    c = get_settings()
+    p = OpenAICompatible("openai/gpt-oss-120b", "k", c.llm_base_url, 5, 1, "openai/gpt-oss-20b")
+    assert list(p.complete("s", MSGS, TOOLS, {})) == [TextDelta("Hello from the second")] and p.model == "openai/gpt-oss-20b"
+    assert [b["model"] for b in scripted["seen"]] == ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
+
+
+def test_what_the_model_looked_at_is_cleared_when_the_planner_takes_over(world, customer, scripted):
+    scripted["script"] = [(200, {}, tool("search_restaurants", query="curry")), (429, {"Retry-After": "3600"}, "limit")]
+    r = customer().post("/api/genie/chat", json={"message": "I'm hungry"}).text
+    events = [b.split("\n")[0][7:] for b in r.split("\n\n") if b]
+    assert "reset" in events and "card" in events[:events.index("reset")] and "card" not in events[events.index("reset"):]
+
+
 def test_a_model_over_its_limit_hands_over_to_the_planner_and_says_so(world, customer, scripted):
     from .test_agent import Chat
     scripted["script"] = [(429, {"Retry-After": "3600"}, "daily limit")]

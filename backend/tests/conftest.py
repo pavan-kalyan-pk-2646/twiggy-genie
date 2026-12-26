@@ -10,7 +10,7 @@ from pathlib import Path
 URL = os.environ.get("TEST_DATABASE_URL", "postgresql://twiggy:twiggy@localhost:5432/twiggy_test")
 if "test" not in URL.rsplit("/", 1)[-1]:
     raise RuntimeError("TEST_DATABASE_URL must name a database containing 'test'; its contents are erased.")
-os.environ.update(DATABASE_URL=URL, LLM_PROVIDER="offline", LLM_MODEL="", AUTH_RATE_LIMIT_PER_MINUTE="1000", EVAL_RATE_LIMIT_PER_MINUTE="1000",
+os.environ.update(DATABASE_URL=URL, LLM_PROVIDER="offline", LLM_MODEL="", LLM_BACKUP_MODEL="", AUTH_RATE_LIMIT_PER_MINUTE="1000", EVAL_RATE_LIMIT_PER_MINUTE="1000",
                   AGENT_RATE_LIMIT_PER_MINUTE="1000", SIMULATOR_INTERVAL_SECONDS="3600", LOG_LEVEL="WARNING", SIMULATION_SPEED="20", ENFORCE_OPENING_HOURS="true",
                   CONFIRMATION_TTL_SECONDS="600", MCP_ALLOWED_HOSTS="localhost:*,127.0.0.1:*,testserver")
 

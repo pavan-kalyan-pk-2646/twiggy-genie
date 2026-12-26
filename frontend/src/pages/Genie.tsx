@@ -10,7 +10,7 @@ import { rupees, useMedia, useTitle } from '../lib/format'
 import { useStore } from '../lib/store'
 import { canSpeak, speak, useVoice } from '../lib/voice'
 
-const IDEAS = ['A burger, fries and a cold coffee under ₹400', 'Suggest some spicy Chinese food', 'Something crispy and cheesy', 'Repeat my last order', 'Where is my order?']
+const IDEAS = ['A burger, fries and a cold coffee under ₹500', 'Suggest some spicy Chinese food', 'Something crispy and cheesy', 'Repeat my last order', 'Where is my order?']
 
 export default function GeniePage() {
   useTitle('Genie')

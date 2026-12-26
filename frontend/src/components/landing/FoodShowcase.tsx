@@ -22,7 +22,7 @@ export function FoodShowcase({ open, city }: { open: (id: string) => void; city:
           <ul className={`mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 ${res.loading && res.data ? 'opacity-60' : ''}`} aria-busy={res.loading}>
             {res.data?.dishes.map((d) => (
               <li key={d.dish_id}><button type="button" onClick={() => open(d.restaurant_id)} className="group flex h-full w-full flex-col overflow-hidden rounded-xl bg-plum text-left ring-1 ring-line hover:ring-oat">
-                <DishPhoto name={d.name} category={d.category} description={d.description} className="aspect-[4/3] w-full" />
+                <DishPhoto photos={d.photos} name={d.name} category={d.category} description={d.description} className="aspect-[4/3] w-full" />
                 <span className="flex flex-1 flex-col p-3.5"><span className="flex items-start gap-1.5 text-lg font-bold leading-snug group-hover:text-gold"><span className="mt-1"><DietMark type={d.diet_type} /></span>{d.name}</span><span className="text-oat">{d.restaurant_name}</span><span className="mt-auto flex items-center gap-3 pt-2"><span className="text-lg font-bold tabular-nums text-gold">{rupees(d.price)}</span><Rating value={d.rating} /><Spice level={d.spice_level} /></span></span>
               </button></li>
             ))}

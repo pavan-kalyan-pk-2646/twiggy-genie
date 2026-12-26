@@ -57,7 +57,7 @@ function DishCards({ dishes, ask, busy }: { dishes: Dish[]; ask: (t: string) => 
     <ul className="scrollbar-none -mx-1 mt-3 flex snap-x gap-3 overflow-x-auto px-1 pb-1">
       {dishes.map((d) => (
         <li key={d.dish_id} className="flex w-52 shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-midnight ring-1 ring-line">
-          <DishPhoto name={d.name} category={d.category} description={d.description} className="h-32 w-full" />
+          <DishPhoto photos={d.photos} name={d.name} category={d.category} description={d.description} className="h-32 w-full" />
           <div className="flex flex-1 flex-col p-3.5">
             <p className="flex items-start gap-1.5 text-lg font-bold leading-tight"><span className="mt-0.5"><DietMark type={d.diet_type} /></span>{d.name}</p>
             <p className="mt-1 leading-snug text-oat">{d.restaurant_name}, {d.eta_minutes} min</p>

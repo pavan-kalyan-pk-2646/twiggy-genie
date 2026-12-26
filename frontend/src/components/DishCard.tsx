@@ -20,7 +20,7 @@ export function DishCard({ d, note }: { d: Dish; note?: string }) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-plum ring-1 ring-line hover:ring-line">
       <div className="relative aspect-[4/3] overflow-hidden bg-abyss">
-        <DishPhoto name={d.name} category={d.category} description={d.description} className="size-full" />
+        <DishPhoto photos={d.photos} name={d.name} category={d.category} description={d.description} className="size-full" />
         <HeartButton d={d} className="absolute right-2 top-2 z-10" />
       </div>
       <div className="flex flex-1 flex-col p-3.5">

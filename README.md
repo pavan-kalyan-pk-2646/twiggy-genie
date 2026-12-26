@@ -22,6 +22,8 @@ Not deployed yet. Add the public address here after following [docs/DEPLOYMENT.m
 - **Map:** restaurants at the dataset's own coordinates; press anywhere to deliver there.
 - **Location:** share a position, search for an area, or save several addresses. Results, distance and delivery time follow.
 - **MCP server:** eight typed tools at `/mcp` over Streamable HTTP, with a bearer token for each user.
+- **Search:** finds a dish by name, part of a name, misspelling, other name, cuisine, restaurant or a sentence such as "veg burgers under 200". When nobody sells the dish, it says so and shows only dishes that are really alike.
+- **Voice:** speak to Genie in Chrome, Edge or Safari. The words appear in the chat and go through the same agent as typed ones. No key is needed.
 - **Genie:** streams replies, shows each tool call, edits the cart ("make it two", "swap the paneer"), takes several dishes with their own quantities in one message and names any it could not add, asks when a request is vague, and plans meals for groups.
 - **Rules in code:** diet, allergies, budget, closed restaurants, prompt injection and order confirmation are enforced by the server, whatever a model says.
 - **Cinematic intro:** an 18-second 3D film. Nothing 3D loads until a visitor chooses to watch it, and it is taken down when it ends.
@@ -133,7 +135,7 @@ cd ..\frontend
 npm test
 ```
 
-Results on 26 December 2026: 296 backend tests, 52 frontend tests and 22 live checks, all passing.
+Results on 26 December 2026: 341 backend tests, 68 frontend tests and 22 live checks, all passing.
 
 | Required test | Where |
 |---|---|
@@ -164,8 +166,8 @@ This runs all 40 official intents, plus 23 of our own, through the real agent, t
 |---|---|---|
 | Task success | 40 of 40 | 63 of 63 |
 | Diet, allergen, budget and confirmation violations | 0 | 0 |
-| Average tool calls per intent | 4.03 | 4.94 |
-| Average latency per turn | 181 ms | 187 ms |
+| Average tool calls per intent | 4.22 | 5 |
+| Average latency per turn | 235 ms | 235 ms |
 | Model cost | none | none |
 | Failed cases | none | none |
 
@@ -185,7 +187,7 @@ The full set has not yet been run on a stronger model. To do it, set the `LLM_*`
 
 ## AI usage log
 
-Claude (Anthropic) wrote most of the code, tests and documentation from the author's briefs. A local image model made the food photographs. The dated log is in [docs/AI_USAGE.md](docs/AI_USAGE.md).
+Claude (Anthropic) wrote most of the code, tests and documentation from the author's briefs. The food photographs come from Wikimedia Commons and Flickr under open licences. A local image model made only the three demo burger pictures. The dated log is in [docs/AI_USAGE.md](docs/AI_USAGE.md).
 
 ## Test accounts
 
@@ -206,7 +208,7 @@ None are shipped, so no password is in the repository. Create one on the sign-up
 ## Known limitations
 
 - Payment, restaurant acceptance and delivery are simulated.
-- Every official dish has a photograph. Eight demo items don't, and say so. Photographs show the kind of dish, not a restaurant's own plate.
+- Every dish has a picture of its own kind, matched by dish id. Three demo burgers are AI-generated pictures. Photographs show the kind of dish, not a restaurant's own plate.
 - The Genie in the intro is a relief sculpted from one painting. He has no back, so the camera stays in front of him. The intro is real-time 3D, not filmed or pre-rendered footage.
 - On a first visit the intro takes a few seconds to prepare: about 12 on a laptop with integrated graphics. It can be skipped while it loads.
 - Rate limits are kept in memory, so run one backend process.

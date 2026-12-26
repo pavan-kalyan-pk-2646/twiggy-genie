@@ -4,13 +4,15 @@ Written from the output of these commands on 26 December 2026, on Windows 11, Py
 
 | Command | Result |
 |---|---|
-| `python -m pytest tests` | 296 passed, 0 failed. Run as two halves side by side: 142 in 150 s and 154 in 91 s |
-| `npm test` | 52 passed, 0 failed |
+| `python -m pytest tests` | 341 passed, 0 failed. Run as two halves side by side: 145 in 190 s and 196 in 116 s |
+| `npm test` | 68 passed, 0 failed |
 | `python -m scripts.check_live http://127.0.0.1:8001` | 22 passed, 0 failed |
 | `python -m evals.run` | 63 of 63 intents, including all 40 official ones. Rule-based planner, no language model |
 | `python -m scripts.audit_dataset` | 13 checks passed |
+| `python -m scripts.check_search` | 1,503 of 1,503 searches right; 699 before the 26 December fix. The words were tuned on these dishes, so unseen wording can still miss |
+| `python -m scripts.map_photos http://127.0.0.1:5173` | 3,444 of 3,444 dishes have a matching picture; 93 of 93 files load |
 
-Not tested: a deployed copy, because there is none yet, and the full intents on a strong language model, because no key has been provided.
+Not tested: speech from a person's microphone, a deployed copy, because there is none yet, and the full intents on a strong language model, because no key has been provided.
 
 ## Live checks
 
@@ -54,9 +56,12 @@ Not tested: a deployed copy, because there is none yet, and the full intents on 
 | `test_official.py` | 15 |
 | `test_order_sync.py` | 14 |
 | `test_providers.py` | 4 |
+| `test_photos.py` | 3 |
+| `test_search_words.py` | 36 |
 | `test_simulator.py` | 1 |
+| `test_spoken_requests.py` | 6 |
 | `test_website.py` | 5 |
-| **Total** | **296** |
+| **Total** | **341** |
 
 ## Frontend
 

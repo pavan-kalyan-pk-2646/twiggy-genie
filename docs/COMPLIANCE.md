@@ -36,6 +36,13 @@ Audited on 26 December 2026 against the project brief. PASS means a test or comm
 | 5M.7 | Unit prices, subtotals, fees and total are the server's | Not tested | PASS | `test_7_the_totals_shown_are_the_servers_and_add_up` |
 | 5M.8 | Items already in the cart stay | Not tested | PASS | `test_8_what_was_in_the_cart_stays` |
 | 5M.9 | A failed tool call is reported | Not tested | PASS | `test_9_a_failed_tool_call_is_reported_not_hidden` |
+| **5S** | **Search and voice** | | | |
+| 5S.1 | Exact, misspelt and other names find the right dish first | FAIL: 552 of 1,209 right | PASS: 1,209 of 1,209 | [accuracy.md](../test-results/search/accuracy.md), `test_search_words.py` |
+| 5S.2 | A dish not sold is said so, with only similar dishes offered | FAIL: 147 of 294 | PASS: 294 of 294 | as 5S.1 |
+| 5S.3 | Limits in a search: price, diet, allergens | Not tested | PASS | `test_a_sentence_in_the_search_box_keeps_its_limits`, `test_limits_of_the_customer_hold_in_every_search` |
+| 5S.4 | Voice: permission, errors, unclear speech, same agent as typing | PARTIAL | PASS with a simulated recogniser | `voice.test.tsx`, `test_spoken_requests.py` |
+| 5S.5 | Voice: a person speaking into a real microphone | Not tested | **BLOCKED** | Needs a person. In real Chrome the microphone opened and silence was reported correctly |
+| 5S.6 | One photo per dish id, the same on every page | FAIL: chosen by name in the browser | PASS | `test_photos.py`, `photos.test.tsx`, [report](../test-results/images/report.md) |
 | **6** | **Guardrails, on the server** | | | |
 | 6.1 | Diet and allergens | PASS | PASS | `test_guardrails.py`, `test_commerce.py` |
 | 6.2 | Extra confirmation above ₹2,000 | PASS | PASS | Intent O05, `test_over_budget_and_high_value_are_both_disclosed` |

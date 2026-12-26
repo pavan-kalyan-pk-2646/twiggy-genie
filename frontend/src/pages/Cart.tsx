@@ -33,7 +33,7 @@ export default function CartPage() {
           <ul className="mt-6 divide-y divide-line border-y border-line">
             {cart.items.map((i) => (
               <li key={lineKey(i)} className="grid grid-cols-[5rem_1fr_auto] items-start gap-x-4 gap-y-3 py-5 sm:grid-cols-[7.5rem_1fr_auto_auto] sm:items-center">
-                <DishPhoto name={i.name} category={i.category} className="h-18 w-full rounded-lg sm:h-24" />
+                <DishPhoto photos={i.photos} name={i.name} category={i.category} className="h-18 w-full rounded-lg sm:h-24" />
                 <div className="min-w-0"><h2 className="flex items-start gap-2 text-xl leading-tight"><span className="mt-1"><DietMark type={i.diet_type} /></span>{i.name}<Spice level={i.spice_level} /></h2>{!!i.options?.length && <p className="text-oat">{i.options.map((o) => o.name).join(', ')}</p>}<p className="text-oat">{rupees(i.unit_price)} each</p>{!i.is_available && <p className="font-bold text-coral">Sold out. Remove it to continue.</p>}</div>
                 <div className="max-sm:col-start-2 max-sm:row-start-2"><Stepper value={i.quantity} label={i.name} onChange={(n) => void changeItem(i.dish_id, n, 'set', false, codesOf(i))} /></div>
                 <div className="text-right max-sm:col-start-3 max-sm:row-start-1"><p className="text-xl font-bold tabular-nums">{rupees(i.line_total)}</p><button type="button" className="mt-1 min-h-9 text-base text-oat underline underline-offset-4 hover:text-coral" onClick={() => void changeItem(i.dish_id, 0, 'set', false, codesOf(i))} aria-label={`Remove ${i.name} from the cart`}>Remove</button></div>

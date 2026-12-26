@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 from functools import lru_cache
 
@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session, joinedload, selectinload, subqueryload
 from ..clock import now
 from ..errors import DomainError
 from ..models import Dish, DishView, Favourite, FavouriteRestaurant, Order, OrderItem, RecentSearch, Restaurant, User
-from . import catalog, geo
+from . import catalog, food, geo
 from .guardrails import DIET_ALLOWS, Constraints, dish_violations
 
 SECTIONS = {"burgers": "Burgers & Fast Food", "pizza": "Pizza", "chinese": "Chinese & Asian", "biryani": "Biryani", "north-indian": "North Indian", "south-indian": "South Indian", "street-food": "Street Food",
@@ -35,9 +35,7 @@ def _section(name: str, category: str) -> str:
     return next((k for k, p in _RULES if re.search(p, text)), "north-indian")
 
 
-@lru_cache(maxsize=8192)
-def base_name(name: str) -> str:
-    return re.sub(r"\s*\([^)]*\)", "", name).strip()
+base_name = food.base
 
 
 @dataclass
@@ -71,9 +69,20 @@ def browse(s: Session, user: User | None, city: str, c: Constraints, f: Browse, 
     """Matching dishes, best first, and how many each section holds. One size per dish per kitchen, so a page isn't four of the same dosa."""
     if pool is None:
         pool = [d for d in _pool(s, user, city) if _suits(d, c)]
-    want = catalog.tokens(f.q)
-    if want:
-        pool = [d for d in pool if all(t in f"{d.name} {d.category} {d.restaurant.name}".lower() for t in want)]
+    fits: dict = {}
+    if f.q.strip():
+        fits = matching(pool, f.q)
+        if not fits and (plain := understood(f.q)):  # "spicy paneer under 300": the limits come out, the dish stays
+            pool = [d for d in pool if plain.allows(d)]
+            if f.sort == "popular" and plain.cheap:
+                f = replace(f, sort="price")
+            if plain.food:
+                fits = matching(pool, plain.food)
+                pool = pool if fits else []
+        else:
+            pool = pool if fits else []
+        if fits:
+            pool = [d for d in pool if d.id in fits]
     if f.kind == "nonveg":
         pool = [d for d in pool if d.diet_type in ("nonveg", "egg")]
     if f.max_price is not None:
@@ -83,7 +92,7 @@ def browse(s: Session, user: User | None, city: str, c: Constraints, f: Browse, 
     if f.max_eta is not None:
         addr = catalog.measured_from(user, city)
         pool = [d for d in pool if catalog.eta_minutes(d.restaurant, addr, [d]) <= f.max_eta]
-    order = {"price": lambda d: (d.price, *_strength(d)), "price_desc": lambda d: (-d.price, *_strength(d)), "spice": lambda d: (-(d.spice_level or 0), *_strength(d))}.get(f.sort, _strength)
+    order = {"price": lambda d: (d.price, *_strength(d)), "price_desc": lambda d: (-d.price, *_strength(d)), "spice": lambda d: (-(d.spice_level or 0), *_strength(d))}.get(f.sort, lambda d: (-fits.get(d.id, 0), *_strength(d)))
     seen, unique = set(), []
     for d in sorted(pool, key=order):
         k = (d.restaurant_id, base_name(d.name))
@@ -94,7 +103,7 @@ def browse(s: Session, user: User | None, city: str, c: Constraints, f: Browse, 
     sections = [{"key": k, "name": n, "dishes": counts[k]} for k, n in SECTIONS.items() if counts[k]]
     if f.section:
         unique = [d for d in unique if section_of(d) == f.section]
-    if f.sort == "popular" and not want:  # spread it out: at most three kitchens' versions of one dish near the top
+    if f.sort == "popular" and not fits:  # spread it out: at most three kitchens' versions of one dish near the top
         times: Counter[str] = Counter()
         first, rest = [], []
         for d in unique:
@@ -104,14 +113,63 @@ def browse(s: Session, user: User | None, city: str, c: Constraints, f: Browse, 
     return unique[: f.limit], sections
 
 
+def matching(pool: list[Dish], text: str) -> dict:
+    """Dish id to how well it answers the search. Once some dish has every word in its name, dishes that only share a category step aside."""
+    places = {d.restaurant_id: d.restaurant for d in pool}
+    want = food.read(text, {*(base_name(d.name) for d in pool), *(r.name for r in places.values())})
+    fits, whole = catalog.rate(want, pool, places)
+    if fits and max(fits.values()) >= food.NAME:
+        fits = {d.id: fits[d.id] for d in pool if fits.get(d.id, 0) >= food.NAME or d.restaurant_id in whole and d.id in fits}
+    return fits
+
+
+@dataclass
+class Understood:
+    food: str
+    rules: Constraints
+    price: Decimal | None
+    spice: str | None
+    cheap: bool
+
+    def allows(self, d: Dish) -> bool:
+        level = d.spice_level
+        return _suits(d, self.rules) and (self.price is None or d.price <= self.price) and (self.spice is None or level is not None and (level >= 2 if self.spice != "mild" else level <= 1))
+
+
+def understood(text: str) -> Understood | None:
+    """A search written as a sentence, read by the same code that reads messages to Genie. None when it holds no limit and no small talk."""
+    from ..agent import nlu
+    said, words = nlu.read_limits(text), nlu.food_words(text)
+    cheap = bool(re.search(r"\b(cheap\w*|sast\w+|affordable)\b", text.lower()))
+    if not (said.budget or said.spice or said.diet or said.allergens or cheap) and (not words or words == " ".join(text.lower().split())):
+        return None
+    return Understood(words, Constraints(diet=said.diet or "nonveg", allergens=said.allergens), Decimal(said.budget) if said.budget else None, said.spice, cheap)
+
+
+def similar(s: Session, user: User | None, city: str, c: Constraints, text: str, n: int = 8) -> list[Dish]:
+    """For a dish nobody here sells: dishes of the same kind or main ingredient, most alike first. Empty when nothing is really alike."""
+    pool = [d for d in _pool(s, user, city) if _suits(d, c)]
+    plain = understood(text)
+    asked = " ".join(food.read(plain.food if plain and plain.food else text, {base_name(d.name) for d in pool}))
+    pool = [d for d in pool if not plain or plain.allows(d)]
+    alike, seen, out = food.closest(asked, {(d.name, d.diet_type) for d in pool}), set(), []
+    for d in sorted((d for d in pool if (d.name, d.diet_type) in alike), key=lambda d: (-alike[d.name, d.diet_type], *_strength(d))):
+        if base_name(d.name) not in seen:
+            seen.add(base_name(d.name))
+            out.append(d)
+    return out[:n]
+
+
 def suggest(s: Session, user: User | None, city: str, q: str) -> list[dict]:
     """As the customer types: dish names first, then sections and restaurants."""
     t = " ".join(q.lower().split())
     if len(t) < 2:
         return []
     pool = _pool(s, user, city)
-    names = Counter(base_name(d.name) for d in pool if t in d.name.lower())
-    out = [{"type": "dish", "text": n, "count": k} for n, k in sorted(names.items(), key=lambda p: (not p[0].lower().startswith(t), -p[1], p[0]))[:6]]
+    want = food.read(t, {base_name(d.name) for d in pool})
+    fit = {n: food.fit(want, n) for n in {base_name(d.name) for d in pool}}
+    names = Counter(base_name(d.name) for d in pool if fit[base_name(d.name)] >= food.NAME)
+    out = [{"type": "dish", "text": n, "count": k} for n, k in sorted(names.items(), key=lambda p: (-fit[p[0]], not p[0].lower().startswith(t), -p[1], p[0]))[:6]]
     out += [{"type": "section", "text": n, "key": k} for k, n in SECTIONS.items() if t in n.lower()][:2]
     places = {d.restaurant.public_id: d.restaurant.name for d in pool if t in d.restaurant.name.lower()}
     return out + [{"type": "restaurant", "text": n, "restaurant_id": i} for i, n in sorted(places.items(), key=lambda p: p[1])[:3]]

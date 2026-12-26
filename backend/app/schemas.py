@@ -11,7 +11,7 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, Str
 
 from .models import Address, Dish, Order, Restaurant, User
 from .services import cart as cart_svc
-from .services import catalog, geo, orders
+from .services import catalog, geo, orders, photos
 from .services.guardrails import Constraints, dish_violations, looks_like_injection, safe_text
 from .services.options import chosen, unit_price
 from .services.users import delivery_address
@@ -173,6 +173,7 @@ class DishOut(BaseModel):
     blocked_reasons: list[str]
     options: list[OptionGroupOut] = Field([], description="Sizes and extras this dish offers. Usually empty.")
     is_demo: bool = Field(False, description="true: an invented sample dish from a demo kitchen, not part of the challenge dataset.")
+    photos: list[str] = Field([], description="Paths of this dish's photos on the website. Empty: there is none.")
 
     @classmethod
     def of(cls, d: Dish, r: Restaurant, addr: Address | None, c: Constraints):
@@ -183,7 +184,7 @@ class DishOut(BaseModel):
                    rating=float(d.rating) if d.rating is not None else None, is_available=d.is_available,
                    allergens=[a.code for a in d.allergens], allergen_info_available=d.allergens_known,
                    eta_minutes=catalog.eta_minutes(r, addr, [d]), total_for_one=float(cart_svc.single_total(d, km)),
-                   safe_for_you=not problems, blocked_reasons=[p["message"] for p in problems], options=d.options or [], is_demo=d.source == "demo")
+                   safe_for_you=not problems, blocked_reasons=[p["message"] for p in problems], options=d.options or [], is_demo=d.source == "demo", photos=photos.of(d))
 
 
 class RestaurantOut(BaseModel):
@@ -254,6 +255,7 @@ class CartLineOut(BaseModel):
     quantity: int
     line_total: float
     is_available: bool
+    photos: list[str] = []
 
 
 class TotalsOut(BaseModel):
@@ -283,7 +285,7 @@ class CartOut(BaseModel):
         return cls(cart_id=c.id, version=c.version, restaurant_id=c.restaurant.public_id if c.restaurant else None, restaurant_name=safe_text(c.restaurant.name, 200) if c.restaurant else None,
                    items=[CartLineOut(dish_id=i.dish.public_id, name=safe_text(i.dish.name, 200), category=safe_text(i.dish.category, 80), diet_type=i.dish.diet_type,
                                       spice_level=i.dish.spice_level, options=chosen(i.dish, i.options), unit_price=float(unit_price(i.dish, i.options)), quantity=i.quantity,
-                                      line_total=float(unit_price(i.dish, i.options) * i.quantity), is_available=i.dish.is_available) for i in c.items],
+                                      line_total=float(unit_price(i.dish, i.options) * i.quantity), is_available=i.dish.is_available, photos=photos.of(i.dish)) for i in c.items],
                    item_count=sum(i.quantity for i in c.items), totals=TotalsOut(**{k: float(v) for k, v in vars(q.totals).items()}),
                    eta_minutes=q.eta_minutes, limits_applied=LimitsOut(**q.constraints.as_dict()), over_budget=q.over_budget)
 
@@ -329,6 +331,7 @@ class OrderLineOut(BaseModel):
     unit_price: float
     quantity: int
     line_total: float
+    photos: list[str] = []
 
 
 class PointOut(BaseModel):
@@ -369,7 +372,7 @@ class OrderOut(BaseModel):
         to = o.delivery_address or {}
         return cls(order_id=o.id, code=o.code, confirmation_id=o.confirmation_id, status=o.status, restaurant_id=o.restaurant.public_id, restaurant_name=safe_text(o.restaurant.name, 200),
                    restaurant_area=o.restaurant.area,
-                   items=[OrderLineOut(dish_id=i.dish.public_id if i.dish else None, name=safe_text(i.dish_name, 200), category=safe_text(i.category, 80), diet_type=i.diet_type, options=i.options or [], unit_price=float(i.unit_price),
+                   items=[OrderLineOut(photos=photos.of(i.dish), dish_id=i.dish.public_id if i.dish else None, name=safe_text(i.dish_name, 200), category=safe_text(i.category, 80), diet_type=i.diet_type, options=i.options or [], unit_price=float(i.unit_price),
                                        quantity=i.quantity, line_total=float(i.line_total)) for i in o.items],
                    totals=TotalsOut(subtotal=float(o.subtotal), packaging_fee=float(o.packaging_fee), delivery_fee=float(o.delivery_fee),
                                     tax=float(o.tax), total=float(o.total)),

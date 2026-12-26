@@ -139,7 +139,7 @@ def claims_order(text: str) -> bool:
 def _absorb(name: str, args: dict, out: dict, ctx: dict) -> None:
     """Keep the short-term memory that makes 'make it two' and 'show me another' work."""
     if name == "search_restaurants":
-        ctx["options"] = [_option(d, r) for r in out["restaurants"] for d in r["matching_dishes"]][:24]
+        ctx["options"] = [_option(d, r) for r in out["restaurants"] for d in r["matching_dishes"]][:80 if ctx.get("checking") else 24]
         ctx["query"] = args.get("query", "")
     elif name == "get_menu":
         ctx["options"] = [_option(d, out["restaurant"]) for d in out["dishes"]][:40]
@@ -159,7 +159,7 @@ def _absorb(name: str, args: dict, out: dict, ctx: dict) -> None:
 
 def _option(d: dict, r: dict) -> dict:
     return {"dish_id": d["dish_id"], "name": d["name"], "price": d["price"], "total": d["total_for_one"], "spice": d["spice_level"], "eta": d["eta_minutes"],
-            "category": d["category"], "rating": d["rating"], "restaurant_id": r["restaurant_id"], "restaurant": r["name"], "cuisines": r["cuisines"]}
+            "category": d["category"], "diet_type": d["diet_type"], "rating": d["rating"], "restaurant_id": r["restaurant_id"], "restaurant": r["name"], "cuisines": r["cuisines"]}
 
 
 CARD = {"search_restaurants": "results", "get_menu": "menu", "preview_order": "preview", "place_order": "order", "track_order": "order", "cancel_order": "order"}
@@ -301,7 +301,7 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
                 _absorb(call.name, args, out, ctx)
                 if call.name in ("add_to_cart", "view_cart"):
                     yield "cart", out
-                if (kind := CARD.get(call.name)) and not (call.name == "get_menu" and ctx.get("checking")):
+                if (kind := CARD.get(call.name)) and not (kind in ("results", "menu") and ctx.get("checking")):
                     cards = [c for c in cards if c["type"] != kind] + [{"type": kind, "data": out}]
                     yield "card", cards[-1]
                 if call.name == "place_order":

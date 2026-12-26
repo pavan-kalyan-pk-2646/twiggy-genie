@@ -27,6 +27,7 @@ class BrowseOut(BaseModel):
     city: str
     dishes: list[DishOut]
     sections: list[SectionOut]
+    similar: list[DishOut] = Field(default_factory=list, description="Only when no dish matches the search: dishes of the same kind or main ingredient. They are not what was asked for.")
 
 
 class PickOut(BaseModel):
@@ -72,7 +73,8 @@ def _out(rows, user: User | None, c: Constraints, city: str = "") -> list[DishOu
 
 def _browse(db, user, city, c, f: DishQuery) -> BrowseOut:
     dishes, sections = discovery.browse(db, user, city, c, discovery.Browse(f.section, f.q, f.diet, f.kind, f.max_price, f.min_spice, f.sort, f.limit, f.max_eta))
-    return BrowseOut(city=city, dishes=_out(dishes, user, c, city), sections=sections)
+    alike = discovery.similar(db, user, city, c, f.q) if f.q.strip() and not dishes else []
+    return BrowseOut(city=city, dishes=_out(dishes, user, c, city), sections=sections, similar=_out(alike, user, c, city))
 
 
 @router.get("/areas")

@@ -7,6 +7,7 @@ export interface User {
   diet: Diet; spice_preference: number | null; allergens: string[]; addresses: Address[]
 }
 export interface Dish {
+  photos?: string[]
   dish_id: string; restaurant_id: string; restaurant_name: string; name: string; description: string; category: string; price: number
   diet_type: string | null; spice_level: number | null; rating: number | null; is_available: boolean; allergens: string[]
   allergen_info_available: boolean; eta_minutes: number; total_for_one: number; safe_for_you: boolean; blocked_reasons: string[]
@@ -16,7 +17,7 @@ export interface Choice { code: string; name: string; price: number; allergens?:
 export interface OptionGroup { code: string; name: string; type: 'one' | 'many'; choices: Choice[] }
 export interface Picked { code: string; name: string; price: number }
 export interface Related { goes_with: Dish[]; more_like_this: Dish[] }
-export interface Browse { city: string; dishes: Dish[]; sections: { key: string; name: string; dishes: number }[] }
+export interface Browse { city: string; dishes: Dish[]; sections: { key: string; name: string; dishes: number }[]; similar?: Dish[] }
 export interface HomeData { sections: Browse['sections']; picks: { dish: Dish; reason: string }[]; best: { dish: Dish; sold: number }[]; combos: Dish[]; recent: Dish[]; popular: Dish[]; places: Restaurant[]; near: Restaurant[]; active_orders: Order[]; past_orders: Order[] }
 export type Suggestion = { type: 'recent'; text: string } | { type: 'dish'; text: string; count: number } | { type: 'section'; text: string; key: string } | { type: 'restaurant'; text: string; restaurant_id: string }
 export interface Restaurant {
@@ -29,6 +30,7 @@ export interface SearchResult { count: number; city: string; restaurants: Restau
 export interface Menu { restaurant: Restaurant; dishes: Dish[]; hidden_for_safety: number; limits_applied: Limits }
 export interface Totals { subtotal: number; packaging_fee: number; delivery_fee: number; tax: number; total: number }
 export interface CartLine {
+  photos?: string[]
   dish_id: string; name: string; category: string; diet_type: string | null; spice_level: number | null
   options?: Picked[]; unit_price: number; quantity: number; line_total: number; is_available: boolean
 }
@@ -43,7 +45,7 @@ export interface Preview {
 export interface Point { latitude: number; longitude: number; precision: 'exact' | 'area' | 'city' }
 export interface Order {
   order_id: string; code: string; confirmation_id?: string; status: OrderStatus; restaurant_id: string; restaurant_name: string; restaurant_area: string
-  items: { dish_id: string | null; name: string; category: string; diet_type: string | null; options?: Picked[]; unit_price: number; quantity: number; line_total: number }[]
+  items: { photos?: string[]; dish_id: string | null; name: string; category: string; diet_type: string | null; options?: Picked[]; unit_price: number; quantity: number; line_total: number }[]
   totals: Totals; placed_at: string; eta_minutes: number; minutes_remaining: number; progress: number; rider_progress: number; estimated_delivery_at: string
   restaurant_at?: Point | null; destination_at?: Point | null
   distance_km: number; can_cancel: boolean; deliver_to: { label: string; line1: string; area: string; city: string }; payment: string

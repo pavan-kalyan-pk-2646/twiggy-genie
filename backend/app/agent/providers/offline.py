@@ -10,6 +10,7 @@ import re
 import uuid
 from collections.abc import Generator, Iterator
 
+from ...services import food
 from ...services import group_plan as gp
 from ...services.geo import AREAS
 from ...services.guardrails import DIET_ALLOWS
@@ -270,7 +271,10 @@ class Turn(ManyItems):
             if self.has(r"\b(quick\w*|fast\w*|jaldi|soon)\b"):
                 v -= o["eta"] / 15
             return -v
-        return [o for _, o in sorted(enumerate(o for o in opts if self.fits(o, qty)), key=score)]
+        want = food.read(self.words, {o["name"] for o in opts}) if named and self.words else ()
+        # The dish itself before any other, however well rated: "masala dosa" is not a Mysore masala dosa.
+        exact = lambda n_o: food.fit(want, n_o[1]["name"]) != food.EXACT if want else False  # noqa: E731
+        return [o for _, o in sorted(enumerate(o for o in opts if self.fits(o, qty)), key=lambda p: (exact(p), score(p)))]
 
     def search_args(self) -> dict:
         c = self.ctx
@@ -490,10 +494,12 @@ class Turn(ManyItems):
 
     @staticmethod
     def match(opts: list[dict], words: str, strict: bool = False) -> list[dict]:
-        want = [w.rstrip("s") for w in words.split()]
-        scored = [(sum(w in f"{o['name']} {o['category']}".lower() for w in want), o) for o in opts]
-        need = len(want) if strict else max(1, round(len(want) * 0.6))
-        return [o for n, o in sorted(scored, key=lambda p: -p[0]) if n >= need]
+        """Dishes that answer `words`, best first. Not strict: a dish alike will do when none does."""
+        want = food.read(words, {o["name"] for o in opts})
+        scored = [(food.fit(want, o["name"], o["category"], o.get("diet_type")), o) for o in opts]
+        best = max((n for n, _ in scored), default=0)
+        hits = [o for n, o in sorted(scored, key=lambda p: (-p[0], -food.closeness(want, p[1]["name"]))) if n >= (food.NAME if best >= food.NAME else food.KIND)]
+        return hits if hits or strict else sorted((o for o in opts if food.likeness(" ".join(want), o["name"], o.get("diet_type"))), key=lambda o: -food.likeness(" ".join(want), o["name"], o.get("diet_type")))
 
     def relax(self, args: dict, qty: int) -> Plan:
         """Nothing fits. Loosen soft wishes one at a time and say which one; never diet or allergies."""
@@ -522,16 +528,35 @@ class Turn(ManyItems):
         what = f"“{self.venue or self.words}”" if self.venue or self.words else "that"
         safe = "" if self.limit_text() == "no restrictions" else f" that fits {self.limit_text()}"
         lead = f"I couldn't find {what}{safe} at a restaurant open in {self.ctx['city'] or self.city} right now."
-        if self.words and not self.venue:  # say no to the dish, then show what does fit
-            r = yield from self.call("search_restaurants", city=self.ctx["city"], max_total=self.budget, limit=8)
-            ranked = self.rank(self.ctx["options"], qty, False) if r["ok"] else []
-            if not ranked and qty > 1:
-                ranked = self.rank(self.ctx["options"], 1, False) if r["ok"] else []
-                lead += f" {qty} portions of anything will go over your {rs(self.budget)} budget." if ranked and self.budget else ""
-            ranked = yield from self.check_menus(ranked)
-            if ranked:
-                return f"{lead} These suit your rules:\n{self.bullet(self.show(ranked, 3))}\nWould one of these work?"
+        if self.words and not self.venue:  # say no to the dish, then show what is really alike, or nothing
+            alike = yield from self.alike(qty)
+            if alike:
+                return f"{lead} Nothing was added. The most similar dishes here:\n{self.bullet(self.show(alike, 3))}\nWould you like one of these instead?"
+            self.ctx["options"] = []
+            return f"{lead} Nothing on the menus here is close to it either. Would you like to try another dish or cuisine?"
         return f"{lead} Try another dish or cuisine?"
+
+    def alike(self, qty: int) -> Generator[ToolCall, dict, list]:
+        """Dishes of the same kind or main ingredient as one that isn't sold, most alike first. Unrelated dishes are never offered."""
+        asked, found = " ".join(food.read(self.words)), {}
+        self.ctx["checking"] = True
+        for words in food.look_for(asked):
+            r = yield from self.call("search_restaurants", query=words, city=self.ctx["city"], max_total=self.budget, limit=20)
+            if r["ok"]:
+                found |= {o["dish_id"]: o for o in self.ctx["options"]}
+        self.ctx["checking"] = False
+        close = food.closest(asked, {(o["name"], o.get("diet_type")) for o in found.values()})
+        score = {k: close.get((o["name"], o.get("diet_type")), 0) for k, o in found.items()}
+        self.ctx["options"] = [o for k, o in found.items() if score[k]]
+        pool = self.rank(self.ctx["options"], qty, True) or self.rank(self.ctx["options"], 1, True)
+        pool = sorted(pool, key=lambda o: (-score[o["dish_id"]], -(o["rating"] or 0), o["price"]))
+        pool = yield from self.check_menus(pool)
+        names, out = set(), []
+        for o in pool:  # three different dishes, not one dish in three sizes
+            if food.base(o["name"]) not in names:
+                names.add(food.base(o["name"]))
+                out.append(o)
+        return out[:3]
 
     def usual(self) -> Plan:
         last = self.taste["last_order"]
@@ -651,9 +676,14 @@ class Turn(ManyItems):
         i = self.target()
         if not i:
             return f"I don't see that in your cart. You have {self.lines()}."
-        r = yield from self.call("add_to_cart", dish_id=i["dish_id"], quantity=0, mode="set")
+        some = re.search(rf"\b(?:remove|delete|drop|hatao|hata do|take (?:out|off))\s+(\d{{1,2}}|{'|'.join(nlu.NUM)})\b(?!\s*$)", self.t)
+        left = max(0, i["quantity"] - nlu.to_int(some.group(1))) if some else 0  # "remove one burger" out of three leaves two
+        r = yield from self.call("add_to_cart", dish_id=i["dish_id"], quantity=left, mode="set")
         if not r["ok"]:
             return r["error"]["message"]
+        if left:
+            r = yield from self.call("view_cart")
+            return f"Took out {i['quantity'] - left} × {i['name']}, so {left} {'is' if left == 1 else 'are'} left." + (f"\n\n{self.receipt(r['result'])}" if r["ok"] else "")
         if not self.cart["items"]:
             return f"Removed {i['name']}. Your cart is empty now. What would you like instead?"
         return (yield from self.preview(f"Removed {i['name']}."))

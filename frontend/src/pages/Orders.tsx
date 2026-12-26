@@ -21,7 +21,7 @@ export default function Orders() {
           const live = o.status !== 'DELIVERED' && o.status !== 'CANCELLED'
           return (
             <li key={o.order_id} className="group relative grid grid-cols-[5rem_1fr] gap-x-5 gap-y-2 py-6 sm:grid-cols-[8rem_1fr_auto]">
-              <DishPhoto name={o.items[0]?.name ?? ''} category={o.items[0]?.category} className="h-20 w-full rounded-lg sm:h-24" />
+              <DishPhoto photos={o.items[0]?.photos} name={o.items[0]?.name ?? ''} category={o.items[0]?.category} className="h-20 w-full rounded-lg sm:h-24" />
               <div className="min-w-0"><h2 className="text-xl sm:text-2xl"><Link to={`/orders/${o.order_id}/track`} className="after:absolute after:inset-0 group-hover:text-gold">{o.restaurant_name}</Link></h2><p className="mt-1">{o.items.map((i) => `${i.quantity} × ${i.name}`).join(', ')}</p><p className="text-oat">{new Date(o.placed_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}, {o.code}</p></div>
               <div className="max-sm:col-start-2 sm:text-right"><p className={`font-bold ${live ? 'text-sky' : o.status === 'CANCELLED' ? 'text-coral' : 'text-gold'}`}>{STATUS[o.status]}</p><p className="text-xl font-bold tabular-nums">{rupees(o.totals.total)}</p>{!live && <div className="mt-2"><Reorder o={o} /></div>}</div>
             </li>

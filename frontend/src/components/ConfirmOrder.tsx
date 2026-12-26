@@ -10,13 +10,13 @@ import { useCountdown } from './Bill'
 import { DishPhoto } from './DishPhoto'
 import { DietMark } from './ui'
 
-type Line = { name: string; category: string; diet_type: string | null; quantity: number; unit_price: number; line_total: number; options?: { code: string; name: string; price: number }[] }
+type Line = { photos?: string[]; name: string; category: string; diet_type: string | null; quantity: number; unit_price: number; line_total: number; options?: { code: string; name: string; price: number }[] }
 
 export const Lines = ({ items, photos }: { items: Line[]; photos?: boolean }) => (
   <ul className="divide-y divide-line">
     {items.map((i, n) => (
       <li key={n} className="flex items-start gap-4 py-3.5">
-        {photos && <DishPhoto name={i.name} category={i.category} className="size-16 shrink-0 rounded-lg" />}
+        {photos && <DishPhoto photos={i.photos} name={i.name} category={i.category} className="size-16 shrink-0 rounded-lg" />}
         <div className="min-w-0 flex-1"><p className="flex items-start gap-2 text-lg font-semibold leading-snug"><span className="mt-1"><DietMark type={i.diet_type} /></span>{i.name}</p>
           {!!i.options?.length && <p className="text-oat">{i.options.map((o) => (o.price ? `${o.name} (+${rupees(o.price)})` : o.name)).join(', ')}</p>}
           <p className="text-oat tabular-nums">{i.quantity} × {rupees(i.unit_price)}</p></div>

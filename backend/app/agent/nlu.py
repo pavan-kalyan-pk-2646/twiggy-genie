@@ -223,7 +223,7 @@ lunch dinner breakfast snack snacks one two three four five six seven eight nine
 kuch mujhe chahiye karo kardo kar do mera meri hai hain teekha tikha teekhi nahi mangwa mangwao mangwado mangao khana bhookh lagi andar ke ka ki ko se kam tak wala wali
 hatao dikhao dikha kya accha achha bhai yaar ek teen mein me main hoon hun hu aur ya bina go ahead keep make just also then plus let lets how about maybe try into
 him her them okay ok yes different another other else somewhere available options option craving mood feel feeling comfort swap replace change instead thing things
-checkout check bill preview proceed confirm confirmed cancel track status what's who's there's menu whole item items remove delete drop one ones order orders dish extra up out if all i'm i've don't dont want's here's strictly bucks rate time takes take deal affordable value sasta saste sasti jaldi""".split())
+checkout check bill preview proceed confirm confirmed cancel track status what's who's there's menu whole item items remove delete drop one ones order orders dish extra up out if all i'm i've don't dont want's here's strictly first second third fourth last bucks rate time takes take deal affordable value sasta saste sasti jaldi""".split())
 
 
 _CITY = re.compile(r"(?:\b(?:in|at|near|around|within|to|from)\s+|,\s*)(" + "|".join(sorted((re.escape(c) for c in (*CITY_CENTRES, *CITY_ALIASES)), key=len, reverse=True)) + r")\b(?:\s+city\b)?", re.I)
@@ -241,7 +241,7 @@ def food_words(text: str) -> str:
     for p in _ALLERGY_PATTERNS:
         t = re.sub(p, " ", t)
     t = re.sub(r"\b(chilli|chili)\b", "chilli", t)
-    keep_veg = re.search(r"\bveg (biryani|noodles?|burger|roll|pizza|momos?|manchurian|fried|hakka)", t)
+    keep_veg = re.search(r"\bveg(?:gie|etable)? (?:dum |hakka |fried |spring |steamed )?(biryani|noodles?|burgers?|rolls?|pizzas?|momos?|manchurian|rice|chow ?mein|thali|sandwich|wrap|curry|pulao)\b", t)
     words = [w for w in re.findall(r"[a-z][a-z']+", t) if w not in _STOP]
     return " ".join((["veg"] if keep_veg else []) + words)
 

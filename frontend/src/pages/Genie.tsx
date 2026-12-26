@@ -33,18 +33,19 @@ export default function GeniePage() {
 
   const ask = useCallback(async (t: string, confirm?: string) => {
     if (!t.trim() || useChat.getState().busy) return
-    setText(''); setCartOpen(false)
+    setText(''); setCheck(false); setCartOpen(false)
     if (canSpeak) speechSynthesis.cancel()
     const reply = await send(t.trim(), confirm)
     if (reply && loud.current && canSpeak) speak(reply, () => {})
   }, [send])
   const askText = useCallback((t: string) => void ask(t), [ask])
-  const voice = useVoice((t, final) => { setText(t); if (final) void ask(t) })
+  const [check, setCheck] = useState(false)
+  /** Clear speech is sent like typed text. Unclear speech stays in the box, and the customer decides. */
+  const voice = useVoice(({ text: t, final, sure }) => { setText(t); setCheck(final && !sure); if (!final) return; if (sure) void ask(t); else input.current?.focus() })
   const closeCart = useCallback(() => setCartOpen(false), [])
 
   useEffect(() => { void api<{ note: string }>('/api/genie/status').then(setStatus, () => {}) }, [])
   useEffect(() => () => { if (canSpeak) speechSynthesis.cancel() }, [])
-  useEffect(() => { if (voice.error) say(voice.error, true) }, [voice.error, say])
   const first = useRef(true)
   useEffect(() => {
     if (!first.current) return
@@ -90,12 +91,13 @@ export default function GeniePage() {
             </div></div>
             {group && <div className="px-3 pt-3"><GroupForm ask={askText} busy={busy} close={() => setGroup(false)} /></div>}
             <form onSubmit={submit} className="border-t border-line p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+              <p role="status" className={`px-2 text-base ${voice.on || check || voice.error ? 'pb-2' : ''} ${voice.error ? 'text-coral' : 'text-gold'}`}>{voice.on ? (text ? 'Listening. Your words appear below.' : 'Listening. Say what you’d like, or press the microphone to stop.') : voice.error || (check ? 'I’m not sure I heard that right. Check the words, then press send.' : '')}</p>
               <div className="flex items-end gap-1.5 rounded-2xl bg-white/10 p-1.5 ring-1 ring-line focus-within:ring-2 focus-within:ring-gold">
                 <label htmlFor="ask" className="sr-only">Message Genie</label>
                 <textarea id="ask" ref={input} rows={1} value={text} maxLength={1000} onChange={(e) => setText(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); submit() } }}
-                  placeholder={voice.on ? 'Listening' : 'What would you like to eat?'} className="field-sizing-content max-h-32 min-h-11 flex-1 resize-none bg-transparent px-3 py-2 text-lg outline-none placeholder:text-oat" />
-                {voice.supported && <button type="button" className={`${icon} ${voice.on ? 'bg-coral text-midnight hover:bg-coral' : ''}`} onClick={voice.toggle} disabled={busy} aria-pressed={voice.on} aria-label={voice.on ? 'Stop listening' : 'Speak instead of typing'}>{voice.on ? <MicOff className="size-5" /> : <Mic className="size-5" />}</button>}
+                  placeholder={voice.on ? 'Listening…' : 'What would you like to eat?'} className="field-sizing-content max-h-32 min-h-11 flex-1 resize-none bg-transparent px-3 py-2 text-lg outline-none placeholder:text-oat" />
+                {<button type="button" title={voice.supported ? undefined : 'Voice input is not available in this browser'} className={`${icon} ${voice.supported ? '' : 'opacity-60'} ${voice.on ? 'bg-coral text-midnight hover:bg-coral' : ''}`} onClick={voice.toggle} disabled={busy} aria-pressed={voice.on} aria-label={voice.on ? 'Stop listening' : 'Speak instead of typing'}>{voice.on ? <MicOff className="size-5" /> : <Mic className="size-5" />}</button>}
                 {busy ? <button type="button" className={`${icon} bg-white/18`} onClick={stop} aria-label="Stop"><Square className="size-4 fill-current" /></button>
                   : <button className={`${icon} bg-violet text-ivory hover:bg-violet hover:brightness-110 disabled:opacity-50`} disabled={!text.trim()} aria-label="Send"><ArrowUp className="size-5" strokeWidth={2.6} /></button>}
               </div>

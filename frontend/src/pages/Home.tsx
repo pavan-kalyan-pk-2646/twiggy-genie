@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronRight, MapPin, Sparkles } from 'lucide-react'
+import { ArrowRight, ChevronRight, MapPin, Sparkles, Mic, MicOff } from 'lucide-react'
 import { useCallback, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { DishRow } from '../components/DishCard'
@@ -13,6 +13,7 @@ import { useFavourites } from '../lib/favourites'
 import { allergenName, DIET_LABEL, rupees, STATUS, useLoad, useTitle } from '../lib/format'
 import { sectionDish } from '../lib/sections'
 import { useStore } from '../lib/store'
+import { useVoice } from '../lib/voice'
 import type { HomeData } from '../lib/types'
 
 /** Time of day comes from the device clock; there is no weather or other guessed context. */
@@ -32,6 +33,7 @@ export default function Home() {
   useTitle('Discover')
   const { user, cart, isNew } = useStore(), [placing, setPlacing] = useState(false), closePlace = useCallback(() => setPlacing(false), []), nav = useNavigate(), [wish, setWish] = useState(''), [hello, ideas] = moment(new Date().getHours()), fav = useFavourites()
   const res = useLoad(() => api<HomeData>('/api/home'), [user?.city, user && placeLine(currentAddress(user)), user?.diet, user?.allergens.join()]), h = res.data
+  const voice = useVoice(({ text, final, sure }) => { setWish(text); if (final && sure) nav('/genie', { state: { ask: text } }) })
   if (!user) return null
   const name = user.full_name.split(' ')[0], spot = currentAddress(user)
   const ask = (t: string) => t.trim() && nav('/genie', { state: { ask: t.trim() } })
@@ -47,7 +49,8 @@ export default function Home() {
           <p className="mt-3 text-oat">Showing food for: {limits.join(', ')}. <Link to="/preferences" className="font-semibold text-gold underline underline-offset-4">Change</Link></p></div>
         <form className="rounded-xl bg-plum p-5 ring-1 ring-line" onSubmit={(e: FormEvent) => { e.preventDefault(); ask(wish) }}>
           <label htmlFor="wish" className="flex items-center gap-2 text-lg font-bold"><Sparkles className="size-5 text-gold" />Or let Genie put it together</label>
-          <div className="mt-3 flex gap-2"><input id="wish" className="field" placeholder="A burger, fries and a cold coffee under ₹400" value={wish} onChange={(e) => setWish(e.target.value)} maxLength={500} /><button className="btn btn-gold shrink-0">Ask</button></div>
+          <div className="mt-3 flex gap-2"><input id="wish" className="field" placeholder="A burger, fries and a cold coffee under ₹400" value={wish} onChange={(e) => setWish(e.target.value)} maxLength={500} /><button type="button" onClick={voice.toggle} aria-pressed={voice.on} aria-label={voice.on ? 'Stop listening' : 'Speak instead of typing'} className={`btn shrink-0 px-3.5! ${voice.on ? 'bg-coral text-midnight' : 'btn-glass'}`}>{voice.on ? <MicOff className="size-5" /> : <Mic className="size-5" />}</button><button className="btn btn-gold shrink-0">Ask</button></div>
+          {(voice.on || voice.error) && <p role="status" className={`mt-2 ${voice.error ? 'text-coral' : 'text-gold'}`}>{voice.on ? 'Listening. Say what you’d like.' : voice.error}</p>}
           <div className="mt-3 flex flex-wrap gap-2">{ideas.map((i) => <button key={i} type="button" className="chip h-auto! whitespace-normal! text-left" onClick={() => ask(i)}>{i}</button>)}</div>
         </form>
       </section>

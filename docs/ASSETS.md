@@ -19,11 +19,12 @@ To rebuild it: `python art/relief.py art/relief-inputs frontend/public` (needs n
 
 ## Food photographs
 
-`public/images/food/dishes/` holds 82 photographs, most from Wikimedia Commons and a few from Flickr, all under CC BY, CC BY-SA, CC0 or public-domain terms. Each was chosen by looking at it **and** reading its title: the best-looking "kathi roll" turned out to be pork, and one "egg biryani" was shrimp. `art/photos/commons.json` records the page, author, licence and crop of each one, and the site shows them at `/photo-credits`. `node art/photos/publish-commons.mjs` rebuilds the files.
+`public/images/food/dishes/` holds 90 photographs, most from Wikimedia Commons and a few from Flickr, all under CC BY, CC BY-SA, CC0 or public-domain terms. Each was chosen by looking at it **and** reading its title: the best-looking "kathi roll" turned out to be pork, and one "egg biryani" was shrimp. `art/photos/commons.json` records the page, author, licence and crop of each one, and the site shows them at `/photo-credits`. `node art/photos/publish-commons.mjs` rebuilds the files.
 
 `public/images/food/burgers/` holds three pictures generated for this project.
 
-- They cover all 46 official dish names, so all 3,000 dishes. Eight demo items have no verified photo and say "No photo yet": Peri Peri Burger, Peri Peri French Fries, Paneer Tikka Wrap, Schezwan Noodles, Vegetable Spring Rolls, Chicken Tikka Pizza, Paneer Tikka Pizza and Ice Cream.
+- They cover every official dish name, so all 3,000 dishes, and every demo dish. `backend/app/data/dish_photos.json` ties each dish id to its photo; `python -m scripts.map_photos` writes it and the audit in [test-results/images](../test-results/images/report.md).
+- Five official photos were replaced on 26 December 2026 because they did not show the dish well enough. The reasons are in `art/photos/review.json`.
 - A restaurant is pictured by a dish it serves, because the dataset has no pictures of the restaurants.
 - `art/photos/generate.py` made the three burgers. It is not used any more: the laptop rebooted unexpectedly while it ran.
 

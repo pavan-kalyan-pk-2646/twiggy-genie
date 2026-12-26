@@ -25,4 +25,4 @@ The 3D and drawn art is geometry defined in code. Three burger pictures were gen
 - Genie calls whichever model you configure. With the default `offline` setting no AI model is called at all; a rule-based planner answers.
 - With a model configured, that provider receives chat messages, the saved diet and allergy limits, and tool results (menus, cart, orders, delivery address on a bill). It does not receive the customer's email, password or token.
 - Models can't loosen a limit, approve an order or set a price. See [ARCHITECTURE.md](../ARCHITECTURE.md#agent-turn).
-- Voice input uses the browser's speech service. In Chrome, audio is sent to Google for transcription.
+- Voice input uses the browser's own speech recognition: free, no key, Indian English. Chrome and Edge send the audio to their maker's service to transcribe it, so it needs a connection. Firefox has none, and the site says so. Unclear speech waits in the box for the customer to check.

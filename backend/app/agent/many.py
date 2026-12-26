@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 from collections.abc import Generator
 
-from ..services.catalog import tokens
+from ..services import food
 from . import nlu
 from .providers.base import Phase, ToolCall
 
@@ -26,9 +26,9 @@ def plain(name: str) -> str:
 
 
 def named(dishes: list[dict], words: str) -> list[dict]:
-    """Dishes whose name has every word asked for. Whole words, so "cola" is not found inside "chocolate"."""
-    want = set(tokens(words))
-    return [d for d in dishes if want and want <= set(tokens(plain(d["name"]))) and (d["category"] != "Combo Meal" or "combo" in words)]
+    """Dishes whose name has every word asked for, whatever the spelling. Whole words, so "cola" is not found inside "chocolate"."""
+    want = food.read(words, {plain(d["name"]) for d in dishes})
+    return [d for d in dishes if food.fit(want, d["name"], diet=d.get("diet_type")) >= food.NAME and (d["category"] != "Combo Meal" or "combo" in words)]
 
 
 def choose(dishes: list[dict], words: str) -> tuple[dict | None, list[str]]:
@@ -41,13 +41,13 @@ def choose(dishes: list[dict], words: str) -> tuple[dict | None, list[str]]:
     names = list(dict.fromkeys(plain(d["name"]) for d in hits))
     if not names:
         return None, []
-    want = tokens(words)
-    exact = [n for n in names if sorted(tokens(n)) == sorted(want)]
-    heads = {tokens(n)[-1] for n in names}
+    want = food.read(words, names)
+    exact = [n for n in names if food.fit(want, n) == food.EXACT]
+    heads = {food.words(n)[-1] for n in names}
     if not exact and len(names) > 1 and heads != {want[-1]}:
         return None, names
     # First the dish: the shortest name, then the best rated. Then its size: plain, regular, or the cheapest.
-    name = min(exact or names, key=lambda n: (len(tokens(n)), -max(d["rating"] or 0 for d in hits if plain(d["name"]) == n), min(d["price"] for d in hits if plain(d["name"]) == n)))
+    name = min(exact or names, key=lambda n: (len(food.words(n)), -max(d["rating"] or 0 for d in hits if plain(d["name"]) == n), min(d["price"] for d in hits if plain(d["name"]) == n)))
     size = lambda d: 0 if d["name"] == name else 1 if "(regular)" in d["name"].lower() else 2  # noqa: E731
     best = min((d for d in hits if plain(d["name"]) == name), key=lambda d: (size(d), d["price"]))
     return best, [n for n in names if n != plain(best["name"])] if not exact else []
@@ -123,7 +123,7 @@ class ManyItems:
             said.append("I haven't added anything yet.")
         if left:
             said.append("**Not added:**\n" + "\n".join(f"- {i.quantity} × {i.label or i.words}: {why}" for i, why in left))
-        said += notes
+        said += dict.fromkeys(notes)
         if cart and cart["items"]:
             said.append(self.receipt(cart))
         self.ctx["asks"] = asks
@@ -175,12 +175,12 @@ class ManyItems:
         if other := elsewhere[i.words]:
             return f"{place['name']} doesn't sell it. {other} does, but one order comes from one restaurant, so it needs its own order"
         drinks = [plain(d["name"]) for d in menu if d["safe_for_you"] and d["is_available"] and "beverage" in d["category"].lower()]
-        instead = f". {place['name']} has these drinks: {', '.join(dict.fromkeys(drinks[:4]))}" if drinks and set(tokens(i.words)) & COLA else ""
+        instead = f". {place['name']} has these drinks: {', '.join(dict.fromkeys(drinks[:4]))}" if drinks and set(food.words(i.words)) & COLA else ""
         return f"no open restaurant in {self.ctx['city'] or self.city} has it for you{instead}"
 
     @staticmethod
     def _option(d: dict, place: dict) -> dict:
-        return {"dish_id": d["dish_id"], "name": d["name"], "price": d["price"], "total": d["total_for_one"], "spice": d["spice_level"], "eta": d["eta_minutes"], "category": d["category"],
+        return {"dish_id": d["dish_id"], "name": d["name"], "price": d["price"], "total": d["total_for_one"], "spice": d["spice_level"], "eta": d["eta_minutes"], "category": d["category"], "diet_type": d["diet_type"],
                 "rating": d["rating"], "restaurant_id": place["restaurant_id"], "restaurant": place["name"], "cuisines": place.get("cuisines", [])}
 
     def ask_next(self) -> str:

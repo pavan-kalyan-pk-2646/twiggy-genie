@@ -10,7 +10,7 @@ import { DietMark, Rating } from './ui'
 
 function Suggestions({ title, dishes, pick }: { title: string; dishes: Dish[]; pick: (d: Dish) => void }) {
   if (!dishes.length) return null
-  return <section className="mt-7"><h3 className="text-xl">{title}</h3><ul className="scrollbar-none mt-3 flex gap-3 overflow-x-auto pb-1">{dishes.map((d) => <li key={d.dish_id} className="w-36 shrink-0"><button type="button" onClick={() => pick(d)} className="block w-full text-left hover:text-gold"><DishPhoto name={d.name} category={d.category} description={d.description} className="aspect-[4/3] w-full rounded-lg" /><span className="mt-1.5 line-clamp-2 block text-base font-semibold leading-snug">{d.name}</span><span className="text-base opacity-80">{rupees(d.price)}</span></button></li>)}</ul></section>
+  return <section className="mt-7"><h3 className="text-xl">{title}</h3><ul className="scrollbar-none mt-3 flex gap-3 overflow-x-auto pb-1">{dishes.map((d) => <li key={d.dish_id} className="w-36 shrink-0"><button type="button" onClick={() => pick(d)} className="block w-full text-left hover:text-gold"><DishPhoto photos={d.photos} name={d.name} category={d.category} description={d.description} className="aspect-[4/3] w-full rounded-lg" /><span className="mt-1.5 line-clamp-2 block text-base font-semibold leading-snug">{d.name}</span><span className="text-base opacity-80">{rupees(d.price)}</span></button></li>)}</ul></section>
 }
 
 /** One dish in full: what the menu says, what it leaves out, choices with their prices, and what goes with it. */
@@ -37,7 +37,7 @@ export function DishDialog({ d: first, open, close }: { d: Dish; open: boolean; 
   ]
   return (
     <dialog ref={box} className="dish-dialog paper" aria-label={d.name} onClose={close} onClick={(e) => { if (e.target === box.current) close() }}>
-      <div className="relative"><DishPhoto large eager name={d.name} category={d.category} description={d.description} className="h-60 w-full sm:h-80" />
+      <div className="relative"><DishPhoto large eager photos={d.photos} name={d.name} category={d.category} description={d.description} className="h-60 w-full sm:h-80" />
         <button type="button" className="control absolute right-3 top-3 bg-abyss/80" onClick={close} aria-label="Close"><X /></button>{signedIn && <HeartButton d={d} className="absolute right-16 top-3 size-11!" />}</div>
       <div className="p-5 sm:p-6">
         <h2 className="flex items-start gap-2 text-3xl"><span className="mt-2"><DietMark type={d.diet_type} /></span>{d.name}</h2>

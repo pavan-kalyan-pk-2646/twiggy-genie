@@ -63,7 +63,7 @@ export function MenuLine({ d, open }: { d: Dish; open: boolean }) {
   const blocked = !d.safe_for_you, [more, setMore] = useState(false)
   return (
     <li className={`grid grid-cols-[1fr_auto] items-start gap-x-5 gap-y-1 border-b border-ink/12 py-5 last:border-0 sm:grid-cols-[6.5rem_1fr_auto] ${blocked ? 'text-ink/75' : ''}`}>
-      <DishPhoto name={d.name} category={d.category} description={d.description} className={`row-span-2 h-20 w-full rounded-lg max-sm:hidden ${blocked ? 'opacity-50 grayscale' : ''}`} />
+      <DishPhoto photos={d.photos} name={d.name} category={d.category} description={d.description} className={`row-span-2 h-20 w-full rounded-lg max-sm:hidden ${blocked ? 'opacity-50 grayscale' : ''}`} />
       <div className="min-w-0">
         <h4 className="flex items-baseline gap-2 text-lg font-bold leading-snug">
           <span className="translate-y-0.5"><DietMark type={d.diet_type} /></span><button type="button" onClick={() => setMore(true)} aria-haspopup="dialog" className={`text-left hover:text-gold hover:underline ${blocked ? 'line-through decoration-1' : ''}`}>{d.name}</button><Spice level={d.spice_level} />

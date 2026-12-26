@@ -14,7 +14,7 @@ from ..clock import now_ist
 from ..config import get_settings
 from ..errors import DomainError
 from ..models import PUBLIC_IDS, Address, Cuisine, Dish, Restaurant, RestaurantCuisine, User
-from . import geo
+from . import food, geo
 from .guardrails import DIET_ALLOWS, Constraints, dish_violations, looks_like_injection
 from .users import delivery_address, measured_from
 
@@ -93,6 +93,8 @@ class SearchHit:
     open: bool
     dishes: list[Dish]
     score: float
+    named: bool = False  # the customer wrote this restaurant's name
+    fit: int = 0         # how well its best dish answers the search
 
 
 SIDE_CATEGORIES = {"beverage", "beverages", "bread", "breads", "dessert", "desserts", "soup", "drinks"}
@@ -110,14 +112,38 @@ def _like(tok: str) -> str:
     return f"%{tok}%"  # tokens are [a-z0-9] only, so no LIKE wildcards can be smuggled in
 
 
-def _text(d: Dish) -> str:
-    """What a dish can be found by. "Crispy" and "cheesy" live in descriptions, unless the description is one we withhold."""
-    return f"{d.name} {d.category} {'' if looks_like_injection(d.description) else d.description}".lower()
-
-
 def _in(tok: str, text: str) -> bool:
     """Words match inside words ("noodle" in "noodles"); numbers must match whole, or "7" would find "Dosa Junction 97"."""
     return tok in text.split() if tok.isdigit() else tok in text
+
+
+def rate(want: tuple[str, ...], rows, restaurants: dict[uuid.UUID, Restaurant]) -> tuple[dict[uuid.UUID, float], set[uuid.UUID]]:
+    """Which dishes answer a search and how well, best first in number. `rows` need id, restaurant_id, name, category, diet_type and description.
+
+    A restaurant's name counts when it is written in full ("Biryani Hub 34"), when it goes with a dish ("dosa at Spice House"), or when nothing on
+    any menu matches. So "biryani" means the dish, even with a seafood place called Biryani Hub about.
+    """
+    fits: dict[uuid.UUID, float] = {}
+    place = {rid: food.words(f"{r.name} {r.area}") for rid, r in restaurants.items()}
+    kinds = {rid: " ".join(c.name for c in r.cuisines) for rid, r in restaurants.items()}
+    whole = {rid for rid, r in restaurants.items() if want and set(food.words(r.name)) <= set(want)}
+    for d in rows:
+        text = "" if looks_like_injection(d.description or "") else d.description or ""
+        n = food.fit(want, d.name, d.category, d.diet_type, kinds[d.restaurant_id], text)
+        if not n and d.restaurant_id in whole:
+            rest = tuple(w for w in want if w not in place[d.restaurant_id])
+            n = food.fit(rest, d.name, d.category, d.diet_type, kinds[d.restaurant_id], text) if rest else 0.5
+        if n:
+            fits[d.id] = n + (food.closeness(want, d.name) * 0.9 if n >= food.NAME else 0)
+    if not fits:
+        for d in rows:
+            here = place[d.restaurant_id]
+            rest = tuple(w for w in want if not (w in here or not w.isdigit() and any(x.startswith(w) for x in here)))
+            if not any(w not in rest and not food.known(w) for w in want):
+                continue  # "egg biryani" is not an egg dish at Biryani Express
+            if len(rest) < len(want) and (not rest or food.fit(rest, d.name, d.category, d.diet_type, kinds[d.restaurant_id]) >= food.KIND):
+                fits[d.id] = 0.5 if not rest else 1
+    return fits, whole
 
 
 def search(s: Session, user: User | None, f: SearchFilters, constraints: Constraints) -> list[SearchHit]:
@@ -138,7 +164,7 @@ def search(s: Session, user: User | None, f: SearchFilters, constraints: Constra
         return []
 
     allowed = DIET_ALLOWS[constraints.diet]
-    dq = select(Dish).where(Dish.restaurant_id.in_(restaurants), Dish.is_available.is_(True)).options(subqueryload(Dish.allergens))
+    dq = select(Dish).where(Dish.restaurant_id.in_(restaurants), Dish.is_available.is_(True))
     if constraints.diet != "nonveg":
         dq = dq.where(Dish.diet_type.in_(allowed))
     if f.max_price is not None:
@@ -149,44 +175,28 @@ def search(s: Session, user: User | None, f: SearchFilters, constraints: Constra
         dq = dq.where(Dish.spice_level >= f.min_spice)
     if f.max_spice is not None:
         dq = dq.where(Dish.spice_level <= f.max_spice)
-    want = tokens(f.query)
+    want, fits = (), {}
     r_text = {rid: f"{r.name} {' '.join(c.name for c in r.cuisines)} {r.area}".lower() for rid, r in restaurants.items()}
-    if want:
-        by_restaurant = [rid for rid, txt in r_text.items() if any(t in txt for t in want)]
-        dq = dq.where(or_(*[Dish.name.ilike(_like(t)) for t in want], *[Dish.category.ilike(_like(t)) for t in want], *[Dish.description.ilike(_like(t)) for t in want],
-                          Dish.restaurant_id.in_(by_restaurant)))
+    whole: set[uuid.UUID] = set()  # restaurants the customer named in full: their whole menu is the answer
+    if f.query.strip():
+        rows = s.execute(dq.with_only_columns(Dish.id, Dish.restaurant_id, Dish.name, Dish.category, Dish.diet_type, Dish.description)).all()
+        want = food.read(f.query, {*(food.base(x.name) for x in rows), *(r.name for r in restaurants.values()), *(r.area for r in restaurants.values() if r.area)})
+        fits, whole = rate(want, rows, restaurants)
+        dq = dq.where(Dish.id.in_(fits))
 
     matched: dict[uuid.UUID, list[tuple[float, Dish]]] = {}
-    for d in s.scalars(dq):
-        if dish_violations(d, constraints):
-            continue
-        text = _text(d)
-        hits = sum(1 for t in want if t in text) + 0.6 * sum(1 for t in want if t not in text and t in r_text[d.restaurant_id])
-        by_name = bool(want) and all(_in(t, r_text[d.restaurant_id]) for t in want)
-        if want and not by_name and hits < len(want) * 0.6:  # every meaningful word has to land somewhere
-            continue
-        if want and not by_name and not any(t in text for t in want):
-            continue
-        matched.setdefault(d.restaurant_id, []).append((hits, d))
-
-    if want:
-        # "biryani" means the dish, even when a seafood place is called Biryani Hub. A restaurant's name only counts when no dish
-        # matches, or when the customer wrote the whole name. And once some dish is all of "masala dosa", a dish that is only
-        # "masala" is not an answer, even from a place called Dosa Co.
-        texts = {d.id: _text(d) for ps in matched.values() for _, d in ps}
-        if any(all(t in x for t in want) for x in texts.values()):
-            for rid in list(matched):
-                if not set(tokens(restaurants[rid].name)) <= set(want):
-                    kind = " ".join(c.name for c in restaurants[rid].cuisines).lower()
-                    matched[rid] = [p for p in matched[rid] if any(t in texts[p[1].id] for t in want) and all(t in texts[p[1].id] or t in kind for t in want)]
-                    if not matched[rid]:
-                        del matched[rid]
-                        r_text[rid] = ""
+    for d in s.scalars(dq.options(subqueryload(Dish.allergens))) if fits or not want else ():
+        if not dish_violations(d, constraints):
+            matched.setdefault(d.restaurant_id, []).append((fits[d.id] if want else 0, d))
+    if want and matched:  # judged again without the dishes this customer can't have
+        top = max(n for ps in matched.values() for n, _ in ps)
+        if top >= food.NAME:
+            matched = {rid: ps for rid, ps in ((rid, [p for p in ps if p[0] >= food.NAME or rid in whole]) for rid, ps in matched.items()) if ps}
     narrowed = bool(want or f.max_price is not None or f.min_price is not None or f.min_spice is not None or f.max_spice is not None)
     out: list[SearchHit] = []
     for rid, r in restaurants.items():
         pairs = matched.get(rid, [])
-        name_match = bool(want) and all(_in(t, r_text[rid]) for t in want)
+        name_match = rid in whole or bool(want) and not matched and all(_in(t, r_text[rid]) for t in want)
         if not pairs and (f.require_dishes or (narrowed and not name_match)):
             continue
         opened = is_open(r)
@@ -206,14 +216,14 @@ def search(s: Session, user: User | None, f: SearchFilters, constraints: Constra
             elif eta > f.max_eta_minutes:
                 continue
         best = max((p[0] for p in pairs), default=0)
-        score = best * 10 + float(r.rating or 0) * 2 - eta / 15 + (3 if opened else -20) + (4 if name_match else 0)
-        out.append(SearchHit(r, dist, eta, opened, dishes, score))
+        score = float(r.rating or 0) * 2 - eta / 15 + (3 if opened else -20) + (4 if name_match else 0)
+        out.append(SearchHit(r, dist, eta, opened, dishes, score, rid in whole, int(best)))
     keys = {
         "rating": lambda h: (-h.open, -float(h.restaurant.rating or 0)),
         "eta": lambda h: (-h.open, h.eta_minutes),
         "price": lambda h: (-h.open, min(d.price for d in h.dishes) if h.dishes else (h.restaurant.price_for_two or Decimal(99999)) / 2),
     }
-    out.sort(key=keys.get(f.sort, lambda h: -h.score))
+    out.sort(key=keys.get(f.sort, lambda h: (-h.named, -h.fit, -h.open, -h.score)))  # the dish itself, then dishes like its name, then its kind
     return out[: f.limit]
 
 

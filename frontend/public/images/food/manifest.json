@@ -1,6 +1,6 @@
 {
  "about": "One photograph per dish name. Each shows the kind of dish, not a restaurant’s own plate. Entries without a source were AI-generated for this project.",
- "count": 85,
+ "count": 93,
  "images": [
   {
    "dish": "Chicken Kathi Roll",
@@ -156,15 +156,6 @@
    "source": "https://commons.wikimedia.org/wiki/File:A_close-up_of_Chicken_Chettinad.jpg"
   },
   {
-   "dish": "Schezwan Fried Rice",
-   "image": "/images/food/dishes/schezwan-fried-rice.webp",
-   "thumbnail": "/images/food/dishes/schezwan-fried-rice-480.webp",
-   "author": "Thamizhpparithi Maari",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Schezwan_fried_rice.jpg"
-  },
-  {
    "dish": "Vada Pav",
    "image": "/images/food/dishes/vada-pav.webp",
    "thumbnail": "/images/food/dishes/vada-pav-480.webp",
@@ -190,15 +181,6 @@
    "license": "CC BY-SA 2.0",
    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Kung_Pao_Chicken_-_Jadeland_Restaurant,_Ottawa_(6453176819).jpg"
-  },
-  {
-   "dish": "Egg Fried Rice",
-   "image": "/images/food/dishes/egg-fried-rice.webp",
-   "thumbnail": "/images/food/dishes/egg-fried-rice-480.webp",
-   "author": "ProjectManhattan",
-   "license": "CC BY-SA 3.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Egg_fried_rice.jpg"
   },
   {
    "dish": "Pani Puri",
@@ -280,15 +262,6 @@
    "license": "CC BY-SA 4.0",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Egg_biriyani_kerala_style.jpg"
-  },
-  {
-   "dish": "Paneer Biryani",
-   "image": "/images/food/dishes/paneer-biryani.webp",
-   "thumbnail": "/images/food/dishes/paneer-biryani-480.webp",
-   "author": "Vis M",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Paneer_Biriyani_02.jpg"
   },
   {
    "dish": "Bhel Puri",
@@ -516,24 +489,6 @@
    "source": "https://commons.wikimedia.org/wiki/File:Mysore_masala_dosa_in_Mysuru,_July_2013.jpg"
   },
   {
-   "dish": "Prawn Curry",
-   "image": "/images/food/dishes/prawn-curry.webp",
-   "thumbnail": "/images/food/dishes/prawn-curry-480.webp",
-   "author": "Joegoaukfishcurry2",
-   "license": "CC BY-SA 2.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Goan_Prawn_Curry_Rice_(7127419411).jpg"
-  },
-  {
-   "dish": "Paneer Butter Masala",
-   "image": "/images/food/dishes/paneer-butter-masala.webp",
-   "thumbnail": "/images/food/dishes/paneer-butter-masala-480.webp",
-   "author": "Ganesh Mohan T",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Rotti_and_Paneer_Butter_Masala.jpg"
-  },
-  {
    "dish": "Rogan Josh",
    "image": "/images/food/dishes/rogan-josh.webp",
    "thumbnail": "/images/food/dishes/rogan-josh-480.webp",
@@ -739,6 +694,123 @@
    "license": "CC BY-SA 4.0",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:2020-03-25_14_49_42_A_McDonald%27s_chocolate_milk_shake_with_whipped_cream_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg"
+  },
+  {
+   "dish": "Paneer Butter Masala",
+   "image": "/images/food/dishes/paneer-butter-masala.webp",
+   "thumbnail": "/images/food/dishes/paneer-butter-masala-480.webp",
+   "author": "TabassumJawed",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Paneer_Butter_Masala_by_me.jpg"
+  },
+  {
+   "dish": "Egg Fried Rice",
+   "image": "/images/food/dishes/egg-fried-rice.webp",
+   "thumbnail": "/images/food/dishes/egg-fried-rice-480.webp",
+   "author": "Euniceyeoh07",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chinese_egg_fried_rice.jpg"
+  },
+  {
+   "dish": "Schezwan Fried Rice",
+   "image": "/images/food/dishes/schezwan-fried-rice.webp",
+   "thumbnail": "/images/food/dishes/schezwan-fried-rice-480.webp",
+   "author": "Sakurakat",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Veg_Triple_Schezwan_Fried_Rice_Vishwanand_2026-01-28.jpg"
+  },
+  {
+   "dish": "Prawn Curry",
+   "image": "/images/food/dishes/prawn-curry.webp",
+   "thumbnail": "/images/food/dishes/prawn-curry-480.webp",
+   "author": "Jubair1985",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bangladeshi_Prawn_Curry.jpg"
+  },
+  {
+   "dish": "Paneer Biryani",
+   "image": "/images/food/dishes/paneer-biryani.webp",
+   "thumbnail": "/images/food/dishes/paneer-biryani-480.webp",
+   "author": "Yakshitha",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Paneer_Biriyani.jpg"
+  },
+  {
+   "dish": "Chicken Tikka Pizza",
+   "image": "/images/food/dishes/chicken-tikka-pizza.webp",
+   "thumbnail": "/images/food/dishes/chicken-tikka-pizza-480.webp",
+   "author": "Cloud2225",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chicken_tikka_pizza_with_mint_drizzle.jpg"
+  },
+  {
+   "dish": "Paneer Tikka Pizza",
+   "image": "/images/food/dishes/paneer-tikka-pizza.webp",
+   "thumbnail": "/images/food/dishes/paneer-tikka-pizza-480.webp",
+   "author": "Barthateslisa",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tandoori_Paneer_Pizza_from_India.jpg"
+  },
+  {
+   "dish": "Ice Cream",
+   "image": "/images/food/dishes/ice-cream.webp",
+   "thumbnail": "/images/food/dishes/ice-cream-480.webp",
+   "author": "Missvain",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sweet_Scoops_Ice_Cream_-_July_2023_-_Sarah_Stierch.jpg"
+  },
+  {
+   "dish": "Paneer Tikka Wrap",
+   "image": "/images/food/dishes/paneer-tikka-wrap.webp",
+   "thumbnail": "/images/food/dishes/paneer-tikka-wrap-480.webp",
+   "author": "Shafana jasmine",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Paneer_kathi_roll_homemade.jpg"
+  },
+  {
+   "dish": "Peri Peri Burger",
+   "image": "/images/food/dishes/peri-peri-burger.webp",
+   "thumbnail": "/images/food/dishes/peri-peri-burger-480.webp",
+   "author": "Bahnfrend",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:PERinaise_Classic_Burger_%2B_Reg_PERi-PERi_Chips_%2B_Drink,_Nando%27s_Karawara,_2026_(02).jpg"
+  },
+  {
+   "dish": "Peri Peri French Fries",
+   "image": "/images/food/dishes/peri-peri-french-fries.webp",
+   "thumbnail": "/images/food/dishes/peri-peri-french-fries-480.webp",
+   "author": "Bahnfrend",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:PERinaise_Classic_Burger_%2B_Reg_PERi-PERi_Chips_%2B_Drink,_Nando%27s_Karawara,_2026_(02).jpg"
+  },
+  {
+   "dish": "Schezwan Noodles",
+   "image": "/images/food/dishes/schezwan-noodles.webp",
+   "thumbnail": "/images/food/dishes/schezwan-noodles-480.webp",
+   "author": "Yakshitha",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Schezwan_Noodles.jpg"
+  },
+  {
+   "dish": "Vegetable Spring Rolls",
+   "image": "/images/food/dishes/vegetable-spring-rolls.webp",
+   "thumbnail": "/images/food/dishes/vegetable-spring-rolls-480.webp",
+   "author": "YKanchan07",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Veg_spring_roll.jpg"
   },
   {
    "dish": "Classic Chicken Burger",

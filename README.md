@@ -93,7 +93,13 @@ LLM_PROVIDER=anthropic
 LLM_MODEL=claude-sonnet-5-6
 LLM_API_KEY=your-key
 
-# Or any OpenAI-compatible service. This one is Ollama on your own computer.
+# Groq. The free plan allows about 20 chat messages a day; after that the built-in planner answers and the chat says so.
+LLM_PROVIDER=openai_compatible
+LLM_MODEL=openai/gpt-oss-120b
+LLM_BASE_URL=https://api.groq.com/openai/v1
+LLM_API_KEY=your-key
+
+# Or any other OpenAI-compatible service. This one is Ollama on your own computer.
 LLM_PROVIDER=openai_compatible
 LLM_MODEL=qwen2.5:3b
 LLM_BASE_URL=http://127.0.0.1:11434/v1
@@ -130,12 +136,13 @@ cd backend
 $env:TEST_DATABASE_URL = "postgresql://twiggy:choose-one@127.0.0.1:5433/twiggy_test"   # erased on every run
 .venv\Scripts\python -m pytest
 .venv\Scripts\python -m scripts.check_live http://127.0.0.1:8000                        # black-box check of a running server
+.venv\Scripts\python -m scripts.check_brief http://127.0.0.1:8000                       # the brief's contract and 15 ordering tasks over MCP
 
 cd ..\frontend
 npm test
 ```
 
-Results on 26 December 2026: 341 backend tests, 68 frontend tests and 22 live checks, all passing.
+Results on 26 December 2026: 345 backend tests, 68 frontend tests, 22 live checks and 27 checks against the brief, all passing.
 
 | Required test | Where |
 |---|---|
@@ -201,7 +208,8 @@ None are shipped, so no password is in the repository. Create one on the sign-up
 | MCP server, evaluator tokens, safety rules | Working, tested |
 | Genie with the rule-based planner | Working, tested on all 40 official intents |
 | Genie with a language model | Works; only two intents tested, on a small local model |
-| Food photographs | All 46 official dish names, so all 3,000 dishes |
+| Food photographs | Every dish, official and demo |
+| Voice | Tested with simulated speech; a real microphone has not been tested yet |
 | Restaurant map | Working, tested. Street tiles come from OpenStreetMap |
 | Public deployment | Not done |
 

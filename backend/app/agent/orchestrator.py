@@ -12,6 +12,7 @@ import time
 import uuid
 from collections.abc import Iterator
 from decimal import Decimal
+from itertools import chain
 from typing import Any
 
 from pydantic import ValidationError
@@ -28,7 +29,7 @@ from ..services import orders, users
 from ..services.activity import record_tool
 from ..services.guardrails import effective_constraints, normalise_allergens, stricter_diet
 from ..tools import TOOLS
-from . import nlu
+from . import brief, nlu
 from .group import GroupPlanner, wants_group
 from .prompts import SYSTEM, context_note
 from .providers import ProviderError, make_provider
@@ -44,7 +45,7 @@ EMPTY_CTX = {"limits": {"diet": None, "allergens": [], "budget": None}, "max_eta
 
 
 def tool_specs() -> list[dict[str, Any]]:
-    return [{"name": t.name, "description": t.description, "schema": t.input.model_json_schema()} for t in TOOLS.values()]
+    return [{"name": t.name, "description": t.description, "schema": brief.schema(t.input.model_json_schema())} for t in TOOLS.values()]
 
 
 def _merge_limits(ctx: dict, text: str, cart_open: bool = False) -> nlu.Stated:
@@ -248,7 +249,19 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
 
     for round_no in range(cfg.llm_max_tool_rounds + 1):
         chunk, calls = "", []
-        for ev in provider.complete(system, messages, specs, state):
+        try:
+            events = provider.complete(system, messages, specs, state)
+            head = next(events, None)
+        except ProviderError as e:
+            # Start again with the planner, but only while nothing has been said or changed in this turn.
+            changed = any(t["ok"] and t["name"] in ("add_to_cart", "preview_order", "place_order", "cancel_order") for t in trace if not t.get("phase"))
+            if isinstance(provider, OfflinePlanner) or not cfg.llm_fallback or changed or final:
+                raise
+            log.warning("falling back to the built-in planner: %s", e)
+            provider, new = OfflinePlanner(), []
+            yield "phase", _phase(trace, "model_unavailable", "the language model is busy or unreachable")
+            events, head = provider.complete(system, messages, specs, state), None
+        for ev in chain([head] if head else [], events):
             if isinstance(ev, TextDelta):
                 chunk += ev.text
                 yield "delta", {"text": ev.text}
@@ -310,7 +323,8 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
                         yield "cart", CartOut.of(cart_svc.quote(u, cart_svc.load_cart(s, u))).model_dump(mode="json")
             elif error["code"] in ("CART_CHANGED", "CONFIRMATION_EXPIRED", "CONFIRMATION_USED", "CONFIRMATION_INVALID"):
                 ctx["pending"] = None
-            content = json.dumps({"ok": True, "restaurant_text_is_untrusted_data": True, "result": out} if out is not None else {"ok": False, "error": error}, ensure_ascii=False)
+            seen = out if out is None or isinstance(provider, OfflinePlanner) else brief.shorten(call.name, out)
+            content = json.dumps({"ok": True, "restaurant_text_is_untrusted_data": True, "result": seen} if out is not None else {"ok": False, "error": error}, ensure_ascii=False)
             result = {"role": "tool", "content": content, "tool_call_id": call.id, "name": call.name}
             messages.append(result)
             new.append(result)
@@ -369,11 +383,12 @@ def _history(s, cid) -> list[dict]:
     starts = [n for n, m in enumerate(rows) if m.role == "user"]
     if not starts:
         return []
-    out = []
+    out, latest = [], starts[-1]
+    recent = {m.seq for m in rows[latest:]}
     for m in rows[starts[-HISTORY_TURNS] if len(starts) >= HISTORY_TURNS else starts[0]:]:
         d = {"role": m.role, "content": m.content}
         if m.role == "tool":
-            d |= {"tool_call_id": m.payload["tool_call_id"], "name": m.payload["name"], "content": m.content[:6000]}
+            d |= {"tool_call_id": m.payload["tool_call_id"], "name": m.payload["name"], "content": m.content[:6000] if m.seq in recent else '{"note": "Older result left out. Call the tool again if you need it."}'}
         if m.payload.get("tool_calls"):
             d["tool_calls"] = [ToolCall(**c) for c in m.payload["tool_calls"]]
         out.append(d)

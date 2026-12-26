@@ -56,6 +56,9 @@ class Settings(BaseSettings):
     llm_base_url: str = ""
     llm_timeout_seconds: float = 60
     llm_max_tool_rounds: int = 12
+    # A short rate limit is waited out. A longer one, or a model that is down, is answered by the built-in planner, and the chat says so.
+    llm_max_wait_seconds: float = 15
+    llm_fallback: bool = True
     llm_price_input_per_million: float | None = None
     llm_price_output_per_million: float | None = None
 

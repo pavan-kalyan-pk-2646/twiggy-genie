@@ -65,3 +65,76 @@ def test_failures_become_friendly_errors(cls, endpoint):
         list(cls("m", "bad", endpoint["url"], 5).complete("s", MSGS, TOOLS, {}))
     with pytest.raises(ProviderError, match="could not be reached"):
         list(cls("m", "k", "http://127.0.0.1:9", 2).complete("s", MSGS, TOOLS, {}))
+
+
+def answer(text):
+    return [{"choices": [{"delta": {"content": text}}]}, "[DONE]"]
+
+
+@pytest.fixture
+def scripted(monkeypatch):
+    """A model endpoint that gives one prepared answer after another, and a Genie that uses it."""
+    from app.config import get_settings
+    box = {"script": [], "seen": []}
+
+    class H(BaseHTTPRequestHandler):
+        def do_POST(self):
+            box["seen"].append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+            status, headers, body = box["script"].pop(0) if box["script"] else (500, {}, "nothing left")
+            self.send_response(status)
+            for k, v in headers.items():
+                self.send_header(k, v)
+            self.end_headers()
+            self.wfile.write(body.encode() if isinstance(body, str) else "".join(f"data: {x if isinstance(x, str) else json.dumps(x)}\n\n" for x in body).encode())
+
+        def log_message(self, *a):
+            pass
+
+    srv = HTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    for k, v in {"llm_provider": "openai_compatible", "llm_model": "openai/gpt-oss-120b", "llm_api_key": "k", "llm_base_url": f"http://127.0.0.1:{srv.server_port}", "llm_max_wait_seconds": 1}.items():
+        monkeypatch.setattr(get_settings(), k, v)
+    yield box
+    srv.shutdown()
+
+
+def tool(name, **args):
+    return [{"choices": [{"delta": {"tool_calls": [{"index": 0, "id": "c1", "function": {"name": name, "arguments": json.dumps(args)}}]}}]}, "[DONE]"]
+
+
+def test_a_short_limit_and_a_garbled_tool_call_are_tried_again(endpoint, scripted):
+    from app.config import get_settings
+    scripted["script"] = [(429, {"Retry-After": "0"}, "slow down"), (400, {}, '{"error": {"code": "tool_use_failed"}}'), (200, {}, answer("Hello"))]
+    c = get_settings()
+    assert list(OpenAICompatible(c.llm_model, "k", c.llm_base_url, 5, 1).complete("s", MSGS, TOOLS, {})) == [TextDelta("Hello")]
+    assert len(scripted["seen"]) == 3 and scripted["seen"][0]["reasoning_effort"] == "low"
+
+
+def test_a_model_over_its_limit_hands_over_to_the_planner_and_says_so(world, customer, scripted):
+    from .test_agent import Chat
+    scripted["script"] = [(429, {"Retry-After": "3600"}, "daily limit")]
+    g = Chat(customer())
+    said = g.say("add 2 dal tadka and 1 paneer tikka to my cart")
+    assert g.cart() == {"Dal Tadka": 2, "Paneer Tikka": 1} and "Added" in said and len(scripted["seen"]) == 1
+
+
+def test_no_hand_over_once_the_model_has_changed_the_cart(world, customer, scripted):
+    c = customer()
+    dish = c.get("/api/dishes", params={"q": "dal tadka"}).json()["dishes"][0]["dish_id"]
+    scripted["script"] = [(200, {}, tool("add_to_cart", dish_id=dish, quantity=1)), (429, {"Retry-After": "3600"}, "daily limit")]
+    r = c.post("/api/genie/chat", json={"message": "add dal tadka to my cart"}).text
+    assert "MODEL_UNAVAILABLE" in r and "usage limit" in r
+    assert [i["quantity"] for i in c.get("/api/cart").json()["items"]] == [1]   # added once, not again by the planner
+
+
+def test_the_model_reads_a_short_version_with_every_safety_fact(world, customer, scripted):
+    c = customer(allergens=["peanuts"])
+    place = c.get("/api/restaurants").json()["restaurants"][0]["restaurant_id"]
+    scripted["script"] = [(200, {}, tool("get_menu", restaurant_id=place, include_unsafe=True)), (200, {}, answer("Here you are."))]
+    c.post("/api/genie/chat", json={"message": "show me the menu"})
+    sent = json.loads(scripted["seen"][1]["messages"][-1]["content"])["result"]
+    full = c.get(f"/api/restaurants/{place}/menu").json()
+    assert len(json.dumps(sent)) < len(json.dumps(full)) * 0.6 and "photos" not in json.dumps(sent)
+    blocked = {d["dish_id"] for d in full["dishes"] if not d["safe_for_you"]}
+    assert blocked <= {d["dish_id"] for d in sent["dishes"] if d.get("not_allowed_because")}
+    assert all(d["price"] and d["name"] for d in sent["dishes"])

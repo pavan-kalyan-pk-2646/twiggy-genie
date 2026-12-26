@@ -3,12 +3,13 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 import uuid
-from collections.abc import Iterator
+from collections.abc import Generator, Iterator
 
 import httpx
 
-from .base import Event, ProviderError, TextDelta, ToolCall, Usage
+from .base import Event, ProviderError, TextDelta, ToolCall, Usage, patience
 
 log = logging.getLogger("twiggy.llm")
 
@@ -16,7 +17,8 @@ log = logging.getLogger("twiggy.llm")
 class OpenAICompatible:
     name = "openai_compatible"
 
-    def __init__(self, model: str, api_key: str, base_url: str, timeout: float):
+    def __init__(self, model: str, api_key: str, base_url: str, timeout: float, max_wait: float = 0):
+        self.max_wait = max_wait
         self.model, self.key, self.url, self.timeout = model, api_key, (base_url or "https://api.openai.com/v1").rstrip("/"), timeout
 
     def _messages(self, system, messages):
@@ -34,13 +36,27 @@ class OpenAICompatible:
     def complete(self, system, messages, tools, state) -> Iterator[Event]:
         body = {"model": self.model, "messages": self._messages(system, messages), "stream": True, "stream_options": {"include_usage": True},
                 "tools": [{"type": "function", "function": {"name": t["name"], "description": t["description"], "parameters": t["schema"]}} for t in tools]}
+        if "gpt-oss" in self.model:
+            body["reasoning_effort"] = "low"  # quicker, and it leaves more of a small token allowance for the answer
         headers = {"Authorization": f"Bearer {self.key}"} if self.key else {}
+        for tried in range(100):
+            wait = yield from self._ask(body, headers, tried)
+            if wait is None:
+                return
+            time.sleep(wait)
+
+    def _ask(self, body, headers, tried) -> Generator[Event, None, float | None]:
+        """One request. Returns the seconds to wait before trying again, or None when it is answered."""
         calls: dict[int, dict] = {}
         try:
             with httpx.stream("POST", f"{self.url}/chat/completions", json=body, headers=headers, timeout=self.timeout) as r:
                 if r.status_code >= 400:
                     r.read()
                     log.error("model endpoint returned %s: %s", r.status_code, r.text[:500])
+                    if (wait := patience(r.status_code, r.headers.get("retry-after"), r.text, tried, self.max_wait)) is not None:
+                        return wait
+                    if r.status_code in (413, 429):
+                        raise ProviderError("The language model has reached its usage limit for now. Try again later.")
                     raise ProviderError(f"The language model rejected the request (HTTP {r.status_code}). Check LLM_MODEL, LLM_API_KEY and LLM_BASE_URL.")
                 for line in r.iter_lines():
                     if not line.startswith("data:") or line[5:].strip() == "[DONE]":
@@ -69,3 +85,4 @@ class OpenAICompatible:
             except json.JSONDecodeError:
                 args = {"_malformed": True}
             yield ToolCall(c["id"] or f"call_{uuid.uuid4().hex[:12]}", c["name"], args if isinstance(args, dict) else {"_malformed": True}, c["extra"])
+        return None

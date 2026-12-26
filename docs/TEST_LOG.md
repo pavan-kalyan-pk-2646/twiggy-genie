@@ -4,7 +4,8 @@ Written from the output of these commands on 26 December 2026, on Windows 11, Py
 
 | Command | Result |
 |---|---|
-| `python -m pytest tests` | 341 passed, 0 failed. Run as two halves side by side: 145 in 190 s and 196 in 116 s |
+| `python -m pytest tests` | 345 passed, 0 failed. Run as two halves: 145 and 200 |
+| `python -m scripts.check_brief http://127.0.0.1:8001` | 27 of 27: the token contract, 15 ordering tasks and traps over MCP, and search filters, checked against the dataset files |
 | `npm test` | 68 passed, 0 failed |
 | `python -m scripts.check_live http://127.0.0.1:8001` | 22 passed, 0 failed |
 | `python -m evals.run` | 63 of 63 intents, including all 40 official ones. Rule-based planner, no language model |
@@ -55,13 +56,13 @@ Not tested: speech from a person's microphone, a deployed copy, because there is
 | `test_mcp.py` | 9 |
 | `test_official.py` | 15 |
 | `test_order_sync.py` | 14 |
-| `test_providers.py` | 4 |
+| `test_providers.py` | 8 |
 | `test_photos.py` | 3 |
 | `test_search_words.py` | 36 |
 | `test_simulator.py` | 1 |
 | `test_spoken_requests.py` | 6 |
 | `test_website.py` | 5 |
-| **Total** | **341** |
+| **Total** | **345** |
 
 ## Frontend
 

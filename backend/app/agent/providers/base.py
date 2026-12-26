@@ -36,6 +36,24 @@ class ProviderError(Exception):
     """Safe to show to the customer."""
 
 
+WAITS = 3
+
+
+def patience(status: int, retry_after: str | None, body: str, tried: int, limit: float) -> float | None:
+    """Seconds to wait before asking the model again, or None to give up. Covers short rate limits, passing server trouble and a garbled tool call."""
+    if tried >= WAITS:
+        return None
+    if status == 400 and "tool_use_failed" in body:
+        return 0
+    if status == 429:
+        try:
+            wait = float(retry_after or 2 ** tried)
+        except ValueError:
+            wait = 2.0 ** tried
+        return wait if wait <= limit else None
+    return min(limit, 1 + tried) if status in (500, 502, 503, 529) else None
+
+
 Event = TextDelta | ToolCall | Usage | Phase
 
 

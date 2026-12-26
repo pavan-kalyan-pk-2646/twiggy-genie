@@ -24,7 +24,7 @@ from pathlib import Path
 URL = os.environ.get("EVAL_DATABASE_URL", "postgresql://twiggy:twiggy@localhost:5432/twiggy_eval")
 if "eval" not in URL.rsplit("/", 1)[-1]:
     raise SystemExit("EVAL_DATABASE_URL must name a database containing 'eval'; its contents are erased.")
-os.environ.update(DATABASE_URL=URL, LOG_LEVEL="ERROR", SIMULATION_SPEED="20")
+os.environ.update(DATABASE_URL=URL, LOG_LEVEL="ERROR", SIMULATION_SPEED="20", LLM_FALLBACK="false", LLM_MAX_WAIT_SECONDS="65")
 
 from alembic import command  # noqa: E402
 from alembic.config import Config  # noqa: E402
@@ -454,6 +454,8 @@ def main() -> int:
     data_out, md = report(results, meta)
     a.out.mkdir(parents=True, exist_ok=True)
     name = "report" if a.source == "dev_seed" else "official"
+    if meta["provider"]["is_language_model"]:
+        name += "-language-model"  # kept beside the planner's report, never over it
     if not a.only:  # one line per full run, so the dashboard can show progress over time
         with (a.out / "history.jsonl").open("a", encoding="utf-8") as f:
             f.write(json.dumps({"at": meta["generated_at"], "suite": name, "agent": meta["provider"]["model"] or "rule-based-planner", **data_out["summary"]}) + "\n")

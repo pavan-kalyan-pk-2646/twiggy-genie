@@ -346,6 +346,11 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
         fix = "\n\nTo be clear, not everything was added: " + " ".join(dict.fromkeys(refused))
         final += fix
         yield "delta", {"text": fix}
+    bill = next((c["data"] for c in cards if c["type"] == "preview"), None)
+    if bill and bill["needs_high_value_approval"] and ctx["pending"] and not isinstance(provider, OfflinePlanner) and not re.search(r"2,?000", final):
+        fix = "\n\nThis order is above ₹2,000, so please check the bill carefully. Do you confirm it?"
+        final += fix
+        yield "delta", {"text": fix}
     # A bill card is only useful while it can still be confirmed.
     if not ctx["pending"]:
         cards = [c for c in cards if c["type"] != "preview"]

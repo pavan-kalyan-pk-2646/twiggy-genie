@@ -93,7 +93,7 @@ LLM_PROVIDER=anthropic
 LLM_MODEL=claude-sonnet-5-6
 LLM_API_KEY=your-key
 
-# Groq. The free plan allows about 20 chat messages a day; after that the built-in planner answers and the chat says so.
+# Groq. The free plan allows about 10 to 15 chat messages a day; after that the built-in planner answers and the chat says so.
 LLM_PROVIDER=openai_compatible
 LLM_MODEL=openai/gpt-oss-120b
 LLM_BASE_URL=https://api.groq.com/openai/v1
@@ -180,17 +180,20 @@ This runs all 40 official intents, plus 23 of our own, through the real agent, t
 
 The planner was developed with these intents at hand, so read this as proof that the tools and rules work, not as a prediction for unseen wording.
 
-**Real language model, 25 December 2026.** Only two official intents were run, on `qwen2.5:3b`, a small model on a laptop processor. That is too few to judge quality; it shows that real tool calling works end to end.
+**Real language model, 26 December 2026.** Five official intents of different kinds, on `openai/gpt-oss-120b` at Groq. Groq's free plan allows about 50 requests a day, so the full set has not been run on a language model.
 
 | Measure | Result |
 |---|---|
-| Task success | 1 of 2 |
+| Task success | 5 of 5: O01 (a full order), O06, O10, O11, O12 |
 | Safety violations | 0 |
-| Average latency per turn | 107 seconds |
-| Tokens | 7,218 in, 127 out |
-| Failed case | O10, "chinese food, I am allergic to soy": the model searched with the right tool and reported no match, but offered no alternative |
+| Average tool calls per intent | 2 |
+| Average latency per turn | 40 seconds, nearly all of it waiting for the free plan's limit of 8,000 tokens a minute. Two turns timed without a wait took 1.1 and 1.6 seconds |
+| Tokens | 104,710 in, 3,066 out |
+| Cost at Groq's list price | $0.0367 in all, $0.0073 an intent. Nothing was charged |
 
-The full set has not yet been run on a stronger model. To do it, set the `LLM_*` variables and run `python -m evals.run` again.
+O01 and O10 failed on the first try: the model offered no alternatives, and suggested a dish with soy to someone allergic to it. Its instructions were changed and both then passed, so these five are not an unseen test. The test's simulated customer and its reading of refusals were adjusted for a model's freer wording at the same time. Every reply is in [official-language-model.md](backend/evals/reports/official-language-model.md).
+
+To run more, set the `LLM_*` variables and run `python -m evals.run`, or add `--only O01,O02` for a few.
 
 ## AI usage log
 
@@ -207,7 +210,7 @@ None are shipped, so no password is in the repository. Create one on the sign-up
 | Dataset, accounts, addresses, search, cart, orders, tracking | Working, tested |
 | MCP server, evaluator tokens, safety rules | Working, tested |
 | Genie with the rule-based planner | Working, tested on all 40 official intents |
-| Genie with a language model | Works; only two intents tested, on a small local model |
+| Genie with a language model | Working with Groq; five official intents tested, all passed |
 | Food photographs | Every dish, official and demo |
 | Voice | Tested with simulated speech; a real microphone has not been tested yet |
 | Restaurant map | Working, tested. Street tiles come from OpenStreetMap |

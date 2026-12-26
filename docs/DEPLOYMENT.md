@@ -21,7 +21,7 @@ One Render service runs the website, the API and `/mcp` on one address, from [Do
 2. **Render:** sign in with GitHub, choose **New > Blueprint**, and pick this repository. Paste the Neon string when it asks for `DATABASE_URL`.
 3. The first start creates the tables and imports the official dataset. The database must be in the same region as the service: the import makes about 8,700 small queries, which take seconds nearby and could take half an hour across the world.
 4. Run the check at the end of this page against the new address.
-5. **Language model:** on Render's Environment page, add `LLM_PROVIDER`, `LLM_MODEL`, `LLM_BASE_URL` and `LLM_API_KEY`. For Groq: `openai_compatible`, `openai/gpt-oss-120b`, `https://api.groq.com/openai/v1`. Groq's free plan allows 100 requests a day and 8,000 tokens a minute (December 2026), about 20 chat messages a day. After that the built-in planner answers and the chat says so.
+5. **Language model:** on Render's Environment page, add `LLM_PROVIDER`, `LLM_MODEL`, `LLM_BASE_URL` and `LLM_API_KEY`. For Groq: `openai_compatible`, `openai/gpt-oss-120b`, `https://api.groq.com/openai/v1`. Groq's free plan allows 200,000 tokens a day and 8,000 a minute (December 2026), about 10 to 15 chat messages a day. After that the built-in planner answers and the chat says so.
 
 The public address, allowed origin and MCP host come from Render's own variables. Set `PUBLIC_BASE_URL`, `CORS_ORIGINS` and `MCP_ALLOWED_HOSTS` only for a custom domain.
 

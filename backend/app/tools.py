@@ -30,7 +30,7 @@ class SearchRestaurantsIn(LimitArgs):
     query: str = Field("", max_length=120, description="Dish, craving or restaurant name, such as 'paneer biryani'. Leave empty to browse.")
     cuisine: str | None = Field(None, max_length=60)
     city: str | None = Field(None, max_length=80, description="Defaults to the customer's city.")
-    pure_veg_only: bool = Field(False, description="Only fully vegetarian restaurants.")
+    pure_veg_only: bool = Field(False, description="Only restaurants that serve no meat at all. Leave false for vegetarian customers unless they ask for a pure-veg place: their diet is always applied to dishes.")
     max_price: Rupees | None = Field(None, description="Maximum price of a single dish in rupees.")
     max_total: Rupees | None = Field(None, description="Maximum payable total for one portion, including fees.")
     min_rating: float | None = Field(None, ge=0, le=5)

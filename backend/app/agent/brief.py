@@ -54,8 +54,17 @@ def shorten(tool: str, out: dict) -> dict:
     return out
 
 
+_NOISE = {"exclusiveMinimum", "minLength", "maxLength", "maxItems", "pattern", "additionalProperties"}  # the server checks these anyway
+
+
 def schema(s):
-    """A tool's input schema without the titles that only repeat each field's name."""
+    """A tool's input schema in fewer words: no titles, no "or null" for optional fields, no limits only the server needs."""
     if isinstance(s, dict):
+        if "anyOf" in s:
+            kinds = [x for x in s["anyOf"] if x.get("type") != "null"]
+            one = next((x for x in kinds if x.get("type") == "number"), kinds[0] if len(kinds) == 1 else None)  # a price is also accepted as text
+            if one:
+                return schema({**one, **{k: v for k, v in s.items() if k != "anyOf"}})
+        s = {k: v for k, v in s.items() if k not in _NOISE and not (k == "default" and v in (None, "", False))}
         return {k: ({n: schema(p) for n, p in v.items()} if k in ("properties", "$defs") else schema(v)) for k, v in s.items() if not (k == "title" and isinstance(v, str))}
     return [schema(x) for x in s] if isinstance(s, list) else s

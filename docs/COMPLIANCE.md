@@ -25,7 +25,7 @@ Audited on 26 December 2026 against the project brief. PASS means a test or comm
 | 5.5 | "Place my order": preview, confirmation, then `place_order` | FAIL: the bill came with "add", so this message ordered at once | PASS | as 5.1 |
 | 5.6 | "Track my order" | PASS | PASS | as 5.1 |
 | 5.7 | Streaming, visible tool calls, live cart from the server | PASS | PASS | `app.test.tsx`, checked in a browser |
-| 5.8 | A real language model runs the tools | BLOCKED | **BLOCKED** | Needs an API key. Two intents ran on a small local model: 1 of 2 passed |
+| 5.8 | A real language model runs the tools | BLOCKED | PASS on 5 of 5 intents tried | `openai/gpt-oss-120b` at Groq, [report](../backend/evals/reports/official-language-model.md). The free plan is too small for all 40 |
 | **5M** | **Several dishes in one message** | | | |
 | 5M.1 | Three dishes with their own quantities | Not tested | PASS | `test_1_three_dishes_with_their_own_quantities` |
 | 5M.2 | Five dishes in one message | Not tested | PASS | `test_2_five_dishes_in_one_request` |
@@ -62,4 +62,4 @@ Audited on 26 December 2026 against the project brief. PASS means a test or comm
 | 10.3 | Public GitHub repository | BLOCKED | **BLOCKED** | Committed locally. The owner has to push it |
 | 10.4 | Working deployed application | BLOCKED | **BLOCKED** | `render.yaml` and `Dockerfile` are ready. Needs the owner's Render and Neon accounts |
 
-All evaluation results above come from the built-in rule-based planner, which is not a language model.
+Except for 5.8, all evaluation results above come from the built-in rule-based planner, which is not a language model.

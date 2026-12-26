@@ -120,7 +120,20 @@ def cannot_check(allergens: list[str]) -> list[str]:
 
 def cannot_check_message(names: list[str]) -> str:
     return (f"Allergy to {' and '.join(n.replace('_', ' ') for n in names)}: this cannot be checked, because restaurants here don't list it. "
-            "Menus can be checked for peanuts, tree nuts, dairy, gluten, eggs, soy, fish, shellfish, sesame and mustard.")
+            "Menus can be checked for peanuts, tree nuts, dairy, gluten, eggs, soy and shellfish.")
+
+
+# Known by name, but the challenge menus never list them. A dish that mentions one is blocked; silence about it proves nothing.
+SELDOM_LISTED = frozenset({"fish", "sesame", "mustard"})
+
+
+def unlisted_warning(allergens: list[str]) -> str:
+    """What a customer avoiding fish, sesame or mustard has to be told whenever dishes are offered. Empty for everyone else."""
+    names = [allergen_label(a).lower() for a in sorted(SELDOM_LISTED & set(allergens))]
+    if not names:
+        return ""
+    return (f"Restaurants here don't list {' or '.join(names)}, so I can't guarantee any dish is free of {'it' if len(names) == 1 else 'them'}. "
+            "I only leave out dishes that mention it. Please ask the restaurant before you order.")
 
 
 def allergen_label(code: str) -> str:

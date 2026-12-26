@@ -25,7 +25,7 @@ Not deployed yet. Add the public address here after following [docs/DEPLOYMENT.m
 - **Search:** finds a dish by name, part of a name, misspelling, other name, cuisine, restaurant or a sentence such as "veg burgers under 200". When nobody sells the dish, it says so and shows only dishes that are really alike.
 - **Voice:** speak to Genie in Chrome, Edge or Safari. The words appear in the chat and go through the same agent as typed ones. No key is needed.
 - **Genie:** streams replies, shows each tool call, edits the cart ("make it two", "swap the paneer"), takes several dishes with their own quantities in one message and names any it could not add, asks when a request is vague, and plans meals for groups.
-- **Rules in code:** diet, allergies, budget, closed restaurants, prompt injection and order confirmation are enforced by the server, whatever a model says. Allergies are understood in everyday words and common misspellings ("shrimps", "cashew nuts", "penuts"). One that menus don't list, such as celery, is refused out loud instead of being ignored.
+- **Rules in code:** diet, allergies, budget, closed restaurants, prompt injection and order confirmation are enforced by the server, whatever a model says. Allergies are understood in everyday words and common misspellings ("shrimps", "cashew nuts", "penuts"). One that menus don't list, such as celery, is refused out loud instead of being ignored. Fish, sesame and mustard are not listed by the challenge menus either: dishes that mention them are blocked, and the customer is warned that the rest cannot be guaranteed.
 - **Cinematic intro:** an 18-second 3D film. Nothing 3D loads until a visitor chooses to watch it, and it is taken down when it ends.
 
 ## Technology
@@ -143,7 +143,7 @@ cd ..\frontend
 npm test
 ```
 
-Results on 26 December 2026: 416 backend tests, 70 frontend tests, 22 live checks and 27 checks against the brief, all passing.
+Results on 26 December 2026: 419 backend tests, 71 frontend tests, 22 live checks and 27 checks against the brief, all passing.
 
 | Required test | Where |
 |---|---|

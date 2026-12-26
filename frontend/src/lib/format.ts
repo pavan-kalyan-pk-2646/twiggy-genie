@@ -9,6 +9,12 @@ export const ALLERGENS: [string, string][] = [
   ['soy', 'Soy'], ['fish', 'Fish'], ['shellfish', 'Shellfish'], ['sesame', 'Sesame'], ['mustard', 'Mustard'],
 ]
 export const allergenName = (c: string) => ALLERGENS.find(([k]) => k === c)?.[1] ?? c.replace(/_/g, ' ')
+const SELDOM_LISTED = ['fish', 'sesame', 'mustard']
+/** Menus here never list these, so a dish that doesn't mention one is not proven free of it. Mirrors the server's own warning. */
+export const unlistedWarning = (allergens: string[] = []) => {
+  const names = SELDOM_LISTED.filter((k) => allergens.includes(k))
+  return names.length ? `Restaurants here don’t list ${names.join(' or ')}, so no dish can be guaranteed free of ${names.length === 1 ? 'it' : 'them'}. Please ask the restaurant before you order.` : ''
+}
 export const SPICE = ['Not spicy', 'Mild', 'Medium', 'Hot']
 /** Whatever the catalogue says about cost: a price for two, or a band from ₹ to ₹₹₹₹. */
 export const costOf = (r: { price_for_two: number | null; price_band?: number | null }) => (r.price_for_two ? `${rupees(r.price_for_two)} for two` : r.price_band ? '₹'.repeat(r.price_band) : '')

@@ -5,9 +5,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { Message } from '../components/chat'
 import { DishDialog } from '../components/DishDialog'
 import { GroupForm } from '../components/GroupPlanner'
-import { costOf } from '../lib/format'
+import { costOf, unlistedWarning } from '../lib/format'
 import { useStore } from '../lib/store'
-import type { ChatMessage, Dish, GroupPlan } from '../lib/types'
+import type { ChatMessage, Dish, GroupPlan, User } from '../lib/types'
 import Evaluation from '../pages/Evaluation'
 
 const plan: GroupPlan = {
@@ -65,4 +65,15 @@ it('the dashboard shows failures as failures', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Only failures' }))
   expect(screen.queryByText('Good one')).toBeNull()
   expect(screen.getByText('wrong dish')).toBeInTheDocument()
+})
+
+describe('allergens menus never list', () => {
+  it('warns about sesame on a dish, and says nothing to anyone else', () => {
+    expect(unlistedWarning(['peanuts', 'shellfish'])).toBe('')
+    expect(unlistedWarning(['fish', 'sesame'])).toContain('fish or sesame')
+    useStore.setState({ user: { allergens: ['sesame'], addresses: [] } as unknown as User })
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ similar: [], goes_with: [] })))
+    render(<MemoryRouter><DishDialog d={dish} open close={() => {}} /></MemoryRouter>)
+    expect(screen.getByText(/don’t list sesame/)).toBeTruthy()
+  })
 })

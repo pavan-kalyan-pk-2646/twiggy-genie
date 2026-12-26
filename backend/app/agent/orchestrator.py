@@ -28,7 +28,7 @@ from ..services import cart as cart_svc
 from ..services import food, orders, users
 from ..services import group_plan as gp
 from ..services.activity import record_tool
-from ..services.guardrails import cannot_check, cannot_check_message, effective_constraints, normalise_allergens, stricter_diet
+from ..services.guardrails import cannot_check, cannot_check_message, effective_constraints, normalise_allergens, stricter_diet, unlisted_warning
 from ..tools import TOOLS
 from . import brief, nlu
 from .group import GroupPlanner, wants_group
@@ -391,6 +391,12 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
         if named:  # show the dishes the reply talks about, not whatever was searched last
             cards = [c for c in cards if c["type"] not in ("results", "menu")] + [{"type": "results", "data": {"count": len(named), "city": city, "restaurants": named, "limits_applied": limits}}]
             yield "cards", {"cards": cards}
+    # Said by the server, so no model can leave it out: with every bill, and the first time dishes are offered in a chat.
+    billed = "preview_order" in outcome and "place_order" not in outcome
+    if (warning := unlisted_warning(limits["allergens"])) and (billed or ctx.get("warned") != warning and any(c["type"] in ("results", "menu", "plan") for c in cards)):
+        ctx["warned"] = warning
+        final += f"\n\n**Please note:** {warning}"
+        yield "delta", {"text": f"\n\n**Please note:** {warning}"}
     # A bill card is only useful while it can still be confirmed.
     if not ctx["pending"]:
         cards = [c for c in cards if c["type"] != "preview"]

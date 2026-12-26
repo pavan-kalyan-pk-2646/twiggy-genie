@@ -2,7 +2,7 @@ import { Check, MapPin, ShieldCheck, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api } from '../lib/api'
-import { rupees } from '../lib/format'
+import { rupees, unlistedWarning } from '../lib/format'
 import { useReview } from '../lib/review'
 import { useStore } from '../lib/store'
 import type { Order, Preview, Totals, User } from '../lib/types'
@@ -64,6 +64,7 @@ function Ready({ p, busy }: { p: Preview; busy: boolean }) {
             {(user?.addresses.length ?? 0) > 1 && <label className="mt-2 block"><span className="sr-only">Change delivery address</span><select className="field" value={user!.addresses.find((a) => a.is_default)?.id} onChange={(e) => void deliver(e.target.value)}>{user!.addresses.map((a) => <option key={a.id} value={a.id}>{a.label}: {a.line1}, {a.city}</option>)}</select></label>}</div>
           <Sums t={p.cart.totals} label="To pay" />
           {p.cart.limits_applied.allergens.length > 0 && <p className="text-oat">Allergen checks use what the kitchen published. Kitchens can still have traces.</p>}
+          {unlistedWarning(p.cart.limits_applied.allergens) && <p className="rounded-xl bg-coral/16 p-4 font-semibold">{unlistedWarning(p.cart.limits_applied.allergens)}</p>}
           {p.needs_budget_approval && <label className={box}><input type="checkbox" className="mt-1 size-5 accent-gold" checked={budget} onChange={(e) => setBudget(e.target.checked)} />This is over my {rupees(p.cart.limits_applied.budget ?? 0)} budget, and that’s fine.</label>}
           {p.needs_high_value_approval && <label className={box}><input type="checkbox" className="mt-1 size-5 accent-gold" checked={high} onChange={(e) => setHigh(e.target.checked)} />I’ve checked this order above ₹2,000.</label>}
         </section>

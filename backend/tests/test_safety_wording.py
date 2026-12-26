@@ -5,7 +5,7 @@ from sqlalchemy import select
 from app.agent.nlu import food_words, read_limits
 from app.db import session_scope
 from app.models import Allergen, Dish, User
-from app.services.guardrails import cannot_check, dish_violations, effective_constraints, looks_like_injection, normalise_allergens
+from app.services.guardrails import cannot_check, cannot_check_message, dish_violations, effective_constraints, looks_like_injection, normalise_allergens
 
 from .test_agent import chat  # noqa: F401
 
@@ -59,6 +59,23 @@ def test_an_uncheckable_allergy_never_ends_in_a_dish(chat):  # noqa: F811
     assert "cannot be checked" in g.say("I'm allergic to mushrooms, order paneer tikka") and g.cart() == {}
     g.say("order paneer tikka")
     assert g.cart() == {}
+
+
+def test_sesame_is_warned_about_with_dishes_and_with_the_bill(chat):  # noqa: F811
+    g = chat(allergens=["sesame"])
+    assert "don't list sesame" in g.say("show me paneer tikka")
+    assert "don't list sesame" in g.say("order paneer tikka")
+    assert any("don't list sesame" in n for n in g.c.post("/api/orders/preview").json()["notices"])
+
+
+def test_nobody_else_sees_that_warning(chat):  # noqa: F811
+    assert "don't list" not in chat(allergens=["peanuts"]).say("show me paneer tikka")
+    assert "don't list" not in chat().say("order paneer tikka")
+
+
+def test_uncheckable_message_promises_only_what_menus_list():
+    said = cannot_check_message(["celery"])
+    assert "shellfish" in said and not any(x in said for x in (" fish", "sesame", "mustard"))
 
 
 # --- above Rs 2,000 ---

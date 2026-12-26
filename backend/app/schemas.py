@@ -12,7 +12,7 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, Str
 from .models import Address, Dish, Order, Restaurant, User
 from .services import cart as cart_svc
 from .services import catalog, geo, orders, photos
-from .services.guardrails import Constraints, dish_violations, looks_like_injection, safe_text
+from .services.guardrails import Constraints, dish_violations, looks_like_injection, safe_text, unlisted_warning
 from .services.options import chosen, unit_price
 from .services.users import delivery_address
 
@@ -233,6 +233,7 @@ class SearchOut(BaseModel):
     city: str
     restaurants: list[RestaurantOut]
     limits_applied: LimitsOut
+    notices: list[str] = Field([], description="Tell the customer these.")
 
 
 class MenuOut(BaseModel):
@@ -240,6 +241,7 @@ class MenuOut(BaseModel):
     dishes: list[DishOut]
     hidden_for_safety: int = Field(description="Dishes left out because they break, or cannot be shown to meet, the customer's limits.")
     limits_applied: LimitsOut
+    notices: list[str] = Field([], description="Tell the customer these.")
 
 
 # --- cart and orders ---
@@ -310,6 +312,8 @@ class PreviewOut(BaseModel):
             notes.append("This order is above ₹2,000 and needs an extra explicit confirmation.")
         if q.constraints.allergens:
             notes.append("Allergen checks use what the restaurant published. Kitchens can still have traces.")
+        if warning := unlisted_warning(q.constraints.allergens):
+            notes.append(warning)
         return cls(confirmation_id=conf.id, expires_at=conf.expires_at, cart=CartOut.of(q),
                    deliver_to=", ".join(x for x in (a.line1, a.area, a.city) if x) if a else "",
                    payment="Cash on delivery (simulated). No money is charged.", needs_budget_approval=conf.needs_budget_approval,

@@ -14,7 +14,7 @@ from .schemas import (AllergenName, CartOut, Diet, In, LimitsOut, MenuOut, Order
 from .services import cart as cart_svc
 from .services import catalog, geo, orders
 from .errors import DomainError
-from .services.guardrails import Constraints, cannot_check, cannot_check_message, dish_violations, effective_constraints
+from .services.guardrails import Constraints, cannot_check, cannot_check_message, dish_violations, effective_constraints, unlisted_warning
 from .services.users import measured_from
 
 
@@ -80,6 +80,10 @@ def _limits(c) -> LimitsOut:
     return LimitsOut(**c.as_dict())
 
 
+def _notices(c: Constraints) -> list[str]:
+    return [w for w in (unlisted_warning(c.allergens),) if w]
+
+
 SPICE = {"mild": (None, 1), "medium": (1, 2), "spicy": (3, None)}
 
 
@@ -102,7 +106,7 @@ def search_restaurants(s: Session, u: User, a: SearchRestaurantsIn) -> SearchOut
         hits = [h for h in hits if h.dishes]
     addr = measured_from(u, a.city or u.profile.city)
     return SearchOut(count=len(hits), city=geo.canonical_city(a.city or u.profile.city),
-                     restaurants=[RestaurantOut.of(h.restaurant, addr, h, c, 4) for h in hits[: a.limit]], limits_applied=_limits(c))
+                     restaurants=[RestaurantOut.of(h.restaurant, addr, h, c, 4) for h in hits[: a.limit]], limits_applied=_limits(c), notices=_notices(c))
 
 
 def get_menu(s: Session, u: User, a: GetMenuIn) -> MenuOut:
@@ -113,7 +117,7 @@ def get_menu(s: Session, u: User, a: GetMenuIn) -> MenuOut:
     safe = [d for d in dishes if not dish_violations(d, c)]
     shown = dishes if a.include_unsafe else safe
     return MenuOut(restaurant=RestaurantOut.of(r, addr), dishes=[DishOut.of(d, r, addr, c) for d in shown],
-                   hidden_for_safety=len(dishes) - len(shown), limits_applied=_limits(c))
+                   hidden_for_safety=len(dishes) - len(shown), limits_applied=_limits(c), notices=_notices(c))
 
 
 def add_to_cart(s: Session, u: User, a: AddToCartIn) -> CartOut:

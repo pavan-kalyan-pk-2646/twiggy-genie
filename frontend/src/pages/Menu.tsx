@@ -4,7 +4,7 @@ import { DishGrid } from '../components/DishCard'
 import { SearchBox } from '../components/SearchBox'
 import { LoadError } from '../components/ui'
 import { api } from '../lib/api'
-import { ALLERGENS, useLoad, useTitle } from '../lib/format'
+import { ALLERGENS, unlistedWarning, useLoad, useTitle } from '../lib/format'
 import { useStore } from '../lib/store'
 import type { Browse } from '../lib/types'
 
@@ -18,6 +18,7 @@ export default function Menu() {
   const query = KEYS.filter((k) => p.get(k)).map((k) => `${k}=${encodeURIComponent(p.get(k)!)}`).join('&')
   const res = useLoad(() => api<Browse>(`/api/dishes?limit=60&${query}`), [query, user?.addresses.find((a) => a.is_default)?.id, user?.city, user?.diet, user?.allergens.join()])
   const section = p.get('section'), title = res.data?.sections.find((s) => s.key === section)?.name ?? 'Menu', filtered = KEYS.some((k) => k !== 'sort' && k !== 'section' && p.get(k))
+  const warning = unlistedWarning([...(user?.allergens ?? []), p.get('without') ?? ''])
   const Toggle = ({ k, v, children }: { k: string; v: string; children: string }) => <button type="button" className="chip" aria-pressed={p.get(k) === v} onClick={() => set({ [k]: p.get(k) === v ? null : v })}>{children}</button>
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pb-20 pt-4 sm:px-8">
@@ -32,6 +33,7 @@ export default function Menu() {
         {filtered && <button type="button" className="inline-flex min-h-10 items-center gap-1.5 px-2 font-bold text-gold" onClick={() => setP(section ? { section } : {})}><X className="size-4" />Clear</button>}
         <select className="field ml-auto w-auto!" aria-label="Sort by" value={p.get('sort') ?? 'popular'} onChange={(e) => set({ sort: e.target.value === 'popular' ? null : e.target.value })}><option value="popular">{p.get('q') ? 'Best match' : 'Highest rated'}</option><option value="price">Price, low to high</option><option value="price_desc">Price, high to low</option><option value="spice">Spiciest</option></select>
       </div>
+      {warning && <p className="mt-5 rounded-xl bg-coral/16 p-4 font-semibold">{warning}</p>}
       <div className={`mt-6 ${res.loading && res.data ? 'opacity-50' : ''}`} aria-busy={res.loading}>
         {res.error ? <LoadError message={res.error} retry={res.reload} /> : !res.data ? <div className="grid grid-cols-2 gap-5 md:grid-cols-3 xl:grid-cols-4">{Array.from({ length: 8 }, (_, i) => <div key={i} className="skeleton aspect-[3/4]" />)}</div>
           : res.data.dishes.length ? <DishGrid dishes={res.data.dishes} /> : res.data.similar?.length ? <div><h2 className="text-2xl">No open restaurant in {res.data.city} has “{p.get('q')}” for you</h2><p className="mb-5 mt-2 text-lg">These are the most similar dishes on the menus here. They are not the same dish.</p><DishGrid dishes={res.data.similar} /></div> : <div className="py-16"><h2 className="text-2xl">{p.get('q') ? `No open restaurant in ${res.data.city} has “${p.get('q')}” for you` : 'Nothing matches that'}</h2><p className="mt-2 text-lg">Remove a filter, or try a broader word. Dishes that break your diet or allergy rules are never listed.</p></div>}

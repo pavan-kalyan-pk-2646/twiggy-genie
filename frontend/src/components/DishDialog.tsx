@@ -1,7 +1,7 @@
 import { Clock, Minus, Plus, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { api } from '../lib/api'
-import { allergenName, DISH_DIET, rupees, SPICE, useLoad } from '../lib/format'
+import { allergenName, DISH_DIET, rupees, SPICE, unlistedWarning, useLoad } from '../lib/format'
 import { useStore } from '../lib/store'
 import type { Dish, Related } from '../lib/types'
 import { DemoTag, HeartButton } from './DishCard'
@@ -16,7 +16,7 @@ function Suggestions({ title, dishes, pick }: { title: string; dishes: Dish[]; p
 /** One dish in full: what the menu says, what it leaves out, choices with their prices, and what goes with it. */
 export function DishDialog({ d: first, open, close }: { d: Dish; open: boolean; close: () => void }) {
   const box = useRef<HTMLDialogElement>(null), [d, setD] = useState(first), [picked, setPicked] = useState<string[]>([]), [qty, setQty] = useState(1), [busy, setBusy] = useState(false), [clash, setClash] = useState(false)
-  const { changeItem, say, cart } = useStore(), signedIn = useStore((s) => !!s.user)
+  const { changeItem, say, cart } = useStore(), signedIn = useStore((s) => !!s.user), warning = unlistedWarning(useStore((s) => s.user?.allergens))
   const more = useLoad(() => (signedIn ? api<Related>(`/api/dishes/${d.dish_id}/related`) : Promise.resolve(null)), [d.dish_id])
   useEffect(() => { box.current?.showModal?.() }, [])
   useEffect(() => { setPicked([]); setQty(1); setClash(false); box.current?.scrollTo?.(0, 0); if (signedIn) void api(`/api/me/recent/${d.dish_id}`, 'PUT').catch(() => {}) }, [d.dish_id, signedIn])
@@ -42,6 +42,7 @@ export function DishDialog({ d: first, open, close }: { d: Dish; open: boolean; 
       <div className="p-5 sm:p-6">
         <h2 className="flex items-start gap-2 text-3xl"><span className="mt-2"><DietMark type={d.diet_type} /></span>{d.name}</h2>
         <p className="mt-1 flex flex-wrap items-center gap-x-4"><span>{d.restaurant_name}</span>{d.is_demo && <DemoTag />}<Rating value={d.rating} /><span className="inline-flex items-center gap-1.5"><Clock className="size-4 text-gold" />{d.eta_minutes} min</span></p>
+        {warning && <p className="mt-4 rounded-xl p-4 font-semibold ring-1 ring-ink/40">{warning}</p>}
         {groups.map((g) => (
           <fieldset key={g.code} className="mt-6"><legend className="text-lg font-bold">{g.name}<span className="font-normal opacity-75">{g.type === 'one' ? ', choose one' : ', optional'}</span></legend>
             <div className="mt-2 divide-y divide-ink/12 rounded-xl ring-1 ring-ink/15">

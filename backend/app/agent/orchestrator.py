@@ -26,6 +26,7 @@ from ..models import Conversation, ConversationMessage, User
 from ..schemas import CartOut
 from ..services import cart as cart_svc
 from ..services import food, orders, users
+from ..services import group_plan as gp
 from ..services.activity import record_tool
 from ..services.guardrails import effective_constraints, normalise_allergens, stricter_diet
 from ..tools import TOOLS
@@ -372,7 +373,11 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
         final += more
         yield "delta", {"text": more}
     if looked and not isinstance(provider, OfflinePlanner) and any(c["type"] in ("results", "menu") for c in cards):
-        if named := _recommended(looked, final):  # show the dishes the reply talks about, not whatever was searched last
+        named = _recommended(looked, final)
+        if (exact := _exact_bill(named, final)) and not outcome:
+            final += exact
+            yield "delta", {"text": exact}
+        if named:  # show the dishes the reply talks about, not whatever was searched last
             cards = [c for c in cards if c["type"] not in ("results", "menu")] + [{"type": "results", "data": {"count": len(named), "city": city, "restaurants": named, "limits_applied": limits}}]
             yield "cards", {"cards": cards}
     # A bill card is only useful while it can still be confirmed.
@@ -407,6 +412,16 @@ def _recommended(looked: list[tuple[dict, dict]], text: str) -> list[dict]:
         seen.add(d["dish_id"])
         out.setdefault(r["restaurant_id"], {**r, "matching_dishes": []})["matching_dishes"].append(d)
     return list(out.values())[:8]
+
+
+def _exact_bill(named: list[dict], text: str) -> str:
+    """The app's own total when a reply has added several dishes up. A model's idea of the fees is a guess, so the real figure is stated."""
+    dishes = named[0]["matching_dishes"] if len(named) == 1 else []
+    base = sum(Decimal(str(d["price"])) for d in dishes)
+    if len(dishes) < 2 or base not in [Decimal(x.replace(",", "")) for x in re.findall(r"₹\s?(\d[\d,]*(?:\.\d+)?)", text)]:
+        return ""
+    total = float(gp.price([(Decimal(str(d["price"])), 1) for d in dishes], named[0]["distance_km"]).total)
+    return "" if rs(total) in text else f"\n\nThe exact bill for these is **{rs(total)}**, with packaging, delivery and tax."
 
 
 def _closing(outcome: dict[str, dict]) -> str:

@@ -109,7 +109,7 @@ function CardView({ c, ask, busy, active }: { c: Card; ask: (t: string) => void;
   if (c.type === 'order') return <OrderCard first={c.data} />
   if (c.type === 'plan') return <PlanCard p={c.data} ask={ask} busy={busy} active={active} />
   const dishes = c.type === 'menu' ? c.data.dishes.filter((d) => d.is_available && d.safe_for_you).slice(0, 8)
-    : [0, 1].flatMap((k) => c.data.restaurants.map((r) => r.matching_dishes[k]).filter((d): d is Dish => !!d)).slice(0, 8)
+    : [0, 1, 2, 3, 4, 5].flatMap((k) => c.data.restaurants.map((r) => r.matching_dishes[k]).filter((d): d is Dish => !!d)).slice(0, 8)
   return dishes.length ? <DishCards dishes={dishes} /> : null
 }
 

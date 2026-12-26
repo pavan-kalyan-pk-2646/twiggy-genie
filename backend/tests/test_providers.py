@@ -162,6 +162,18 @@ def test_the_cards_are_the_dishes_the_reply_recommends(world, customer, scripted
     assert {d["name"] for card in last if card["type"] == "results" for x in card["data"]["restaurants"] for d in x["matching_dishes"]} == {"Dal Tadka"}
 
 
+def test_a_total_the_model_made_up_is_followed_by_the_real_one(world, customer, scripted):
+    c = customer()
+    found = {d["name"]: d for q in ("dal tadka", "paneer tikka") for d in c.get("/api/dishes", params={"q": q}).json()["dishes"]}
+    a, b = found["Dal Tadka"], found["Paneer Tikka"]
+    scripted["script"] = [(200, {}, tool("get_menu", restaurant_id=a["restaurant_id"])), (200, {}, answer(f"Dal Tadka ₹{a['price']:g} and Paneer Tikka ₹{b['price']:g}. Total ₹{a['price'] + b['price']:g} + service fee ₹18."))]
+    said = next(json.loads(x.split("data: ", 1)[1])["text"] for x in c.post("/api/genie/chat", json={"message": "something light"}).text.split("\n\n") if x.startswith("event: done"))
+    for d in (a, b):
+        c.post("/api/cart/items", json={"dish_id": d["dish_id"], "quantity": 1})
+    real = c.get("/api/cart").json()["totals"]["total"]
+    assert f"The exact bill for these is **₹{real:,.2f}".removesuffix(".00") in said
+
+
 def test_the_model_reads_a_short_version_with_every_safety_fact(world, customer, scripted):
     c = customer(allergens=["peanuts"])
     place = c.get("/api/restaurants").json()["restaurants"][0]["restaurant_id"]

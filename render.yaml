@@ -1,0 +1,23 @@
+# Render reads this file: New > Blueprint > pick this repository. It asks for DATABASE_URL, which comes from Neon.
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health # does not touch the database, so Neon can sleep
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ENVIRONMENT
+        value: production
+      - key: TRUSTED_PROXY_COUNT
+        value: "1"
+      - key: EVAL_TOKEN_ENABLED
+        value: "true"
+      # Orders also catch up whenever someone looks at them. A short interval would keep the free database awake all month.
+      - key: SIMULATOR_INTERVAL_SECONDS
+        value: "3600"
+# For a language model, add LLM_PROVIDER, LLM_MODEL and LLM_API_KEY on Render's Environment page. Never write a key in this file.

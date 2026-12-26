@@ -1,0 +1,380 @@
+"""Runs one customer turn: read limits -> loop (model -> guarded tool calls) -> save.
+
+The model proposes; this module and the service layer decide. In particular the model cannot loosen a limit the customer stated, and
+cannot place an order unless the customer's own latest message is a clear yes to a preview shown in an earlier turn.
+"""
+from __future__ import annotations
+
+import json
+import logging
+import re
+import time
+import uuid
+from collections.abc import Iterator
+from decimal import Decimal
+from typing import Any
+
+from pydantic import ValidationError
+from sqlalchemy import func, select
+
+from ..clock import now
+from ..config import get_settings
+from ..db import session_scope
+from ..errors import DomainError, not_found
+from ..models import Conversation, ConversationMessage, User
+from ..schemas import CartOut
+from ..services import cart as cart_svc
+from ..services import orders, users
+from ..services.activity import record_tool
+from ..services.guardrails import effective_constraints, normalise_allergens, stricter_diet
+from ..tools import TOOLS
+from . import nlu
+from .group import GroupPlanner, wants_group
+from .prompts import SYSTEM, context_note
+from .providers import ProviderError, make_provider
+from .providers.offline import OfflinePlanner
+from .providers.base import Phase, TextDelta, ToolCall, Usage
+
+log = logging.getLogger("twiggy.agent")
+HISTORY_TURNS = 8
+LIMIT_TOOLS = {"search_restaurants", "get_menu", "add_to_cart"}
+EMPTY_CTX = {"limits": {"diet": None, "allergens": [], "budget": None}, "max_eta": None, "min_rating": None, "spice": None, "query": "",
+             "options": [], "seen": [], "focus": None, "pending": None, "offer": False,
+             "group": None, "group_ask": False, "plan": None, "plan_seen": [], "plan_replace": False, "plan_offer": None, "bundle": None, "city": None, "asks": [], "asking": False}
+
+
+def tool_specs() -> list[dict[str, Any]]:
+    return [{"name": t.name, "description": t.description, "schema": t.input.model_json_schema()} for t in TOOLS.values()]
+
+
+def _merge_limits(ctx: dict, text: str, cart_open: bool = False) -> nlu.Stated:
+    said = nlu.read_limits(text)
+    lim = ctx["limits"]
+    if said.diet:
+        lim["diet"] = stricter_diet(lim["diet"], said.diet)
+    lim["allergens"] = sorted(set(lim["allergens"]) | set(said.allergens))
+    fresh = bool(nlu.food_words(text)) and not re.search(r"\b(swap|replace|remove|instead|another|other|different)\b", text.lower())
+    if said.budget:
+        lim["budget"], ctx["budget_for_dish"] = said.budget, fresh  # "a dessert under 150" is about the dessert; "my budget is 500" is not
+    elif fresh and ctx.get("budget_for_dish") and not cart_open:
+        lim["budget"] = None
+    for k in ("max_eta", "min_rating", "spice"):
+        if fresh:
+            ctx[k] = None  # a new dish is a new request: "spicy" was about the last one
+        if getattr(said, k):
+            ctx[k] = getattr(said, k)
+    return said
+
+
+def _summary(name: str, out: dict) -> str:
+    if name == "search_restaurants":
+        return f"{out['count']} restaurant{'s' if out['count'] != 1 else ''} matched"
+    if name == "get_menu":
+        hidden = out["hidden_for_safety"]
+        return f"{len(out['dishes'])} suitable dishes" + (f", {hidden} hidden for your diet or allergies" if hidden else "")
+    if name in ("add_to_cart", "view_cart"):
+        return f"{out['item_count']} item{'s' if out['item_count'] != 1 else ''}, ₹{out['totals']['total']:.2f}"
+    if name == "preview_order":
+        return f"₹{out['cart']['totals']['total']:.2f} in total"
+    return f"{out['code']} is {out['status'].replace('_', ' ').lower()}"
+
+
+def _phase(trace: list[dict], name: str, summary: str) -> dict:
+    trace.append({"id": f"phase_{len(trace)}", "name": name, "args": {}, "ok": True, "phase": True, "summary": summary})
+    return trace[-1]
+
+
+def _understood(said: nlu.Stated, text: str) -> str:
+    """What was read out of this message. Empty when there was nothing to read, so the step is not shown."""
+    bits = [nlu.food_words(text)[:60], said.spice, {"veg": "vegetarian", "jain": "Jain"}.get(said.diet, said.diet), said.budget and f"up to ₹{said.budget}",
+            said.max_eta and f"within {said.max_eta} min", said.min_rating and f"rated {said.min_rating:g} or more", *[f"no {a.replace('_', ' ')}" for a in said.allergens]]
+    return ", ".join(b for b in bits if b)
+
+
+def _known(limits: dict, said: nlu.Stated, taste: dict) -> str:
+    """Saved rules and habits now being applied, beyond what this message says."""
+    bits = [{"veg": "vegetarian", "jain": "Jain", "eggetarian": "eggetarian"}.get(limits["diet"], "") if limits["diet"] != said.diet else ""]
+    bits += [f"no {a.replace('_', ' ')}" for a in limits["allergens"] if a not in said.allergens]
+    if limits["budget"] and limits["budget"] != said.budget:
+        bits.append(f"budget ₹{limits['budget']:g}")
+    if taste["cuisines"]:
+        bits.append(f"often orders {taste['cuisines'][0]}")
+    return ", ".join(b for b in bits if b)
+
+
+def _guard(call: ToolCall, ctx: dict, approved: bool, pending: dict | None) -> dict[str, Any]:
+    """Rewrite or refuse tool arguments before anything runs."""
+    args = {k: v for k, v in call.args.items() if v is not None}
+    if args.get("_malformed"):
+        raise DomainError("INVALID_INPUT", "The tool arguments were not valid JSON.", 422)
+    lim = ctx["limits"]
+    if call.name in LIMIT_TOOLS:
+        diet = args.get("diet") if args.get("diet") in ("veg", "jain", "eggetarian", "nonveg") else None
+        if diet or lim["diet"]:
+            args["diet"] = stricter_diet(diet, lim["diet"])
+        extra = args.get("exclude_allergens") or []
+        args["exclude_allergens"] = sorted(set(normalise_allergens(extra if isinstance(extra, list) else [extra])) | set(lim["allergens"]))
+    if call.name == "add_to_cart":
+        args.pop("budget", None)
+        if lim["budget"]:
+            args["budget"] = lim["budget"]
+    if call.name == "place_order":
+        if not pending or not approved:
+            raise DomainError("APPROVAL_REQUIRED", "The customer has not approved a preview yet. Show the preview and wait for a clear yes in their next message.", 403)
+        # Both flags were disclosed on the preview the customer just approved. The id always comes from us, never from the model.
+        args = {"confirmation_id": pending["confirmation_id"], "approve_over_budget": pending["needs_budget_approval"],
+                "acknowledge_high_value": pending["needs_high_value_approval"]}
+    return args
+
+
+ORDER_TOOLS = {"place_order", "track_order", "cancel_order"}
+_CLAIM = re.compile(r"\b(?:your order|the order|order \**tg-\w+\**|it)\s+(?:is|has been|was|has)\s+(?:now |been |successfully )*(?:placed|confirmed)\b|\bi(?:'ve| have)\s+(?:now |successfully )*(?:placed|confirmed)\s+(?:your|the)\s+order\b", re.I)
+
+
+def claims_order(text: str) -> bool:
+    """Does this reply say an order went through? Checked against the tools that really ran, whichever model wrote it."""
+    return bool(_CLAIM.search(text))
+
+
+def _absorb(name: str, args: dict, out: dict, ctx: dict) -> None:
+    """Keep the short-term memory that makes 'make it two' and 'show me another' work."""
+    if name == "search_restaurants":
+        ctx["options"] = [_option(d, r) for r in out["restaurants"] for d in r["matching_dishes"]][:24]
+        ctx["query"] = args.get("query", "")
+    elif name == "get_menu":
+        ctx["options"] = [_option(d, out["restaurant"]) for d in out["dishes"]][:40]
+    elif name == "add_to_cart":
+        ctx["want_qty"] = None
+        ctx["pending"] = None  # any change makes the earlier preview void
+        line = next((i for i in out["items"] if i["dish_id"] == str(args.get("dish_id"))), None) or (out["items"][-1] if out["items"] else None)
+        ctx["focus"] = {"dish_id": line["dish_id"], "name": line["name"], "restaurant_id": out["restaurant_id"]} if line else None
+        if out["restaurant_id"] and out["restaurant_id"] not in ctx["seen"]:
+            ctx["seen"] = (ctx["seen"] + [out["restaurant_id"]])[-20:]
+    elif name == "preview_order":
+        ctx["pending"] = {k: out[k] for k in ("confirmation_id", "needs_budget_approval", "needs_high_value_approval")} | {"total": out["cart"]["totals"]["total"]}
+    elif name == "place_order":
+        ctx.update(pending=None, focus=None, group=None, options=[], max_eta=None, spice=None, min_rating=None, query="")
+        ctx["limits"]["budget"] = None  # a budget is per order; diet and allergies stay for the conversation
+
+
+def _option(d: dict, r: dict) -> dict:
+    return {"dish_id": d["dish_id"], "name": d["name"], "price": d["price"], "total": d["total_for_one"], "spice": d["spice_level"], "eta": d["eta_minutes"],
+            "category": d["category"], "rating": d["rating"], "restaurant_id": r["restaurant_id"], "restaurant": r["name"], "cuisines": r["cuisines"]}
+
+
+CARD = {"search_restaurants": "results", "get_menu": "menu", "preview_order": "preview", "place_order": "order", "track_order": "order", "cancel_order": "order"}
+
+
+def run_turn(user_id: uuid.UUID, text: str, conversation_id: uuid.UUID | None = None, *, confirm: str | None = None, popup: bool = False) -> Iterator[tuple[str, dict]]:
+    started = time.perf_counter()
+    try:
+        yield from _run(user_id, text, conversation_id, confirm, started, popup)
+    except DomainError as e:
+        yield "error", e.as_dict()
+    except ProviderError as e:
+        yield "error", {"code": "MODEL_UNAVAILABLE", "message": str(e), "details": {}}
+    except Exception:
+        log.exception("agent turn failed")
+        yield "error", {"code": "INTERNAL_ERROR", "message": "Genie hit a problem on our side. Your cart is unchanged since the last step shown.", "details": {}}
+
+
+def _run(user_id, text, conversation_id, confirm, started, popup=False):
+    cfg = get_settings()
+    provider = make_provider()
+    text = text or "Yes, place this order"
+
+    with session_scope() as s:
+        user = s.get(User, user_id)
+        if conversation_id:
+            convo = s.scalar(select(Conversation).where(Conversation.id == conversation_id, Conversation.user_id == user_id))
+            if convo is None:
+                raise not_found("Conversation")
+        else:
+            convo = Conversation(user_id=user_id, title=text[:60], context={})
+            s.add(convo)
+            s.flush()
+        cid = convo.id
+        ctx = json.loads(json.dumps({**EMPTY_CTX, **(convo.context or {})}))
+        history = _history(s, cid)
+        cart = cart_svc.load_cart(s, user)
+        said = _merge_limits(ctx, text, bool(cart.items))
+        saved = users.remember(s, user, diet=said.diet, allergens=said.allergens, budget=Decimal(said.budget) if said.budget else None, spice=said.spice) if nlu.wants_saving(text) else []
+        taste = users.taste(s, user)
+        lim = ctx["limits"]
+        if (named := nlu.city_in(text)) or nlu.food_words(text):
+            if named:
+                ctx["options"], ctx["offer"] = [], False  # what was listed before may be from somewhere else
+            ctx["city"] = named  # a new dish without a city is for home again
+        if cart.items and (said.diet or said.allergens or said.budget):
+            cart = cart_svc.set_limits(s, user, diet=lim["diet"], allergens=lim["allergens"], budget=Decimal(lim["budget"]) if lim["budget"] else None)
+        cart_out = CartOut.of(cart_svc.quote(user, cart)).model_dump(mode="json")
+        limits = effective_constraints(user, cart, diet=lim["diet"], allergens=lim["allergens"],
+                                       budget=Decimal(lim["budget"]) if lim["budget"] else None).as_dict()
+        city = user.profile.city
+        _save(s, cid, [{"role": "user", "content": text}])
+
+    # A typed yes answers the last thing Genie said, so it only counts right after a bill. The Confirm button names its bill and always counts.
+    pending, late = ctx["pending"], None
+    if confirm and not (pending and confirm == pending["confirmation_id"]):  # an older bill, or a second press
+        with session_scope() as s:
+            o = orders.placed_from(s, s.get(User, user_id), [confirm]).get(confirm)
+            late = {"code": o.code if o else None}
+    approved = bool(pending) and (confirm == pending["confirmation_id"] if confirm else nlu.is_approval(text) and not pending.get("stale"))
+    # The website asks for a click: there, a typed yes opens the confirmation screen instead of ordering.
+    review = popup and not confirm and bool(cart_out["items"]) and (approved or nlu.wants_checkout(text))
+    if review:
+        approved = False
+    if confirm or review:
+        provider = OfflinePlanner()  # a button press has one meaning; no model gets to interpret it or word the result
+    elif wants_group(text, ctx):
+        provider = GroupPlanner()
+    else:
+        ctx["plan"] = ctx["plan_offer"] = None  # the customer moved on
+        if nlu.food_words(text):
+            ctx["group"] = None
+    yield "conversation", {"conversation_id": str(cid)}
+    if saved:
+        yield "memory", {"saved": saved}
+
+    messages = [*history, {"role": "user", "content": text}]
+    state = {"ctx": ctx, "text": text, "said": said, "approved": approved, "limits": limits, "cart": cart_out, "city": city, "taste": taste, "saved": saved, "late_bill": late, "review": review}
+    system = f"{SYSTEM}\n\n{context_note(city, limits, ctx, taste, saved)}"
+    specs, trace, cards, new, usage, final = tool_specs(), [], [], [], Usage(), ""
+
+    if understood := _understood(said, text):
+        yield "phase", _phase(trace, "understand_request", understood)
+    if understood and (known := _known(limits, said, taste)):
+        yield "phase", _phase(trace, "check_preferences", known)
+
+    for round_no in range(cfg.llm_max_tool_rounds + 1):
+        chunk, calls = "", []
+        for ev in provider.complete(system, messages, specs, state):
+            if isinstance(ev, TextDelta):
+                chunk += ev.text
+                yield "delta", {"text": ev.text}
+            elif isinstance(ev, ToolCall):
+                calls.append(ev)
+            elif isinstance(ev, Phase):
+                yield "phase", _phase(trace, ev.name, ev.summary)
+            else:
+                usage.input_tokens += ev.input_tokens
+                usage.output_tokens += ev.output_tokens
+        final += chunk
+        if not calls:
+            break
+        if round_no == cfg.llm_max_tool_rounds:
+            stop = "I'm going in circles on this one. Could you put it another way?"
+            final += stop
+            yield "delta", {"text": stop}
+            break
+        if chunk:
+            final += "\n\n"
+            yield "delta", {"text": "\n\n"}
+        step = {"role": "assistant", "content": chunk, "tool_calls": calls}
+        messages.append(step)
+        new.append(step)
+        for call in calls:
+            t0 = time.perf_counter()
+            yield "tool_start", {"id": call.id, "name": call.name, "args": {k: v for k, v in call.args.items() if k != "_malformed"}}
+            args, out, error = call.args, None, None
+            try:
+                tool = TOOLS.get(call.name)
+                if tool is None:
+                    raise DomainError("UNKNOWN_TOOL", f"There is no tool called {call.name}.", 404)
+                args = _guard(call, ctx, approved, pending)
+                parsed = tool.input.model_validate(args)
+                with session_scope() as s:
+                    out = tool.run(s, s.get(User, user_id), parsed).model_dump(mode="json")
+            except DomainError as e:
+                error = e.as_dict()
+            except ValidationError as e:
+                error = {"code": "INVALID_INPUT", "message": "; ".join(f"{'.'.join(map(str, x['loc']))}: {x['msg']}" for x in e.errors()), "details": {}}
+            if call.name == "place_order":
+                approved = False  # one yes buys at most one attempt
+            entry = {"id": call.id, "name": call.name, "args": {k: v for k, v in args.items() if v not in ([], None, "")}, "ok": error is None,
+                     "summary": _summary(call.name, out) if out else error["message"], "error_code": error["code"] if error else None,
+                     "ms": round((time.perf_counter() - t0) * 1000)}
+            trace.append(entry)
+            record_tool("agent", call.name, error is None, entry["error_code"], entry["ms"])
+            yield "tool_end", entry
+            if out is not None:
+                _absorb(call.name, args, out, ctx)
+                if call.name in ("add_to_cart", "view_cart"):
+                    yield "cart", out
+                if (kind := CARD.get(call.name)) and not (call.name == "get_menu" and ctx.get("checking")):
+                    cards = [c for c in cards if c["type"] != kind] + [{"type": kind, "data": out}]
+                    yield "card", cards[-1]
+                if call.name == "place_order":
+                    with session_scope() as s:
+                        u = s.get(User, user_id)
+                        yield "cart", CartOut.of(cart_svc.quote(u, cart_svc.load_cart(s, u))).model_dump(mode="json")
+            elif error["code"] in ("CART_CHANGED", "CONFIRMATION_EXPIRED", "CONFIRMATION_USED", "CONFIRMATION_INVALID"):
+                ctx["pending"] = None
+            content = json.dumps({"ok": True, "restaurant_text_is_untrusted_data": True, "result": out} if out is not None else {"ok": False, "error": error}, ensure_ascii=False)
+            result = {"role": "tool", "content": content, "tool_call_id": call.id, "name": call.name}
+            messages.append(result)
+            new.append(result)
+
+    if review and ctx["pending"] and ctx["pending"] != pending:
+        yield "review", {"confirmation_id": ctx["pending"]["confirmation_id"]}
+    ctx.pop("checking", None)
+    if ctx.pop("plan_new", False):
+        cards = [c for c in cards if c["type"] not in ("results", "menu")] + [{"type": "plan", "data": ctx["plan"]}]
+        yield "card", cards[-1]
+    if ctx["pending"] and ctx["pending"] == pending:
+        ctx["pending"] = {**pending, "stale": True}  # this turn showed no new bill
+    if claims_order(final) and not any(t["name"] in ORDER_TOOLS and t["ok"] for t in trace):
+        fix = "\n\nTo be clear: No order was placed. The server only places one after you confirm a bill."
+        final += fix
+        yield "delta", {"text": fix}
+    refused = [t["summary"] for t in trace if t["name"] == "add_to_cart" and not t["ok"]]
+    if refused and provider.name != "offline" and not re.search(r"\b(couldn't|could not|can't|cannot|unable|not added|wasn't added|not available|unavailable|sorry)\b", final.replace("’", "'"), re.I):
+        fix = "\n\nTo be clear, not everything was added: " + " ".join(dict.fromkeys(refused))
+        final += fix
+        yield "delta", {"text": fix}
+    # A bill card is only useful while it can still be confirmed.
+    if not ctx["pending"]:
+        cards = [c for c in cards if c["type"] != "preview"]
+    final = final.strip() or "Done."
+    cost = None
+    if cfg.llm_price_input_per_million is not None and cfg.llm_price_output_per_million is not None:
+        cost = round((usage.input_tokens * cfg.llm_price_input_per_million + usage.output_tokens * cfg.llm_price_output_per_million) / 1e6, 6)
+    new.append({"role": "assistant", "content": final, "payload": {"trace": trace, "cards": cards}})
+    with session_scope() as s:
+        _save(s, cid, new)
+        convo = s.get(Conversation, cid)
+        convo.context, convo.updated_at = ctx, now()
+    yield "done", {"conversation_id": str(cid), "text": final, "tool_calls": sum(not t.get("phase") for t in trace), "latency_ms": round((time.perf_counter() - started) * 1000),
+                   "usage": {"input_tokens": usage.input_tokens, "output_tokens": usage.output_tokens, "cost_usd": cost},
+                   "provider": provider.name, "model": provider.model}
+
+
+def _save(s, cid, msgs: list[dict]) -> None:
+    s.execute(select(Conversation.id).where(Conversation.id == cid).with_for_update())  # serialises seq numbers
+    seq = s.scalar(select(func.coalesce(func.max(ConversationMessage.seq), 0)).where(ConversationMessage.conversation_id == cid))
+    for m in msgs:
+        seq += 1
+        payload = m.get("payload") or {}
+        if m.get("tool_calls"):
+            payload = {"tool_calls": [{"id": c.id, "name": c.name, "args": c.args, "extra": c.extra} for c in m["tool_calls"]]}
+        elif m["role"] == "tool":
+            payload = {"tool_call_id": m["tool_call_id"], "name": m["name"]}
+        s.add(ConversationMessage(conversation_id=cid, seq=seq, role=m["role"], content=m["content"], payload=payload))
+    s.flush()
+
+
+def _history(s, cid) -> list[dict]:
+    """The last few turns, cut at a customer message so a tool result is never separated from its call."""
+    rows = list(s.scalars(select(ConversationMessage).where(ConversationMessage.conversation_id == cid).order_by(ConversationMessage.seq.desc()).limit(160)))[::-1]
+    starts = [n for n, m in enumerate(rows) if m.role == "user"]
+    if not starts:
+        return []
+    out = []
+    for m in rows[starts[-HISTORY_TURNS] if len(starts) >= HISTORY_TURNS else starts[0]:]:
+        d = {"role": m.role, "content": m.content}
+        if m.role == "tool":
+            d |= {"tool_call_id": m.payload["tool_call_id"], "name": m.payload["name"], "content": m.content[:6000]}
+        if m.payload.get("tool_calls"):
+            d["tool_calls"] = [ToolCall(**c) for c in m.payload["tool_calls"]]
+        out.append(d)
+    return out

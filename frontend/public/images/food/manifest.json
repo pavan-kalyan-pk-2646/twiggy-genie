@@ -1,0 +1,759 @@
+{
+ "about": "One photograph per dish name. Each shows the kind of dish, not a restaurant’s own plate. Entries without a source were AI-generated for this project.",
+ "count": 85,
+ "images": [
+  {
+   "dish": "Chicken Kathi Roll",
+   "image": "/images/food/dishes/chicken-kathi-roll.webp",
+   "thumbnail": "/images/food/dishes/chicken-kathi-roll-480.webp",
+   "author": "Andy Mitchell from Glasgow, UK",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chicken_Kathi_Roll_(5646735923).jpg"
+  },
+  {
+   "dish": "Idli Sambar",
+   "image": "/images/food/dishes/idli-sambar.webp",
+   "thumbnail": "/images/food/dishes/idli-sambar-480.webp",
+   "author": "Pratik2001",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:CameraZOOM-20150614100720279.jpg"
+  },
+  {
+   "dish": "Crab Masala",
+   "image": "/images/food/dishes/crab-masala.webp",
+   "thumbnail": "/images/food/dishes/crab-masala-480.webp",
+   "author": "Kalaiselvi Murugesan",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Crab_curry.JPG"
+  },
+  {
+   "dish": "Fish Fry",
+   "image": "/images/food/dishes/fish-fry.webp",
+   "thumbnail": "/images/food/dishes/fish-fry-480.webp",
+   "author": "Connie Ma from Chicago, United States of America",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Masala_fish_fry_with_onions_in_Alappuzha.jpg"
+  },
+  {
+   "dish": "Veg Thali",
+   "image": "/images/food/dishes/veg-thali.webp",
+   "thumbnail": "/images/food/dishes/veg-thali-480.webp",
+   "author": "Ganesh Mohan T",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Vegetarian_Thali_4.jpg"
+  },
+  {
+   "dish": "Sprouts Chaat",
+   "image": "/images/food/dishes/sprouts-chaat.webp",
+   "thumbnail": "/images/food/dishes/sprouts-chaat-480.webp",
+   "author": "Abhijit Patil",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sprouted_Moong_Salad.JPG"
+  },
+  {
+   "dish": "Paneer Tikka Salad",
+   "image": "/images/food/dishes/paneer-tikka-salad.webp",
+   "thumbnail": "/images/food/dishes/paneer-tikka-salad-480.webp",
+   "author": "AjayDas",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Indigo_Delhi_to_Dibrugarh_flight_diabetic_meal_-_Paneer_tikka_and_salad.jpg"
+  },
+  {
+   "dish": "Quinoa Salad",
+   "image": "/images/food/dishes/quinoa-salad.webp",
+   "thumbnail": "/images/food/dishes/quinoa-salad-480.webp",
+   "author": "J Doll",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Quinoa_Salad_(140491457).jpeg"
+  },
+  {
+   "dish": "Hyderabadi Chicken Biryani",
+   "image": "/images/food/dishes/hyderabadi-chicken-biryani.webp",
+   "thumbnail": "/images/food/dishes/hyderabadi-chicken-biryani-480.webp",
+   "author": "Dheerajk88",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chicken_Hyderabadi_Biryani.JPG"
+  },
+  {
+   "dish": "Rasmalai",
+   "image": "/images/food/dishes/rasmalai.webp",
+   "thumbnail": "/images/food/dishes/rasmalai-480.webp",
+   "author": "Subhransuphotography",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rasa_malai.jpg"
+  },
+  {
+   "dish": "Gulab Jamun",
+   "image": "/images/food/dishes/gulab-jamun.webp",
+   "thumbnail": "/images/food/dishes/gulab-jamun-480.webp",
+   "author": "Ali A. Fazal",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bowl_of_Gulab_Jamun.JPG"
+  },
+  {
+   "dish": "Mutton Biryani",
+   "image": "/images/food/dishes/mutton-biryani.webp",
+   "thumbnail": "/images/food/dishes/mutton-biryani-480.webp",
+   "author": "Sreenorainee",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ambur_Mutton_Briyani.jpg"
+  },
+  {
+   "dish": "Pav Bhaji",
+   "image": "/images/food/dishes/pav-bhaji.webp",
+   "thumbnail": "/images/food/dishes/pav-bhaji-480.webp",
+   "author": "Shreya13jain",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jaipur_pav_bhaji.jpg"
+  },
+  {
+   "dish": "Lemon Rice",
+   "image": "/images/food/dishes/lemon-rice.webp",
+   "thumbnail": "/images/food/dishes/lemon-rice-480.webp",
+   "author": "AmanAgrahari01",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Indian_Cuisine_(23).jpg"
+  },
+  {
+   "dish": "Veg Hakka Noodles",
+   "image": "/images/food/dishes/veg-hakka-noodles.webp",
+   "thumbnail": "/images/food/dishes/veg-hakka-noodles-480.webp",
+   "author": "Aparna Balasubramanian",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Hakka_Noodles.JPG"
+  },
+  {
+   "dish": "Chocolate Brownie",
+   "image": "/images/food/dishes/chocolate-brownie.webp",
+   "thumbnail": "/images/food/dishes/chocolate-brownie-480.webp",
+   "author": "",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Chocolate_brownies_without_table.jpg"
+  },
+  {
+   "dish": "Chettinad Chicken",
+   "image": "/images/food/dishes/chettinad-chicken.webp",
+   "thumbnail": "/images/food/dishes/chettinad-chicken-480.webp",
+   "author": "Thamizhpparithi Maari",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:A_close-up_of_Chicken_Chettinad.jpg"
+  },
+  {
+   "dish": "Schezwan Fried Rice",
+   "image": "/images/food/dishes/schezwan-fried-rice.webp",
+   "thumbnail": "/images/food/dishes/schezwan-fried-rice-480.webp",
+   "author": "Thamizhpparithi Maari",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Schezwan_fried_rice.jpg"
+  },
+  {
+   "dish": "Vada Pav",
+   "image": "/images/food/dishes/vada-pav.webp",
+   "thumbnail": "/images/food/dishes/vada-pav-480.webp",
+   "author": "Fatfoodie",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Puneri_Vada_Pav.jpg"
+  },
+  {
+   "dish": "Dabeli",
+   "image": "/images/food/dishes/dabeli.webp",
+   "thumbnail": "/images/food/dishes/dabeli-480.webp",
+   "author": "Yugaljoshi",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dabeli-rajasthan-1.jpg"
+  },
+  {
+   "dish": "Kung Pao Chicken",
+   "image": "/images/food/dishes/kung-pao-chicken.webp",
+   "thumbnail": "/images/food/dishes/kung-pao-chicken-480.webp",
+   "author": "John Thompson from Iqaluit",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kung_Pao_Chicken_-_Jadeland_Restaurant,_Ottawa_(6453176819).jpg"
+  },
+  {
+   "dish": "Egg Fried Rice",
+   "image": "/images/food/dishes/egg-fried-rice.webp",
+   "thumbnail": "/images/food/dishes/egg-fried-rice-480.webp",
+   "author": "ProjectManhattan",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Egg_fried_rice.jpg"
+  },
+  {
+   "dish": "Pani Puri",
+   "image": "/images/food/dishes/pani-puri.webp",
+   "thumbnail": "/images/food/dishes/pani-puri-480.webp",
+   "author": "Teena Sometimes",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Extra_Spicy_Golgappa.jpg"
+  },
+  {
+   "dish": "Jeera Rice",
+   "image": "/images/food/dishes/jeera-rice.webp",
+   "thumbnail": "/images/food/dishes/jeera-rice-480.webp",
+   "author": "Sonia Goyal Jaipur",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeera_Rice_Recipe_-_A_Main_Course_Recipe_From_Indian_Cuisine_By_Sonia_Goyal.jpg"
+  },
+  {
+   "dish": "Dal Makhani",
+   "image": "/images/food/dishes/dal-makhani.webp",
+   "thumbnail": "/images/food/dishes/dal-makhani-480.webp",
+   "author": "Miansari66",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Dal_Makhani_(1).JPG"
+  },
+  {
+   "dish": "Kadai Paneer",
+   "image": "/images/food/dishes/kadai-paneer.webp",
+   "thumbnail": "/images/food/dishes/kadai-paneer-480.webp",
+   "author": "CHAO 777",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kadai_Paneer_the_Indian_recipe.jpg"
+  },
+  {
+   "dish": "Chole Bhature",
+   "image": "/images/food/dishes/chole-bhature.webp",
+   "thumbnail": "/images/food/dishes/chole-bhature-480.webp",
+   "author": "MaharajaMandy",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chola_bhatura.jpg"
+  },
+  {
+   "dish": "Aloo Paratha",
+   "image": "/images/food/dishes/aloo-paratha.webp",
+   "thumbnail": "/images/food/dishes/aloo-paratha-480.webp",
+   "author": "KSweth",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Aloo_parata.jpg"
+  },
+  {
+   "dish": "Butter Chicken",
+   "image": "/images/food/dishes/butter-chicken.webp",
+   "thumbnail": "/images/food/dishes/butter-chicken-480.webp",
+   "author": "Famartin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2020-02-22_20_57_16_Butter_chicken_in_tomato_sauce_with_fenugreek_at_Karma_Modern_Indian_in_Washington,_D.C.jpg"
+  },
+  {
+   "dish": "Medu Vada",
+   "image": "/images/food/dishes/medu-vada.webp",
+   "thumbnail": "/images/food/dishes/medu-vada-480.webp",
+   "author": "JVRKPRASAD",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Garelu_(Urad_dal).jpg"
+  },
+  {
+   "dish": "Egg Biryani",
+   "image": "/images/food/dishes/egg-biryani.webp",
+   "thumbnail": "/images/food/dishes/egg-biryani-480.webp",
+   "author": "Afsalmuttikkal",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Egg_biriyani_kerala_style.jpg"
+  },
+  {
+   "dish": "Paneer Biryani",
+   "image": "/images/food/dishes/paneer-biryani.webp",
+   "thumbnail": "/images/food/dishes/paneer-biryani-480.webp",
+   "author": "Vis M",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Paneer_Biriyani_02.jpg"
+  },
+  {
+   "dish": "Bhel Puri",
+   "image": "/images/food/dishes/bhel-puri.webp",
+   "thumbnail": "/images/food/dishes/bhel-puri-480.webp",
+   "author": "stu_spivack",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Indian_cuisine-Chaat-Bhelpuri-03.jpg"
+  },
+  {
+   "dish": "Masala Dosa",
+   "image": "/images/food/dishes/masala-dosa.webp",
+   "thumbnail": "/images/food/dishes/masala-dosa-480.webp",
+   "author": "Dev Jadiya",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ghee_pudi_Masala_Dosa_at_Kempegowda_International_Airport_Bangalore_-_2026.jpg"
+  },
+  {
+   "dish": "Margherita Pizza",
+   "image": "/images/food/dishes/margherita-pizza.webp",
+   "thumbnail": "/images/food/dishes/margherita-pizza-480.webp",
+   "author": "Valerio Capello at English Wikipedia",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Eq_it-na_pizza-margherita_sep2005_sml.jpg"
+  },
+  {
+   "dish": "Farmhouse Pizza",
+   "image": "/images/food/dishes/farmhouse-pizza.webp",
+   "thumbnail": "/images/food/dishes/farmhouse-pizza-480.webp",
+   "author": "Masrur Odinaev",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:PieZano%27s_Veggie_pizza!!_-_panoramio.jpg"
+  },
+  {
+   "dish": "Golden French Fries",
+   "image": "/images/food/dishes/golden-french-fries.webp",
+   "thumbnail": "/images/food/dishes/golden-french-fries-480.webp",
+   "author": "Horacio Cambeiro",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Argentine-Style_French_Fries.jpg"
+  },
+  {
+   "dish": "Chicken Nuggets",
+   "image": "/images/food/dishes/chicken-nuggets.webp",
+   "thumbnail": "/images/food/dishes/chicken-nuggets-480.webp",
+   "author": "Judgefloro",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:3062Baliuag_Bulacan_Landmarks_during_the_2020_coronavirus_pandemic_20.jpg"
+  },
+  {
+   "dish": "Crispy Chicken Wings",
+   "image": "/images/food/dishes/crispy-chicken-wings.webp",
+   "thumbnail": "/images/food/dishes/crispy-chicken-wings-480.webp",
+   "author": "GHMWNA 2228",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:HK_KTD_Kwun_Tong_Road_One_Pacific_Centre_shop_Saizeriya_Restaurant_diner_food_February_2023_Px3_09_baked_chicken_wings.jpg"
+  },
+  {
+   "dish": "Grilled Sandwich",
+   "image": "/images/food/dishes/grilled-sandwich.webp",
+   "thumbnail": "/images/food/dishes/grilled-sandwich-480.webp",
+   "author": "DEEPTI BALAJI6570",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Paneer_Makhani_Sandwich.jpg"
+  },
+  {
+   "dish": "Veg Fried Rice",
+   "image": "/images/food/dishes/veg-fried-rice.webp",
+   "thumbnail": "/images/food/dishes/veg-fried-rice-480.webp",
+   "author": "Raamsanjay",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Veg-Fried_rice.jpg"
+  },
+  {
+   "dish": "Chicken Fried Rice",
+   "image": "/images/food/dishes/chicken-fried-rice.webp",
+   "thumbnail": "/images/food/dishes/chicken-fried-rice-480.webp",
+   "author": "abhinaya",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chicken_and_egg_fried_rice.jpg"
+  },
+  {
+   "dish": "Gobi Manchurian",
+   "image": "/images/food/dishes/gobi-manchurian.webp",
+   "thumbnail": "/images/food/dishes/gobi-manchurian-480.webp",
+   "author": "Harsha K R from Bangalore, India",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Gobi_Manchurian.jpg"
+  },
+  {
+   "dish": "Chicken Manchurian",
+   "image": "/images/food/dishes/chicken-manchurian.webp",
+   "thumbnail": "/images/food/dishes/chicken-manchurian-480.webp",
+   "author": "PallaviKhale",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sticky_Rice,_chiken_Manchurian,_PK006.jpg"
+  },
+  {
+   "dish": "Iced Latte",
+   "image": "/images/food/dishes/iced-latte.webp",
+   "thumbnail": "/images/food/dishes/iced-latte-480.webp",
+   "author": "Missvain",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cafe_Whitney_-_2021-10-17_-_Sarah_Stierch_03.jpg"
+  },
+  {
+   "dish": "Classic Cold Coffee",
+   "image": "/images/food/dishes/classic-cold-coffee.webp",
+   "thumbnail": "/images/food/dishes/classic-cold-coffee-480.webp",
+   "author": "Feranza",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_.jpg"
+  },
+  {
+   "dish": "Strawberry Milkshake",
+   "image": "/images/food/dishes/strawberry-milkshake.webp",
+   "thumbnail": "/images/food/dishes/strawberry-milkshake-480.webp",
+   "author": "Renee Comet (Photographer)",
+   "license": "Public domain",
+   "license_url": "",
+   "source": "https://commons.wikimedia.org/wiki/File:Strawberry_milk_shake.jpg"
+  },
+  {
+   "dish": "Oreo Milkshake",
+   "image": "/images/food/dishes/oreo-milkshake.webp",
+   "thumbnail": "/images/food/dishes/oreo-milkshake-480.webp",
+   "author": "Sonia Goyal Jaipur",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Oreo_Milkshake_Recipe_-_A_Kids_Dessert_Recipe_By_Sonia_Goyal.jpg"
+  },
+  {
+   "dish": "Mango Smoothie",
+   "image": "/images/food/dishes/mango-smoothie.webp",
+   "thumbnail": "/images/food/dishes/mango-smoothie-480.webp",
+   "author": "Vivekpat30",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Fresh-mango-smoothie_01.jpg"
+  },
+  {
+   "dish": "Fresh Lime Soda",
+   "image": "/images/food/dishes/fresh-lime-soda.webp",
+   "thumbnail": "/images/food/dishes/fresh-lime-soda-480.webp",
+   "author": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Koh_Mak,_Thailand,_Lime_juice_with_ice,_Lemonade,_Limeade.jpg"
+  },
+  {
+   "dish": "Mint Mojito",
+   "image": "/images/food/dishes/mint-mojito.webp",
+   "thumbnail": "/images/food/dishes/mint-mojito-480.webp",
+   "author": "Calpay",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Citrojito_Mojito.jpg"
+  },
+  {
+   "dish": "Blue Lagoon",
+   "image": "/images/food/dishes/blue-lagoon.webp",
+   "thumbnail": "/images/food/dishes/blue-lagoon-480.webp",
+   "author": "Franzarthurmacelhone",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:BlueLagoon_copier.jpg"
+  },
+  {
+   "dish": "Iced Tea",
+   "image": "/images/food/dishes/iced-tea.webp",
+   "thumbnail": "/images/food/dishes/iced-tea-480.webp",
+   "author": "Omar Burgos Dättwyler",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Fresh_Tea_(147187597).jpeg"
+  },
+  {
+   "dish": "Cheesecake",
+   "image": "/images/food/dishes/cheesecake.webp",
+   "thumbnail": "/images/food/dishes/cheesecake-480.webp",
+   "author": "Peachyeung316",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:1963_mandarin_cheesecake_with_blackberry_jam.jpg"
+  },
+  {
+   "dish": "Garlic Bread",
+   "image": "/images/food/dishes/garlic-bread.webp",
+   "thumbnail": "/images/food/dishes/garlic-bread-480.webp",
+   "author": "Ceeseven",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2_Pieces_of_Garlic_Breads.JPG"
+  },
+  {
+   "dish": "Loaded Nachos",
+   "image": "/images/food/dishes/loaded-nachos.webp",
+   "thumbnail": "/images/food/dishes/loaded-nachos-480.webp",
+   "author": "Mack Male from Edmonton, AB, Canada",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Nachos_(2897113413).jpg"
+  },
+  {
+   "dish": "Mysore Masala Dosa",
+   "image": "/images/food/dishes/mysore-masala-dosa.webp",
+   "thumbnail": "/images/food/dishes/mysore-masala-dosa-480.webp",
+   "author": "Sunnya343",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mysore_masala_dosa_in_Mysuru,_July_2013.jpg"
+  },
+  {
+   "dish": "Prawn Curry",
+   "image": "/images/food/dishes/prawn-curry.webp",
+   "thumbnail": "/images/food/dishes/prawn-curry-480.webp",
+   "author": "Joegoaukfishcurry2",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Goan_Prawn_Curry_Rice_(7127419411).jpg"
+  },
+  {
+   "dish": "Paneer Butter Masala",
+   "image": "/images/food/dishes/paneer-butter-masala.webp",
+   "thumbnail": "/images/food/dishes/paneer-butter-masala-480.webp",
+   "author": "Ganesh Mohan T",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rotti_and_Paneer_Butter_Masala.jpg"
+  },
+  {
+   "dish": "Rogan Josh",
+   "image": "/images/food/dishes/rogan-josh.webp",
+   "thumbnail": "/images/food/dishes/rogan-josh-480.webp",
+   "author": "Spice Eats",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rogan_Josh_Kashmiri.jpg"
+  },
+  {
+   "dish": "Rava Upma",
+   "image": "/images/food/dishes/rava-upma.webp",
+   "thumbnail": "/images/food/dishes/rava-upma-480.webp",
+   "author": "Jayanthkumar101",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Upma_made_simple,_without_extra_vegetables.jpg"
+  },
+  {
+   "dish": "Millet Khichdi",
+   "image": "/images/food/dishes/millet-khichdi.webp",
+   "thumbnail": "/images/food/dishes/millet-khichdi-480.webp",
+   "author": "Medhi jyoti",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kodo_millet_khichdi.jpg"
+  },
+  {
+   "dish": "Veg Dum Biryani",
+   "image": "/images/food/dishes/veg-dum-biryani.webp",
+   "thumbnail": "/images/food/dishes/veg-dum-biryani-480.webp",
+   "author": "Biswarup Ganguly",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Veg_Biryani_-_Mohali_2016-08-07_9120.JPG"
+  },
+  {
+   "dish": "Grilled Chicken Bowl",
+   "image": "/images/food/dishes/grilled-chicken-bowl.webp",
+   "thumbnail": "/images/food/dishes/grilled-chicken-bowl-480.webp",
+   "author": "PattayaPatrol",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:DSC_7112_A_plate_of_grilled_chicken_Caesar_salad_on_a_table_set_for_dinner_with_glasses_of_red_wine_and_soft_candlelight_in_the_background.jpg"
+  },
+  {
+   "dish": "Chilli Paneer",
+   "image": "/images/food/dishes/chilli-paneer.webp",
+   "thumbnail": "/images/food/dishes/chilli-paneer-480.webp",
+   "author": "Gandhi Mudit",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/w/index.php?curid=40698716"
+  },
+  {
+   "dish": "Veg Manchurian",
+   "image": "/images/food/dishes/veg-manchurian.webp",
+   "thumbnail": "/images/food/dishes/veg-manchurian-480.webp",
+   "author": "Biswarup Ganguly",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "source": "https://commons.wikimedia.org/w/index.php?curid=61549070"
+  },
+  {
+   "dish": "Fruit Custard",
+   "image": "/images/food/dishes/fruit-custard.webp",
+   "thumbnail": "/images/food/dishes/fruit-custard-480.webp",
+   "author": "Deepesh chadha",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/w/index.php?curid=40983770"
+  },
+  {
+   "dish": "Peanut Chikki",
+   "image": "/images/food/dishes/peanut-chikki.webp",
+   "thumbnail": "/images/food/dishes/peanut-chikki-480.webp",
+   "author": "Zeel Patel",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/w/index.php?curid=40978141"
+  },
+  {
+   "dish": "Steamed Veg Momos",
+   "image": "/images/food/dishes/steamed-veg-momos.webp",
+   "thumbnail": "/images/food/dishes/steamed-veg-momos-480.webp",
+   "author": "Andy Li",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+   "source": "https://commons.wikimedia.org/w/index.php?curid=171507226"
+  },
+  {
+   "dish": "Chicken Momos",
+   "image": "/images/food/dishes/chicken-momos.webp",
+   "thumbnail": "/images/food/dishes/chicken-momos-480.webp",
+   "author": "snowpea&bokchoi",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/28531775@N06/4557652841"
+  },
+  {
+   "dish": "Pan-Fried Momos",
+   "image": "/images/food/dishes/pan-fried-momos.webp",
+   "thumbnail": "/images/food/dishes/pan-fried-momos-480.webp",
+   "author": "Thamizhpparithi Maari",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/w/index.php?curid=116496983"
+  },
+  {
+   "dish": "Double Cheese Burger",
+   "image": "/images/food/dishes/double-cheese-burger.webp",
+   "thumbnail": "/images/food/dishes/double-cheese-burger-480.webp",
+   "author": "Kjoonlee",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/w/index.php?curid=175219009"
+  },
+  {
+   "dish": "Paneer Burger",
+   "image": "/images/food/dishes/paneer-burger.webp",
+   "thumbnail": "/images/food/dishes/paneer-burger-480.webp",
+   "author": "Mokshjuneja",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/w/index.php?curid=125613921"
+  },
+  {
+   "dish": "Loaded Cheese Fries",
+   "image": "/images/food/dishes/loaded-cheese-fries.webp",
+   "thumbnail": "/images/food/dishes/loaded-cheese-fries-480.webp",
+   "author": "Shah Naisargi",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:LoadedCheeseFries_C2Cafe_Mumbai.jpg"
+  },
+  {
+   "dish": "Chicken Wrap",
+   "image": "/images/food/dishes/chicken-wrap.webp",
+   "thumbnail": "/images/food/dishes/chicken-wrap-480.webp",
+   "author": "Takeaway",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Smoked_chicken_and_avocado_wrap.jpg"
+  },
+  {
+   "dish": "Chicken Hakka Noodles",
+   "image": "/images/food/dishes/chicken-hakka-noodles.webp",
+   "thumbnail": "/images/food/dishes/chicken-hakka-noodles-480.webp",
+   "author": "Miansari66",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Chicken_Chow_Mein.JPG"
+  },
+  {
+   "dish": "Chilli Chicken",
+   "image": "/images/food/dishes/chilli-chicken.webp",
+   "thumbnail": "/images/food/dishes/chilli-chicken-480.webp",
+   "author": "Vikramdewangan22889",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chicken_Chilli.JPG"
+  },
+  {
+   "dish": "Chocolate Lava Cake",
+   "image": "/images/food/dishes/chocolate-lava-cake.webp",
+   "thumbnail": "/images/food/dishes/chocolate-lava-cake-480.webp",
+   "author": "FotoosVanRobin from Netherlands",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chocolate_Fondant.jpg"
+  },
+  {
+   "dish": "Cheese Balls",
+   "image": "/images/food/dishes/cheese-balls.webp",
+   "thumbnail": "/images/food/dishes/cheese-balls-480.webp",
+   "author": "Tamilselvi v",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chessse_balls.jpg"
+  },
+  {
+   "dish": "Fresh Orange Juice",
+   "image": "/images/food/dishes/fresh-orange-juice.webp",
+   "thumbnail": "/images/food/dishes/fresh-orange-juice-480.webp",
+   "author": "Famartin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2020-03-30_08_03_28_A_small_serving_of_orange_juice_from_McDonald%27s_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg"
+  },
+  {
+   "dish": "Watermelon Juice",
+   "image": "/images/food/dishes/watermelon-juice.webp",
+   "thumbnail": "/images/food/dishes/watermelon-juice-480.webp",
+   "author": "JFVelasquez Floro",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:1643Sugar_Baby_Watermelon_11.jpg"
+  },
+  {
+   "dish": "Chocolate Milkshake",
+   "image": "/images/food/dishes/chocolate-milkshake.webp",
+   "thumbnail": "/images/food/dishes/chocolate-milkshake-480.webp",
+   "author": "Famartin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2020-03-25_14_49_42_A_McDonald%27s_chocolate_milk_shake_with_whipped_cream_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg"
+  },
+  {
+   "dish": "Classic Chicken Burger",
+   "image": "/images/food/burgers/classic-chicken-burger.webp",
+   "thumbnail": "/images/food/burgers/classic-chicken-burger-480.webp"
+  },
+  {
+   "dish": "Crispy Chicken Burger",
+   "image": "/images/food/burgers/crispy-chicken-burger.webp",
+   "thumbnail": "/images/food/burgers/crispy-chicken-burger-480.webp"
+  },
+  {
+   "dish": "Veggie Burger",
+   "image": "/images/food/burgers/veggie-burger.webp",
+   "thumbnail": "/images/food/burgers/veggie-burger-480.webp"
+  }
+ ]
+}

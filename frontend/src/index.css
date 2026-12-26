@@ -1,0 +1,330 @@
+
+@import 'tailwindcss';
+
+@theme {
+  /* Warm Espresso. Terracotta acts, gold marks prices and ratings, olive means diet and freshness and nothing else. */
+  --color-midnight: #17120f; /* main background */
+  --color-abyss: #211d16; /* navigation */
+  --color-cocoa: #241b16; /* sections */
+  --color-plum: #2a211c; /* cards */
+  --color-ocean: #33271f; /* raised panels */
+  --color-line: #49382e; /* borders */
+  --color-violet: #b23a2e; /* primary action */
+  --color-gold: #f5b52e;
+  --color-sky: #ffd16a; /* soft gold */
+  --color-leaf: #6b7a3a;
+  --color-ivory: #fbf6ee; /* text */
+  --color-oat: #c8b7a9; /* secondary text */
+  --color-muted: #9d8b7c;
+  --color-lilac: #c8b7a9;
+  --color-brass: #8a5a12;
+  --color-coral: #eb8f7f; /* terracotta, light enough to read as text on brown */
+  --color-chilli: #b23a2e;
+  --color-paper: #fbf6ee;
+  --color-ink: #2a211c;
+
+  --font-display: 'Cinzel', 'Mukta', serif;
+  --font-sans: 'Mukta', system-ui, sans-serif;
+
+  --shadow-plate: 0 30px 100px -25px rgb(0 0 0 / 0.95);
+  --shadow-paper: 0 30px 70px -30px rgb(0 0 0 / 0.5);
+}
+
+:root {
+  color-scheme: dark;
+  --void: #17120f;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--void);
+    color: var(--color-ivory);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background: var(--void);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--void);
+  }
+
+  input[type='search']::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+/* ==========================================
+   SURFACES
+========================================== */
+
+@layer components {
+  /* The application uses the plain sans for headings. The film and the front page keep the engraved face. */
+  .night, .brand { --font-display: 'Mukta', system-ui, sans-serif; }
+
+  .night {
+    position: relative;
+    isolation: isolate;
+    background: var(--color-midnight);
+  }
+
+  .night :is(h1, h2, h3, h4), .brand :is(h1, h2, h3, h4) {
+    font-weight: 700;
+    letter-spacing: -0.012em;
+    line-height: 1.14;
+  }
+
+  /* A section panel. It swaps the ink-on-paper colours for light-on-cocoa, so everything inside follows. */
+  .paper {
+    --color-ink: #fbf6ee;
+    --color-ivory: #241b16;
+    --color-paper: #33271f;
+    --color-violet: #ffd16a;
+    --color-chilli: #eb8f7f;
+    background: #241b16;
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px #49382e;
+  }
+
+  /* The bill stays a real paper receipt, wherever it is shown. */
+  .torn {
+    --color-paper: #fbf6ee;
+    --color-ink: #2a211c;
+    --color-violet: #b23a2e;
+    --color-chilli: #9c2f24;
+  }
+
+  .arch { clip-path: url(#arch-clip); }
+
+  .gate { background: var(--color-midnight); }
+
+  /* Engraved-gold lettering for the largest headings. */
+  .gilt { color: transparent; background: linear-gradient(178deg, #fff3d2 12%, #f7c367 46%, #b8711a 78%, #f0b24a); background-clip: text; -webkit-background-clip: text; filter: drop-shadow(0 3px 10px rgb(0 0 0 / 0.75)); }
+
+  .drawer { position: fixed; inset: 0 0 0 auto; width: min(26rem, 100vw); height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-ivory); }
+  .drawer::backdrop { background: rgb(12 9 7 / 0.72); }
+
+  .dish-dialog { width: min(40rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; border-radius: 1.5rem; overflow: hidden auto; }
+  /* The confirmation screen: nearly the whole window, all of it on a phone. */
+  .confirm-order { width: min(68rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; border-radius: 1.25rem; overflow: hidden auto; color: var(--color-ivory); background: #241b16; box-shadow: inset 0 0 0 1px #49382e, var(--shadow-plate); }
+  .confirm-order::backdrop { background: rgb(12 9 7 / 0.82); }
+  @media (max-width: 640px) { .confirm-order { width: 100vw; height: 100dvh; max-height: none; border-radius: 0; } }
+
+  .dish-dialog::backdrop { background: rgb(12 9 7 / 0.75); }
+
+  .control { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; }
+  .control:hover { background: rgb(255 255 255 / 0.12); }
+  .control svg { width: 1.3rem; height: 1.3rem; }
+
+  /* ======================================
+     BUTTONS
+  ====================================== */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.55rem 1.4rem;
+    border-radius: 0.7rem;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(1px) scale(0.99);
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+  }
+
+  /* One look for every action that moves an order along. */
+  .btn-gold, .btn-ink {
+    background: #b23a2e;
+    color: #fbf6ee;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+  }
+
+  .btn-gold:hover:not(:disabled), .btn-ink:hover:not(:disabled) { background: #c4473a; }
+
+  .btn-glass {
+    background: #33271f;
+    color: #fbf6ee;
+    box-shadow: inset 0 0 0 1px #49382e;
+  }
+
+  .btn-glass:hover:not(:disabled) { background: #3e3027; box-shadow: inset 0 0 0 1px #9d8b7c; }
+
+  .btn-line {
+    background: transparent;
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-ink) 35%, transparent);
+  }
+
+  .btn-line:hover:not(:disabled) {
+    background: rgb(255 209 106 / 0.08);
+  }
+
+  .btn-lg {
+    min-height: 3.5rem;
+    padding-inline: 1.75rem;
+    letter-spacing: 0.04em;
+  }
+
+  .btn-sm {
+    min-height: 2.5rem;
+    padding: 0.35rem 1rem;
+    font-size: 1rem;
+  }
+
+  /* ======================================
+     INPUTS / CHIPS
+  ====================================== */
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    border-radius: 0.7rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 1.0625rem;
+    background: #1d1713;
+    color: #fbf6ee;
+    border: 1px solid #49382e;
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: #f5b52e;
+    box-shadow: 0 0 0 3px rgb(245 181 46 / 0.18);
+  }
+
+  .field::placeholder {
+    color: #9d8b7c;
+  }
+
+  select.field option {
+    background: #2a211c;
+    color: #fbf6ee;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0.25rem 0.95rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    background: #2a211c;
+    box-shadow: inset 0 0 0 1px #49382e;
+    white-space: nowrap;
+  }
+
+  .chip:hover {
+    background: #33271f;
+    box-shadow: inset 0 0 0 1px #9d8b7c;
+  }
+
+  .chip[aria-pressed='true'],
+  .chip[aria-checked='true'] {
+    background: #fbf6ee;
+    color: #17120f;
+    box-shadow: none;
+  }
+
+  .leader {
+    flex: 1;
+    min-width: 1.5rem;
+    border-bottom: 2px dotted color-mix(in srgb, var(--color-ink) 35%, transparent);
+    transform: translateY(-0.35rem);
+  }
+
+  .torn {
+    --r: 9px;
+    mask: radial-gradient(var(--r) at 50% 100%, #0000 98%, #000) 50% 100% / calc(2.2 * var(--r)) 100% repeat-x;
+  }
+}
+
+/* A still placeholder the size of what is coming. */
+.skeleton {
+  background: #2a211c;
+  border-radius: 0.7rem;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================
+   RESPONSIVE & PERFORMANCE
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The restaurant map. Street tiles are toned down once, not animated. Outside the layers, because the map library's own styles are too. */
+.leaflet-container.leaflet-container { background: #2a211c; font: inherit; }
+.leaflet-tile-pane { filter: sepia(0.3) brightness(0.82); }
+.leaflet-container .leaflet-popup-content-wrapper, .leaflet-container .leaflet-popup-tip { background: #2a211c; color: #fbf6ee; box-shadow: 0 0 0 1px #49382e; }
+.leaflet-container .leaflet-popup a.leaflet-popup-close-button { color: #c8b7a9; }
+.map-card { display: grid; gap: 0.2rem; font-size: 1rem; line-height: 1.4; }
+.map-card strong { font-size: 1.1rem; }
+.map-card .btn { margin-top: 0.5rem; }

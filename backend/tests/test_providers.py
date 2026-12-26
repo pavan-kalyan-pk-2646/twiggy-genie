@@ -154,6 +154,14 @@ def test_a_bill_cut_off_by_the_limit_still_asks_for_a_yes(world, customer, scrip
     assert "Do you confirm this order?" in r and c.get("/api/orders").json() == []
 
 
+def test_the_cards_are_the_dishes_the_reply_recommends(world, customer, scripted):
+    c = customer()
+    scripted["script"] = [(200, {}, tool("search_restaurants", query="dal tadka")), (200, {}, tool("search_restaurants", query="paneer tikka")), (200, {}, answer("I'd pick the **Dal Tadka**. Shall I add it?"))]
+    r = c.post("/api/genie/chat", json={"message": "something light"}).text
+    last = next(json.loads(b.split("data: ", 1)[1])["cards"] for b in r.split("\n\n") if b.startswith("event: cards"))
+    assert {d["name"] for card in last if card["type"] == "results" for x in card["data"]["restaurants"] for d in x["matching_dishes"]} == {"Dal Tadka"}
+
+
 def test_the_model_reads_a_short_version_with_every_safety_fact(world, customer, scripted):
     c = customer(allergens=["peanuts"])
     place = c.get("/api/restaurants").json()["restaurants"][0]["restaurant_id"]

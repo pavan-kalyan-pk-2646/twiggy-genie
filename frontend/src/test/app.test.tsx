@@ -72,8 +72,8 @@ describe('cart', () => {
     useStore.setState({ cart: { ...empty, restaurant_name: 'Wok of Fame' } })
     render(<AddButton dish={dish} />)
     await userEvent.click(screen.getByRole('button', { name: 'Add Masala Dosa' }))
-    expect(await screen.findByRole('alert')).toHaveTextContent('Your cart is from Wok of Fame. Replace it?')
-    await userEvent.click(screen.getByRole('button', { name: 'Replace' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('your cart is from Wok of Fame. Start a new cart?')
+    await userEvent.click(screen.getByRole('button', { name: 'New cart' }))
     expect(calls.map((c) => c.body.replace_cart)).toEqual([false, true])
     expect(await screen.findByRole('group', { name: 'Quantity of Masala Dosa' })).toBeInTheDocument()
   })
@@ -90,6 +90,7 @@ describe('confirmation screen', () => {
     setToken('t')
     const calls = serve({ 'POST /api/orders/preview': preview({ needs_budget_approval: true, needs_high_value_approval: true }), 'POST /api/orders': () => fail(500, 'X', 'Try again.') })
     show(); await act(() => useReview.getState().show())
+    await userEvent.click(await screen.findByRole('radio', { name: 'Cash on delivery' }))
     const button = await screen.findByRole('button', PLACE)
     expect(screen.getByText('YOUR ORDER IS READY')).toBeInTheDocument()
     expect(button).toBeDisabled()
@@ -100,6 +101,23 @@ describe('confirmation screen', () => {
     await userEvent.click(button)
     expect(calls.find((c) => c.key === 'POST /api/orders')!.body).toEqual({ confirmation_id: 'cnf_1', approve_over_budget: true, acknowledge_high_value: true })
   })
+  it('takes a demo payment first, asks for no details, then places the order once and records how it was paid', async () => {
+    const order = { order_id: 'o1', code: 'TG-PAY234', status: 'PLACED', restaurant_name: 'Tiffin Raaga', items: cart.items, totals: cart.totals, placed_at: new Date().toISOString(), eta_minutes: 30, payment: 'Cash on delivery (simulated)' }
+    const calls = serve({ 'POST /api/orders/preview': preview(), 'GET /api/cart': cart, 'POST /api/orders': order, 'POST /api/orders/o1/payment': { ...order, payment: 'UPI (simulated)', paid_online: true } })
+    show(); await act(() => useReview.getState().show())
+    await userEvent.click(await screen.findByRole('radio', { name: 'UPI' }))
+    await userEvent.click(screen.getByRole('button', { name: /CONFIRM & PAY/ }))
+    const sheet = screen.getByRole('region', { name: 'Demo payment' })
+    expect(sheet).toHaveTextContent('No real money is taken')
+    expect(sheet.querySelectorAll('input')).toHaveLength(0)
+    expect(calls.some((c) => c.key === 'POST /api/orders')).toBe(false) // nothing is ordered before the payment is pressed
+    await userEvent.click(screen.getByRole('button', { name: /^Pay / }))
+    expect(screen.getByText('Processing your payment')).toBeInTheDocument()
+    expect(await screen.findByText('Order placed', {}, { timeout: 5000 })).toBeInTheDocument()
+    expect(screen.getByText('UPI (simulated)')).toBeInTheDocument()
+    expect(calls.filter((c) => c.key === 'POST /api/orders')).toHaveLength(1)
+    expect(calls.find((c) => c.key === 'POST /api/orders/o1/payment')!.body).toEqual({ method: 'upi' })
+  })
   it('offers a new bill when the old one expired', async () => {
     serve({ 'POST /api/orders/preview': preview({ expires_at: new Date(Date.now() - 1000).toISOString() }) })
     show(); await act(() => useReview.getState().show())
@@ -109,6 +127,7 @@ describe('confirmation screen', () => {
   it('never shows success on a refusal, and fetches a new bill', async () => {
     const calls = serve({ 'POST /api/orders/preview': preview(), 'GET /api/cart': cart, 'POST /api/orders': () => fail(409, 'CART_CHANGED', 'Your cart changed.') })
     show(); await act(() => useReview.getState().show())
+    await userEvent.click(await screen.findByRole('radio', { name: 'Cash on delivery' }))
     await userEvent.click(await screen.findByRole('button', PLACE))
     expect(await screen.findByText('Your cart changed.')).toBeInTheDocument()
     expect(screen.queryByText('Order placed')).toBeNull()
@@ -146,6 +165,7 @@ describe('genie chat', () => {
     const bill = await screen.findByRole('region', { name: 'Your bill' })
     await userEvent.click(within(bill).getByRole('button', { name: 'Review and place order' }))
     expect(calls.filter((c) => c.body?.confirm)).toHaveLength(0) // opening the screen is not an order
+    await userEvent.click(await screen.findByRole('radio', { name: 'Cash on delivery' }))
     await userEvent.click(await screen.findByRole('button', { name: 'CONFIRM & PLACE ORDER' }))
     expect(await screen.findByText('Placed.')).toBeInTheDocument()
     expect(calls.filter((c) => c.key === 'POST /api/genie/chat').map((c) => c.body.confirm)).toEqual([undefined, 'cnf_1'])

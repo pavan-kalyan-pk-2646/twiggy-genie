@@ -232,6 +232,27 @@ def cancel_order(s: Session, user: User, order_ref: uuid.UUID | str | None = Non
     return tracking(o)
 
 
+# How an order can be paid for in this demo. Nothing is ever charged, and no card, bank or UPI details are asked for or stored.
+PAYMENTS = {"upi": "UPI", "card": "Card", "netbanking": "Net banking", "wallet": "Wallet", "cod": "Cash on delivery"}
+
+
+def pay(s: Session, user: User, order_ref: uuid.UUID | str, method: str) -> Tracking:
+    """Records the demo payment chosen for an order. Once, by its owner, and not for a cancelled order."""
+    o = _load(s, user, order_ref, lock=True)
+    if o.status == "CANCELLED":
+        raise DomainError("ORDER_CANCELLED", f"Order {o.code} is cancelled, so there is nothing to pay.", 409)
+    if payment_of(o) != "cod":
+        raise DomainError("ALREADY_PAID", f"Order {o.code} is already paid.", 409)
+    o.payment_method = f"{method.upper()}_SIMULATED"
+    s.flush()
+    return tracking(o)
+
+
+def payment_of(o: Order) -> str:
+    key = (o.payment_method or "").removesuffix("_SIMULATED").lower()
+    return key if key in PAYMENTS else "cod"
+
+
 def placed_from(s: Session, user: User, confirmation_ids: list[str]) -> dict[str, Order]:
     """Which of these bills became an order. Only ever this customer's own."""
     rows = s.scalars(select(Order).where(Order.user_id == user.id, Order.confirmation_id.in_(confirmation_ids)))

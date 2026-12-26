@@ -9,12 +9,17 @@ import type { Card, ChatMessage, Dish, Order, Preview, TraceStep } from '../lib/
 import { useOrder } from '../lib/order'
 import { useReview } from '../lib/review'
 import { DishPhoto } from './DishPhoto'
+import { AddButton } from './food'
 import { PlanCard } from './GroupPlanner'
 import { DietMark, Spice } from './ui'
 
+/** A model sometimes writes a table. In a chat bubble each row reads better as one line: "Dish, Restaurant, Price". */
+export const untable = (text: string) => text.split('\n').filter((l, i, all) => !/^\s*\|?[\s:|-]*--[\s:|-]*$/.test(l) && !(/^\s*\|/.test(l) && /^\s*\|?[\s:|-]*--[\s:|-]*$/.test(all[i + 1] ?? '')))
+  .map((l) => (/^\s*\|.*\|\s*$/.test(l) ? `• ${l.trim().slice(1, -1).split('|').map((c) => c.trim()).filter(Boolean).join(', ')}` : l)).join('\n')
+
 /** Bold and line breaks only. Model output is never treated as HTML. */
 export function Rich({ text }: { text: string }) {
-  return <>{text.split('\n').map((l, i) => <Fragment key={i}>{i > 0 && <br />}{l.split(/(\*\*[^*]+\*\*)/).map((p, j) => (p.startsWith('**') && p.endsWith('**') && p.length > 4 ? <strong key={j}>{p.slice(2, -2)}</strong> : p))}</Fragment>)}</>
+  return <>{untable(text).split('\n').map((l, i) => <Fragment key={i}>{i > 0 && <br />}{l.split(/(\*\*[^*]+\*\*)/).map((p, j) => (p.startsWith('**') && p.endsWith('**') && p.length > 4 ? <strong key={j}>{p.slice(2, -2)}</strong> : p))}</Fragment>)}</>
 }
 
 const DOING: Record<string, [string, string]> = {
@@ -53,7 +58,8 @@ export function Trace({ steps, live }: { steps: TraceStep[]; live?: boolean }) {
   )
 }
 
-function DishCards({ dishes, ask, busy }: { dishes: Dish[]; ask: (t: string) => void; busy: boolean }) {
+/** Add works on the cart directly, like everywhere else in the app: at once, as often as you like, and without using the language model. */
+function DishCards({ dishes }: { dishes: Dish[] }) {
   return (
     <ul className="scrollbar-none -mx-1 mt-3 flex snap-x gap-3 overflow-x-auto px-1 pb-1">
       {dishes.map((d) => (
@@ -63,8 +69,8 @@ function DishCards({ dishes, ask, busy }: { dishes: Dish[]; ask: (t: string) => 
             <p className="flex items-start gap-1.5 text-lg font-bold leading-tight"><span className="mt-0.5"><DietMark type={d.diet_type} /></span>{d.name}</p>
             <p className="mt-1 leading-snug text-oat">{d.restaurant_name}, {d.eta_minutes} min</p>
             {!d.allergen_info_available && <p className="leading-snug text-gold">Allergens not published</p>}
-            <div className="mt-auto flex items-center justify-between pt-3"><span className="flex items-center gap-1 font-display text-xl">{rupees(d.price)}<Spice level={d.spice_level} /></span>
-              <button type="button" className="btn btn-gold btn-sm px-4!" disabled={busy || !d.is_available} onClick={() => ask(`Add the ${d.name} from ${d.restaurant_name}`)} aria-label={`Add ${d.name} from ${d.restaurant_name}`}>Add</button></div>
+            <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3"><span className="flex items-center gap-1 font-display text-xl">{rupees(d.price)}<Spice level={d.spice_level} /></span>
+              <AddButton dish={d} /></div>
           </div>
         </li>
       ))}
@@ -104,7 +110,7 @@ function CardView({ c, ask, busy, active }: { c: Card; ask: (t: string) => void;
   if (c.type === 'plan') return <PlanCard p={c.data} ask={ask} busy={busy} active={active} />
   const dishes = c.type === 'menu' ? c.data.dishes.filter((d) => d.is_available && d.safe_for_you).slice(0, 8)
     : [0, 1].flatMap((k) => c.data.restaurants.map((r) => r.matching_dishes[k]).filter((d): d is Dish => !!d)).slice(0, 8)
-  return dishes.length ? <DishCards dishes={dishes} ask={ask} busy={busy} /> : null
+  return dishes.length ? <DishCards dishes={dishes} /> : null
 }
 
 export const Message = memo(function Message({ m, ask, busy, current }: { m: ChatMessage; ask: (t: string) => void; busy: boolean; current: boolean }) {

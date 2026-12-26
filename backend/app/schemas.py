@@ -362,6 +362,7 @@ class OrderOut(BaseModel):
     can_cancel: bool
     deliver_to: dict
     payment: str
+    paid_online: bool = Field(False, description="Paid in the website's demo payment step. No real money is involved.")
     events: list[OrderEventOut]
     simulated: Literal[True] = True
     simulation_note: str
@@ -380,5 +381,5 @@ class OrderOut(BaseModel):
                    rider_progress=t.rider_progress, distance_km=o.distance_km, estimated_delivery_at=orders.due_at(o), can_cancel=t.can_cancel, deliver_to=to,
                    restaurant_at=PointOut(latitude=o.restaurant.latitude, longitude=o.restaurant.longitude) if o.restaurant.latitude is not None and o.restaurant.longitude is not None else None,
                    destination_at=PointOut(latitude=to["latitude"], longitude=to["longitude"], precision=to.get("precision", "exact")) if to.get("latitude") is not None and to.get("longitude") is not None else None,
-                   payment="Cash on delivery (simulated)", events=[OrderEventOut(status=e.status, note=e.note, occurred_at=e.occurred_at) for e in o.events],
+                   payment=f"{orders.PAYMENTS[orders.payment_of(o)]} (simulated)", paid_online=orders.payment_of(o) != "cod", events=[OrderEventOut(status=e.status, note=e.note, occurred_at=e.occurred_at) for e in o.events],
                    simulation_note=f"Delivery progress is simulated at {o.simulation_speed:g}x speed. This is not live GPS.")

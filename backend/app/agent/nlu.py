@@ -265,6 +265,7 @@ _LEADS = r"(?:please|can you|could you|hey|hi|hello|genie|i want|i need|i'd like
 
 def parse_items(text: str) -> list[Item]:
     """'Add 2 chicken biryani, one Coke and a dessert' -> three items, each with its own quantity. Limits and small talk are left out."""
+    text = re.sub(r"\s+from\s+(?=[A-Z])[^,.;!?\n]*", " ", text)  # "from Wok and Steam" is one place, not two dishes
     t = _CITY.sub(" ", text.lower().replace("’", "'"))
     t = re.sub(r"\b(?:to|in|into|on) (?:my|the|our) (?:cart|basket|order)\b|\bhalf a dozen\b", lambda m: " 6 " if "dozen" in m.group() else " ", t)
     for p in _ALLERGY_PATTERNS:

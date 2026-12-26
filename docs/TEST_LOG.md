@@ -4,9 +4,9 @@ Written from the output of these commands on 26 December 2026, on Windows 11, Py
 
 | Command | Result |
 |---|---|
-| `python -m pytest tests` | 345 passed, 0 failed. Run as two halves: 145 and 200 |
+| `python -m pytest tests` | 358 passed, 0 failed. Run as two halves: 145 and 213 |
 | `python -m scripts.check_brief http://127.0.0.1:8001` | 27 of 27: the token contract, 15 ordering tasks and traps over MCP, and search filters, checked against the dataset files |
-| `npm test` | 68 passed, 0 failed |
+| `npm test` | 70 passed, 0 failed |
 | `python -m scripts.check_live http://127.0.0.1:8001` | 22 passed, 0 failed |
 | `python -m evals.run` | 63 of 63 intents, including all 40 official ones. Rule-based planner, no language model |
 | `python -m scripts.audit_dataset` | 13 checks passed |
@@ -50,19 +50,20 @@ Not tested: speech from a person's microphone, a deployed copy, because there is
 | `test_commerce.py` | 54 |
 | `test_food_commerce.py` | 30 |
 | `test_group.py` | 19 |
+| `test_growing_cart.py` | 5 |
 | `test_guardrails.py` | 69 |
 | `test_import.py` | 6 |
 | `test_many_items.py` | 21 |
 | `test_mcp.py` | 9 |
 | `test_official.py` | 15 |
 | `test_order_sync.py` | 14 |
-| `test_providers.py` | 8 |
+| `test_providers.py` | 12 |
 | `test_photos.py` | 3 |
-| `test_search_words.py` | 36 |
+| `test_search_words.py` | 40 |
 | `test_simulator.py` | 1 |
 | `test_spoken_requests.py` | 6 |
 | `test_website.py` | 5 |
-| **Total** | **345** |
+| **Total** | **358** |
 
 ## Frontend
 

@@ -44,6 +44,7 @@ it('placing an order: the bill names its order, the cart says why it is empty, a
   serve(() => sse([['conversation', { conversation_id: 'k' }], ['card', { type: 'order', data: order }], ['cart', empty], ['done', { text: 'Your order **TG-JD82V3** is placed.' }]]), () => empty)
   render(<Chat />)
   await userEvent.click(screen.getByRole('button', { name: 'Review and place order' }))
+  await userEvent.click(await screen.findByRole('radio', { name: 'Cash on delivery' }))
   await userEvent.click(await screen.findByRole('button', { name: 'CONFIRM & PLACE ORDER' }))
   expect(await screen.findByText(/Bill for ₹456.40, ordered as/)).toBeInTheDocument()
   expect(screen.getByRole('region', { name: 'Your cart' })).toHaveTextContent('Empty, because order TG-JD82V3 was placed.')

@@ -146,6 +146,16 @@ def order(order_id: str, user: CurrentUser, db: Db):
     return tools.track_order(db, user, tools.OrderRefIn(order_id=order_id))
 
 
+class PayIn(BaseModel):
+    method: Literal["upi", "card", "netbanking", "wallet"]
+
+
+@router.post("/orders/{order_id}/payment", response_model=OrderOut)
+def pay(order_id: str, body: PayIn, user: CurrentUser, db: Db):
+    """The website's demo payment. Records the method only: no details are taken and nothing is charged."""
+    return OrderOut.of(orders.pay(db, user, order_id, body.method))
+
+
 @router.post("/orders/{order_id}/cancel", response_model=OrderOut)
 def cancel(order_id: str, user: CurrentUser, db: Db):
     return tools.cancel_order(db, user, tools.CancelOrderIn(order_id=order_id))

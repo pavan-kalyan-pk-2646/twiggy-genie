@@ -12,7 +12,7 @@ interface Review {
   fromChat: boolean
   show: (from?: Preview) => Promise<void>
   refresh: (why?: string) => Promise<void>
-  place: (ok: { budget: boolean; high: boolean }) => Promise<void>
+  place: (ok: { budget: boolean; high: boolean; method?: 'upi' | 'card' | 'netbanking' | 'wallet' | 'cod' }) => Promise<void>
   close: () => void
 }
 
@@ -25,7 +25,7 @@ export const useReview = create<Review>((set, get) => ({
     try { set({ preview: await api<Preview>('/api/orders/preview', 'POST'), fromChat: false }) } catch (e) { set({ preview: null, error: (e as Error).message }) }
     set({ busy: false })
   },
-  place: async ({ budget, high }) => {
+  place: async ({ budget, high, method = 'cod' }) => {
     const { preview: p, busy, fromChat, order } = get()
     if (!p || busy || order) return // one press, one request
     set({ busy: true, error: '' })
@@ -37,6 +37,8 @@ export const useReview = create<Review>((set, get) => ({
         placed = m?.cards.flatMap((c) => (c.type === 'order' && c.data.confirmation_id === p.confirmation_id ? [c.data] : []))[0]
         if (!placed) { await get().refresh(m?.error ?? m?.content ?? 'The order was not placed.'); return }
       } else placed = await api<Order>('/api/orders', 'POST', { confirmation_id: p.confirmation_id, approve_over_budget: budget, acknowledge_high_value: high })
+      // The order stands either way. If the demo payment can't be recorded, it stays cash on delivery and the receipt says so.
+      if (method !== 'cod') placed = await api<Order>(`/api/orders/${placed.order_id}/payment`, 'POST', { method }).catch(() => placed!)
       set({ order: placed, busy: false })
       useStore.setState({ lastOrder: placed })
       await useStore.getState().loadCart().catch(() => {}) // the order stands even if this refresh fails

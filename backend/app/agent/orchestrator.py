@@ -25,7 +25,7 @@ from ..errors import DomainError, not_found
 from ..models import Conversation, ConversationMessage, User
 from ..schemas import CartOut
 from ..services import cart as cart_svc
-from ..services import orders, users
+from ..services import food, orders, users
 from ..services.activity import record_tool
 from ..services.guardrails import effective_constraints, normalise_allergens, stricter_diet
 from ..tools import TOOLS
@@ -248,6 +248,7 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
     if understood and (known := _known(limits, said, taste)):
         yield "phase", _phase(trace, "check_preferences", known)
 
+    looked: list[tuple[dict, dict]] = []  # every (restaurant, dish) read in this turn
     outcome: dict[str, dict] = {}  # the last result of each tool that changed something
     for round_no in range(cfg.llm_max_tool_rounds + 1):
         chunk, calls = "", []
@@ -319,6 +320,10 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
             record_tool("agent", call.name, error is None, entry["error_code"], entry["ms"])
             yield "tool_end", entry
             if out is not None:
+                if call.name == "search_restaurants":
+                    looked += [(r, d) for r in out["restaurants"] for d in r["matching_dishes"]]
+                elif call.name == "get_menu":
+                    looked += [(out["restaurant"], d) for d in out["dishes"] if d["is_available"] and d["safe_for_you"]]
                 if call.name in ("add_to_cart", "preview_order", "place_order", "cancel_order"):
                     outcome.pop(call.name, None)
                     outcome[call.name] = out
@@ -362,6 +367,14 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
         fix = "\n\nThis order is above ₹2,000, so please check the bill carefully. Do you confirm it?"
         final += fix
         yield "delta", {"text": fix}
+    if "add_to_cart" in outcome and len(outcome) == 1 and len(final.strip()) < 25 and not isinstance(provider, OfflinePlanner):  # a bare "Done."
+        more = "\n\n" + _closing(outcome).removeprefix("Done. ")
+        final += more
+        yield "delta", {"text": more}
+    if looked and not isinstance(provider, OfflinePlanner) and any(c["type"] in ("results", "menu") for c in cards):
+        if named := _recommended(looked, final):  # show the dishes the reply talks about, not whatever was searched last
+            cards = [c for c in cards if c["type"] not in ("results", "menu")] + [{"type": "results", "data": {"count": len(named), "city": city, "restaurants": named, "limits_applied": limits}}]
+            yield "cards", {"cards": cards}
     # A bill card is only useful while it can still be confirmed.
     if not ctx["pending"]:
         cards = [c for c in cards if c["type"] != "preview"]
@@ -377,6 +390,23 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
     yield "done", {"conversation_id": str(cid), "text": final, "tool_calls": sum(not t.get("phase") for t in trace), "latency_ms": round((time.perf_counter() - started) * 1000),
                    "usage": {"input_tokens": usage.input_tokens, "output_tokens": usage.output_tokens, "cost_usd": cost},
                    "provider": provider.name, "model": provider.model}
+
+
+def _recommended(looked: list[tuple[dict, dict]], text: str) -> list[dict]:
+    """The restaurants and dishes named in a reply, out of those really read in this turn."""
+    flat = lambda t: f" {' '.join(w for w in food.words(t) if w != 'and')} "  # noqa: E731
+    said, out, seen = flat(text), {}, set()
+    hits = [(r, d) for r, d in looked if flat(food.base(d["name"])) in said]
+    there = [(r, d) for r, d in hits if flat(r["name"]) in said]
+    hits = there or hits
+    names = {flat(food.base(d["name"])) for _, d in hits}
+    for r, d in hits:
+        mine = flat(food.base(d["name"]))
+        if d["dish_id"] in seen or any(mine != n and mine in n and said.count(mine) <= said.count(n) for n in names):
+            continue  # "masala dosa" inside "Mysore masala dosa" was not meant by itself
+        seen.add(d["dish_id"])
+        out.setdefault(r["restaurant_id"], {**r, "matching_dishes": []})["matching_dishes"].append(d)
+    return list(out.values())[:8]
 
 
 def _closing(outcome: dict[str, dict]) -> str:

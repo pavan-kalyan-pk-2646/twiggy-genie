@@ -102,7 +102,7 @@ class Turn(ManyItems):
             r = yield from self.call("preview_order")
             if not r["ok"]:
                 return f"I can't get your order ready yet. {r['error']['message']}"
-            return "Your order is ready. Check the bill on screen, then press **Confirm & place order**. Nothing is ordered until you do."
+            return "Your order is ready. Check the bill on screen, choose how to pay, then confirm. Nothing is ordered until you do."
         if self.late_bill:
             if code := self.late_bill["code"]:
                 return f"That bill was already placed, as order **{code}**. I didn't order it again."
@@ -139,6 +139,8 @@ class Turn(ManyItems):
             return f"You have {self.lines()} from {self.cart['restaurant_name']}. The total is {rs(self.cart['totals']['total'])}. Shall I prepare the bill?"
         if self.has(r"\b(repeat (my|the) (last|previous) (order|one)|my usual|the usual|same as last time|last order again|reorder|order again)\b"):
             return (yield from self.usual())
+        if self.has(r"\b(add|put|get|order)\b") and (exact := self.from_there()):
+            return (yield from self.add_there(exact))
         asking, ctx["asking"] = ctx.get("asking"), False
         if self.has(r"\b(add|put|cart|order|get|bring|send|mangwa\w*)\b") and not self.has(r"\b(find|show|search|suggest|recommend|compare|best)\b"):
             several = nlu.parse_items(self.text)
@@ -235,6 +237,19 @@ class Turn(ManyItems):
                 return exact[0]
         return None
 
+    def from_there(self) -> dict | None:
+        """The listed dish in "Add the Chilli Chicken from Wok and Steam": both names are written out, so nothing has to be guessed."""
+        said = [o for o in self.ctx["options"] if f"from {o['restaurant'].lower()}" in self.t and food.base(o["name"]).lower() in self.t]
+        return max(said, key=lambda o: (o["name"].lower() in self.t, len(o["name"])), default=None)
+
+    def add_there(self, o: dict) -> Plan:
+        if self.cart["items"] and self.cart["restaurant_id"] != o["restaurant_id"]:
+            self.show([o], 1)
+            self.ctx["offer"], self.ctx["want_qty"] = True, self.qty or 1
+            return (f"Your cart has {self.lines()} from {self.cart['restaurant_name']}, and one order comes from one restaurant. "
+                    f"Shall I start a new cart with **{o['name']}** from {o['restaurant']}? Your current cart will be emptied. Or say no to keep it.")
+        return (yield from self.add_answer(o, self.qty or 1))
+
     def answer(self) -> dict | None:
         """The option named in reply to "Which dessert would you like?"."""
         dish, others = choose(self.shown(self.ctx["options"]), self.words) if self.words else (None, [])
@@ -309,7 +324,9 @@ class Turn(ManyItems):
         wanting = not ordering and not looking and self.has(r"\b(i want|i need|i'?d like|chahiye|kha(na|unga) hai|craving|feel like)\b")
         # "Add butter naan" with a cart open means this restaurant first.
         if self.cart["items"] and self.words and self.has(r"\b(add|also|and|with|aur)\b") and not self.has(r"\b(find|show|search|suggest|recommend|restaurants?)\b"):
+            self.ctx["checking"] = True  # looking one dish up is no reason to show the whole menu
             r = yield from self.call("get_menu", restaurant_id=self.cart["restaurant_id"])
+            self.ctx["checking"] = False
             if r["ok"]:
                 hits = self.match(self.ctx["options"], self.words, strict=True)
                 if hits:

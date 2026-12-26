@@ -48,7 +48,7 @@ export interface Order {
   items: { photos?: string[]; dish_id: string | null; name: string; category: string; diet_type: string | null; options?: Picked[]; unit_price: number; quantity: number; line_total: number }[]
   totals: Totals; placed_at: string; eta_minutes: number; minutes_remaining: number; progress: number; rider_progress: number; estimated_delivery_at: string
   restaurant_at?: Point | null; destination_at?: Point | null
-  distance_km: number; can_cancel: boolean; deliver_to: { label: string; line1: string; area: string; city: string }; payment: string
+  distance_km: number; can_cancel: boolean; deliver_to: { label: string; line1: string; area: string; city: string }; payment: string; paid_online?: boolean
   events: { status: OrderStatus; note: string; occurred_at: string }[]; simulation_note: string
 }
 export interface TraceStep { id: string; name: string; args: Record<string, unknown>; ok?: boolean; phase?: boolean; summary?: string; error_code?: string | null; ms?: number }

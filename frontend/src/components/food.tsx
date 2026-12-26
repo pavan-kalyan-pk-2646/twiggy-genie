@@ -31,8 +31,8 @@ export function AddButton({ dish, open = true, choose }: { dish: Dish; open?: bo
   if (line) return <Stepper value={line.quantity} busy={busy} label={dish.name} onChange={(n) => change(n, 'set')} />
   if (clash) return (
     <span className="flex flex-col items-end gap-2 text-right" role="alert">
-      <span className="max-w-56 text-base leading-snug">Your cart is from {cart?.restaurant_name}. Replace it?</span>
-      <span className="flex gap-2"><button type="button" className="btn btn-line btn-sm" onClick={() => setClash(false)}>Keep</button><button type="button" className="btn btn-ink btn-sm" onClick={() => change(1, 'add', true)}>Replace</button></span>
+      <span className="max-w-56 text-base leading-snug">One order comes from one restaurant, and your cart is from {cart?.restaurant_name}. Start a new cart?</span>
+      <span className="flex gap-2"><button type="button" className="btn btn-line btn-sm" onClick={() => setClash(false)}>Keep my cart</button><button type="button" className="btn btn-ink btn-sm" onClick={() => change(1, 'add', true)}>New cart</button></span>
     </span>
   )
   return <button type="button" className="btn btn-ink btn-sm" disabled={busy} onClick={() => change(1, 'add')} aria-label={`Add ${dish.name}`}><Plus className="size-4" />Add</button>

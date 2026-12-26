@@ -143,7 +143,7 @@ cd ..\frontend
 npm test
 ```
 
-Results on 26 December 2026: 345 backend tests, 68 frontend tests, 22 live checks and 27 checks against the brief, all passing.
+Results on 26 December 2026: 358 backend tests, 70 frontend tests, 22 live checks and 27 checks against the brief, all passing.
 
 | Required test | Where |
 |---|---|
@@ -219,7 +219,8 @@ None are shipped, so no password is in the repository. Create one on the sign-up
 
 ## Known limitations
 
-- Payment, restaurant acceptance and delivery are simulated.
+- Payment, restaurant acceptance and delivery are simulated. The website offers UPI, card, net banking, wallet and cash as a demo: it asks for no details and charges nothing.
+- One order comes from one restaurant. Adding a dish from another one offers a new cart.
 - Every dish has a picture of its own kind, matched by dish id. Three demo burgers are AI-generated pictures. Photographs show the kind of dish, not a restaurant's own plate.
 - The Genie in the intro is a relief sculpted from one painting. He has no back, so the camera stays in front of him. The intro is real-time 3D, not filmed or pre-rendered footage.
 - On a first visit the intro takes a few seconds to prepare: about 12 on a laptop with integrated graphics. It can be skipped while it loads.

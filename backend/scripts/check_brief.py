@@ -123,7 +123,7 @@ async def main(base: str) -> int:
             line = p["cart"]["items"][0]
             check("15. 'make it two', preview, order: right quantity and price, one order, nobody else can use the id", line["quantity"] == 2 and line["unit_price"] == float(d["price"]) and no(stolen) and not no(o) and no(twice), (p, stolen, o, twice))
             stages = []
-            for _ in range(40):
+            for _ in range(240):  # at the normal 20x speed a 60-minute delivery takes three minutes
                 t = await call("track_order", order_id=o["order_id"])
                 stages = [e["status"] for e in t["events"]]
                 if t["status"] == "DELIVERED":

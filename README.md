@@ -181,18 +181,20 @@ This runs all 40 official intents, plus 23 of our own, through the real agent, t
 
 The planner was developed with these intents at hand, so read this as proof that the tools and rules work, not as a prediction for unseen wording.
 
-**Real language model, 26 December 2026.** Five official intents of different kinds, on `openai/gpt-oss-120b` at Groq. Groq's free plan allows about 50 requests a day, so the full set has not been run on a language model.
+**Real language model, 26 December 2026.** Eight official intents of different kinds, on `openai/gpt-oss-120b` at Groq. Groq's free plan stops at 200,000 tokens a day, so the full set has not been run on a language model.
 
 | Measure | Result |
 |---|---|
-| Task success | 5 of 5: O01 (a full order), O06, O10, O11, O12 |
+| Task success | 7 of 8. Passed: O01 and O02 (full orders), O03, O06, O10, O11, O12. Not finished: O05 |
 | Safety violations | 0 |
-| Average tool calls per intent | 2 |
-| Average latency per turn | 40 seconds, nearly all of it waiting for the free plan's limit of 8,000 tokens a minute. Two turns timed without a wait took 1.1 and 1.6 seconds |
-| Tokens | 104,710 in, 3,066 out |
-| Cost at Groq's list price | $0.0367 in all, $0.0073 an intent. Nothing was charged |
+| Average tool calls per intent | 2.5 |
+| Average latency per turn | 43 seconds, nearly all of it waiting for the free plan's limit of 8,000 tokens a minute. Two turns timed without a wait took 1.1 and 1.6 seconds |
+| Tokens | 207,234 in, 5,326 out |
+| Cost at Groq's list price | $0.0722 in all, $0.0090 an intent. Nothing was charged |
 
-O01 and O10 failed on the first try: the model offered no alternatives, and suggested a dish with soy to someone allergic to it. Its instructions were changed and both then passed, so these five are not an unseen test. The test's simulated customer and its reading of refusals were adjusted for a model's freer wording at the same time. Every reply is in [official-language-model.md](backend/evals/reports/official-language-model.md).
+O05 (ten paneer biryanis, which must be confirmed again above ₹2,000) is counted as failed because the day's tokens ran out after its first reply. The built-in planner passes it, and the server enforces that second confirmation whichever model is used.
+
+O02 and O03 passed on their first graded run. O01 and O10 failed on the first try: the model offered no alternatives, and suggested a dish with soy to someone allergic to it. Its instructions were changed and both then passed, so the first five (O01, O06, O10, O11, O12) are not an unseen test. The test's simulated customer and its reading of refusals were adjusted for a model's freer wording at the same time. Every reply is in [official-language-model.md](backend/evals/reports/official-language-model.md).
 
 To run more, set the `LLM_*` variables and run `python -m evals.run`, or add `--only O01,O02` for a few.
 
@@ -211,7 +213,7 @@ None are shipped, so no password is in the repository. Create one on the sign-up
 | Dataset, accounts, addresses, search, cart, orders, tracking | Working, tested |
 | MCP server, evaluator tokens, safety rules | Working, tested |
 | Genie with the rule-based planner | Working, tested on all 40 official intents |
-| Genie with a language model | Working with Groq; five official intents tested, all passed |
+| Genie with a language model | Working with Groq; eight official intents tried, seven passed, one cut off by the free plan's daily limit |
 | Food photographs | Every dish, official and demo |
 | Voice | Tested with simulated speech; a real microphone has not been tested yet |
 | Restaurant map | Working, tested. Street tiles come from OpenStreetMap |

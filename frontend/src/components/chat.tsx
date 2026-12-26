@@ -8,6 +8,7 @@ import { useStore } from '../lib/store'
 import type { Card, ChatMessage, Dish, Order, Preview, TraceStep } from '../lib/types'
 import { useOrder } from '../lib/order'
 import { useReview } from '../lib/review'
+import { AllergyNote, splitWarning } from './AllergyNote'
 import { DishPhoto } from './DishPhoto'
 import { AddButton } from './food'
 import { PlanCard } from './GroupPlanner'
@@ -20,6 +21,11 @@ export const untable = (text: string) => text.split('\n').filter((l, i, all) => 
 /** Bold and line breaks only. Model output is never treated as HTML. */
 export function Rich({ text }: { text: string }) {
   return <>{untable(text).split('\n').map((l, i) => <Fragment key={i}>{i > 0 && <br />}{l.split(/(\*\*[^*]+\*\*)/).map((p, j) => (p.startsWith('**') && p.endsWith('**') && p.length > 4 ? <strong key={j}>{p.slice(2, -2)}</strong> : p))}</Fragment>)}</>
+}
+
+function Said({ text }: { text: string }) {
+  const [said, warning] = splitWarning(text)
+  return <>{said && <p className="text-lg leading-relaxed"><Rich text={said} /></p>}<AllergyNote className={said ? 'mt-4' : ''}>{warning}</AllergyNote></>
 }
 
 const DOING: Record<string, [string, string]> = {
@@ -120,7 +126,7 @@ export const Message = memo(function Message({ m, ask, busy, current }: { m: Cha
   return (
     <li className="max-w-full"><span className="sr-only">Genie: </span>
       <Trace steps={m.trace} live={m.streaming} />
-      {m.content ? <p className="text-lg leading-relaxed"><Rich text={m.content} /></p> : m.streaming && !m.trace.length && <p className="text-lg text-oat">Genie is thinking</p>}
+      {m.content ? <Said text={m.content} /> : m.streaming && !m.trace.length && <p className="text-lg text-oat">Genie is thinking</p>}
       {m.error && <p role="alert" className="mt-2 rounded-xl bg-chilli/85 px-4 py-2.5 font-semibold">{m.error}</p>}
       {!m.streaming && cards.map((c) => <CardView key={c.type} c={c} ask={ask} busy={busy} active={current} />)}
     </li>

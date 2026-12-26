@@ -4,6 +4,7 @@ import { api } from '../lib/api'
 import { allergenName, DISH_DIET, rupees, SPICE, unlistedWarning, useLoad } from '../lib/format'
 import { useStore } from '../lib/store'
 import type { Dish, Related } from '../lib/types'
+import { AllergyNote } from './AllergyNote'
 import { DemoTag, HeartButton } from './DishCard'
 import { DishPhoto } from './DishPhoto'
 import { DietMark, Rating } from './ui'
@@ -42,7 +43,7 @@ export function DishDialog({ d: first, open, close }: { d: Dish; open: boolean; 
       <div className="p-5 sm:p-6">
         <h2 className="flex items-start gap-2 text-3xl"><span className="mt-2"><DietMark type={d.diet_type} /></span>{d.name}</h2>
         <p className="mt-1 flex flex-wrap items-center gap-x-4"><span>{d.restaurant_name}</span>{d.is_demo && <DemoTag />}<Rating value={d.rating} /><span className="inline-flex items-center gap-1.5"><Clock className="size-4 text-gold" />{d.eta_minutes} min</span></p>
-        {warning && <p className="mt-4 rounded-xl p-4 font-semibold ring-1 ring-ink/40">{warning}</p>}
+        <AllergyNote className="mt-4">{warning}</AllergyNote>
         {groups.map((g) => (
           <fieldset key={g.code} className="mt-6"><legend className="text-lg font-bold">{g.name}<span className="font-normal opacity-75">{g.type === 'one' ? ', choose one' : ', optional'}</span></legend>
             <div className="mt-2 divide-y divide-ink/12 rounded-xl ring-1 ring-ink/15">

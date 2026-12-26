@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { AllergyNote } from '../components/AllergyNote'
 import { DietMark } from '../components/ui'
 import { api } from '../lib/api'
 import { ALLERGENS, allergenName, SPICE, unlistedWarning, useLoad, useTitle } from '../lib/format'
@@ -54,7 +55,7 @@ export default function Preferences() {
               {ALLERGENS.map(([k, t]) => <button key={k} type="button" className="chip" aria-pressed={no.includes(k)} onClick={() => toggle(k)}>{t}</button>)}
               {no.filter((k) => !ALLERGENS.some(([a]) => a === k)).map((k) => <button key={k} type="button" className="chip" aria-pressed="true" onClick={() => toggle(k)}>{allergenName(k)}</button>)}
             </div>
-            {unlistedWarning(no) && <p className="mt-4 max-w-[60ch] rounded-xl p-4 font-semibold ring-1 ring-ink/40" role="status">{unlistedWarning(no)}</p>}
+            <div role="status"><AllergyNote className="mt-5">{unlistedWarning(no)}</AllergyNote></div>
             <label className="mt-5 block max-w-md font-semibold">Anything else<input className="field mt-1.5" placeholder="Shrimps, cashew nuts" value={other} onChange={(e) => setOther(e.target.value)} /></label>
           </fieldset>
           <fieldset><legend className="font-display text-3xl">How spicy do you like it?</legend>

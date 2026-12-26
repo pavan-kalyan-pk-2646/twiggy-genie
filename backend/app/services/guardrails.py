@@ -127,6 +127,37 @@ def cannot_check_message(names: list[str]) -> str:
 SELDOM_LISTED = frozenset({"fish", "sesame", "mustard"})
 
 
+def without_safety_claims(text: str, allergens: list[str]) -> str:
+    """A reply without its promises about fish, sesame or mustard: "All are safe for your sesame allergy", "(no sesame)", "sesame-free".
+
+    Admitting doubt ("I can't guarantee it is safe") stays. Every other reply is returned as it was.
+    """
+    names = [allergen_label(a).lower() for a in sorted(SELDOM_LISTED & set(allergens))]
+    if not names:
+        return text
+    # Models like typographic characters: a non-breaking hyphen in "sesame-free", a curly apostrophe, a no-break space.
+    text = re.sub("[\u2010\u2011\u2012\u2212]", "-", text).replace("\u2019", "'").replace("\u00a0", " ").replace("\u202f", " ")
+    any_of = "|".join(names)
+    claim = re.compile(rf"\bsafe(?:ly)?\b|\b(?:{any_of})[- ]free\b|\bfree (?:of|from) (?:any )?(?:{any_of})\b|\b(?:no|without|avoids?|zero) (?:any )?(?:{any_of})\b"
+                       rf"|\b(?:don't|doesn't|do not|does not|not|none|never)\b[^.!?\n]{{0,30}}\b(?:contain|include|have|use)\w*\b[^.!?\n]{{0,20}}\b(?:{any_of})\b", re.I)
+    doubt = re.compile(r"\b(can't|cannot|can not|couldn't|unable|not sure|no guarantee|guarantee|isn't known|don't list|doesn't list|not listed|ask the restaurant|check with)\b", re.I)
+    wrong = lambda t: bool(claim.search(t.replace("’", "'"))) and not doubt.search(t.replace("’", "'"))  # noqa: E731
+    lines = []
+    for line in text.split("\n"):
+        kept = re.sub(r"\s*\([^()\n]*\)", lambda m: "" if wrong(m.group()) else m.group(), line)
+        if wrong(kept):
+            if kept.rstrip().endswith("**") and kept.lstrip().startswith("**"):  # a heading in bold
+                kept = re.sub(r"^\s*\*\*\s+", "**", claim.sub("", kept))
+            elif re.match(r"\s*(?:\d+[.)]|[-*•])\s", kept) or kept.rstrip().endswith(":"):  # a listed dish or a heading: only the words of the promise go
+                kept = re.sub(r"\s*[-–—,:]?\s*$", ":" if kept.rstrip().endswith(":") else "", claim.sub("", kept).rstrip(" :,–—-"))
+            else:
+                kept = " ".join(x for x in re.split(r"(?<=[.!?])\s+", kept) if not wrong(x))
+            if not kept.strip():
+                continue
+        lines.append(kept)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
 def unlisted_warning(allergens: list[str]) -> str:
     """What a customer avoiding fish, sesame or mustard has to be told whenever dishes are offered. Empty for everyone else."""
     names = [allergen_label(a).lower() for a in sorted(SELDOM_LISTED & set(allergens))]

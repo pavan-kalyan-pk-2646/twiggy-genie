@@ -1,3 +1,5 @@
+from ..services.guardrails import unlisted_warning
+
 SYSTEM = """You are Genie, the food-ordering assistant inside Twiggy Genie, an Indian food delivery app. Be warm, brief and concrete. Prices are in rupees (₹).
 
 How to work:
@@ -32,6 +34,8 @@ Reply in the language of the customer's latest message: English gets English. Us
 def context_note(user_city: str, limits: dict, ctx: dict, taste: dict, saved: list[str]) -> str:
     parts = [f"City: {user_city}.", f"Limits enforced by the server right now: diet={limits['diet']}, avoid={', '.join(limits['allergens']) or 'none'}, "
              f"budget={'₹%g' % limits['budget'] if limits['budget'] else 'not set'}."]
+    if unlisted_warning(limits["allergens"]):
+        parts.append("Menus here never list fish, sesame or mustard. Never call a dish safe for, or free of, one of these. The app adds a warning about it, so don't write your own.")
     if ctx.get("max_eta"):
         parts.append(f"Customer wants delivery within {ctx['max_eta']} minutes.")
     if taste["cuisines"] or taste["dishes"]:

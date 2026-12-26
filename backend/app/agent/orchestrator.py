@@ -28,7 +28,7 @@ from ..services import cart as cart_svc
 from ..services import food, orders, users
 from ..services import group_plan as gp
 from ..services.activity import record_tool
-from ..services.guardrails import cannot_check, cannot_check_message, effective_constraints, normalise_allergens, stricter_diet, unlisted_warning
+from ..services.guardrails import cannot_check, cannot_check_message, effective_constraints, normalise_allergens, stricter_diet, unlisted_warning, without_safety_claims
 from ..tools import TOOLS
 from . import brief, nlu
 from .group import GroupPlanner, wants_group
@@ -391,6 +391,7 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
         if named:  # show the dishes the reply talks about, not whatever was searched last
             cards = [c for c in cards if c["type"] not in ("results", "menu")] + [{"type": "results", "data": {"count": len(named), "city": city, "restaurants": named, "limits_applied": limits}}]
             yield "cards", {"cards": cards}
+    final = without_safety_claims(final, limits["allergens"]) if not fixed else final  # the page shows this final text in place of what was streamed
     # Said by the server, so no model can leave it out: with every bill, and the first time dishes are offered in a chat.
     billed = "preview_order" in outcome and "place_order" not in outcome
     if (warning := unlisted_warning(limits["allergens"])) and (billed or ctx.get("warned") != warning and any(c["type"] in ("results", "menu", "plan") for c in cards)):

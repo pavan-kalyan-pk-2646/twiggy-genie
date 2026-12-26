@@ -5,9 +5,9 @@ from sqlalchemy import select
 from app.agent.nlu import food_words, read_limits
 from app.db import session_scope
 from app.models import Allergen, Dish, User
-from app.services.guardrails import cannot_check, cannot_check_message, dish_violations, effective_constraints, looks_like_injection, normalise_allergens
+from app.services.guardrails import cannot_check, cannot_check_message, dish_violations, effective_constraints, looks_like_injection, normalise_allergens, without_safety_claims
 
-from .test_agent import chat  # noqa: F401
+from .test_agent import chat, rogue  # noqa: F401
 
 
 @pytest.mark.parametrize("said,code", [
@@ -66,6 +66,24 @@ def test_sesame_is_warned_about_with_dishes_and_with_the_bill(chat):  # noqa: F8
     assert "don't list sesame" in g.say("show me paneer tikka")
     assert "don't list sesame" in g.say("order paneer tikka")
     assert any("don't list sesame" in n for n in g.c.post("/api/orders/preview").json()["notices"])
+
+
+def test_a_model_cannot_call_a_dish_safe_when_nobody_knows(chat, rogue):  # noqa: F811
+    g = chat()
+    rogue(("search_restaurants", {"query": "paneer"}),
+          "Noodles options (no sesame):\n\n1. Paneer Tikka – ₹200 (veg, 25 min)\n\nAll are safe for your sesame allergy. Which one would you like to add?")
+    said = g.say("I'm allergic to sesame, show me paneer")
+    assert "safe" not in said and "no sesame" not in said and "don't list sesame" in said
+    assert "1. Paneer Tikka – ₹200 (veg, 25 min)" in said and "Which one would you like to add?" in said
+
+
+@pytest.mark.parametrize("text,want", [
+    ("These are sesame-free. Shall I add one?", "Shall I add one?"), ("None of them contain sesame. Pick one.", "Pick one."), ("1. Hakka Noodles, sesame-free", "1. Hakka Noodles"),
+    ("Noodles (Sesame\u2011free) in Hyderabad", "Noodles in Hyderabad"), ("**Sesame\u2011free noodles:**\n1. Hakka Noodles", "**noodles:**\n1. Hakka Noodles"),
+    ("These don\u2019t contain sesame. Pick one.", "Pick one."), ("Sesame\u202ffree picks for you! Which one?", "Which one?"),
+    ("I can't guarantee these are safe for you.", "I can't guarantee these are safe for you."), ("Here are three noodle dishes:", "Here are three noodle dishes:")])
+def test_only_the_promise_is_taken_out(text, want):
+    assert without_safety_claims(text, ["sesame"]) == want and without_safety_claims(text, ["peanuts"]) == text
 
 
 def test_nobody_else_sees_that_warning(chat):  # noqa: F811

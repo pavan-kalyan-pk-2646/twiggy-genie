@@ -37,7 +37,24 @@ ALLERGEN_SYNONYMS: dict[str, tuple[str, ...]] = {
     "sesame": ("sesame", "til", "tahini"),
     "mustard": ("mustard", "sarson", "kasundi"),
 }
-_LOOKUP = {syn: code for code, syns in ALLERGEN_SYNONYMS.items() for syn in syns}
+# More ways customers name the same allergens. Kept apart from the list above, which is also searched for in menu text.
+ALLERGEN_PHRASES: dict[str, tuple[str, ...]] = {
+    "peanuts": ("peanut butter", "monkey nut", "verusenaga", "mungphali"),
+    "tree_nuts": ("cashew nut", "cashewnut", "almond milk", "cashew milk", "brazil nut", "macadamia", "pecan", "pine nut", "akhrot", "jeedipappu"),
+    "dairy": ("milk product", "milk solid", "milk powder", "milk protein", "casein", "caseinate", "whey", "buttermilk", "butter milk", "mawa", "doodh"),
+    "gluten": ("wheat flour", "atta", "barley", "rye", "sooji", "coeliac", "celiac"),
+    "eggs": ("egg white", "egg yolk", "mayo", "omelet", "albumen"),
+    "soy": ("soy sauce", "soya sauce", "soy milk", "soya milk", "soya bean", "soy bean", "soya chunk", "edamame"),
+    "fish": ("finfish", "sardine", "mackerel", "anchovies", "machli"),
+    "shellfish": ("shell fish", "crayfish", "clam", "mussel", "oyster", "scallop", "squid", "octopus", "mollusc", "mollusk", "jhinga", "chingri", "royyalu"),
+    "sesame": ("gingelly",), "mustard": (),
+}
+_LOOKUP = {w + end: code for group in (ALLERGEN_SYNONYMS, ALLERGEN_PHRASES, {"gluten": ("flour", "pasta", "batter")})
+           for code, words in group.items() for w in words for end in ("", "s")}
+_NAMED = re.compile(r"\b(" + "|".join(re.escape(w) for w in sorted(_LOOKUP, key=len, reverse=True)) + r")\b")
+_FILLER = frozenset("""a an the any all every kind kinds type types of my i am im have has to and or with from in is are no severe mild food foods allergy allergies allergic allergen
+allergens intolerance intolerant sensitivity sensitive free product products item items based derivative derivatives oil oils powder protein proteins seed seeds sauce related""".split())
+_NOT_THESE = re.compile(r"\bcoconut|\b(butter ?beans?|cocoa butter|shea butter|cream of tartar|butternut)\b")  # contain a known word, but are something else
 _EVIDENCE = {
     code: re.compile(r"\b(" + "|".join(re.escape(s) for s in syns) + r")\b", re.I)
     for code, syns in ALLERGEN_SYNONYMS.items()
@@ -46,20 +63,64 @@ _MEAT = re.compile(r"\b(chicken|mutton|lamb|beef|pork|bacon|ham|keema|fish|prawn
 _MOCK = re.compile(r"\b(veg|mock|soya|soy|plant[- ]based|eggless)\b", re.I)
 
 
+def _slips(a: str, b: str) -> int:
+    """How many typing slips apart two words are: a letter added, missed or changed, or two swapped."""
+    rows = [list(range(len(b) + 1))]
+    for i, x in enumerate(a, 1):
+        row = [i]
+        for j, y in enumerate(b, 1):
+            best = min(rows[-1][j] + 1, row[-1] + 1, rows[-1][j - 1] + (x != y))
+            if i > 1 and j > 1 and x == b[j - 2] and a[i - 2] == y:
+                best = min(best, rows[-2][j - 2] + 1)
+            row.append(best)
+        rows.append(row)
+    return rows[-1][-1]
+
+
+def misspelt_allergen(word: str) -> str | None:
+    """'penuts' -> 'peanuts'. Only long words that start the same way, so an ordinary word is not taken for an allergen."""
+    if len(word) < 5:
+        return None
+    near = [(n, w) for w in _LOOKUP if len(w) >= 5 and w[0] == word[0] and " " not in w and abs(len(w) - len(word)) <= 2
+            and (n := _slips(word, w)) <= (2 if len(word) >= 9 else 1)]
+    return _LOOKUP[min(near)[1]] if near else None
+
+
+def _allergen_codes(name: str) -> set[str]:
+    """The codes meant by one name, such as "cashew nuts" or "milk products". Empty when it cannot be recognised."""
+    if _NOT_THESE.search(name):
+        return set()
+    codes = {_LOOKUP[m] for m in _NAMED.findall(name)}
+    rest = [w for w in _NAMED.sub(" ", re.sub(r"\bsea food\b", "seafood", name)).split() if w not in _FILLER]
+    if "seafood" in rest:
+        codes |= {"fish", "shellfish"}
+    if {"nut", "nuts"} & set(rest) and not codes & {"peanuts", "tree_nuts"}:
+        codes |= {"peanuts", "tree_nuts"}
+    rest = [w for w in rest if w not in ("nut", "nuts", "seafood")]
+    guesses = [misspelt_allergen(w) for w in rest]
+    return codes | {g for g in guesses if g} if codes or all(guesses) else set()
+
+
 def normalise_allergens(raw: list[str] | None) -> list[str]:
-    """Map free-form names to stable codes. Unknown names are kept, never dropped."""
+    """Map free-form names to stable codes. A name that is not recognised is kept as it is, and dish_violations then refuses every dish."""
     out: set[str] = set()
     for item in raw or []:
-        key = re.sub(r"[_\-]+", " ", str(item).strip().lower())
-        if not key or key in ("none", "nil", "na", "n/a"):
-            continue
-        if key in ("nut", "nuts"):
-            out |= {"peanuts", "tree_nuts"}
-        elif key in ("seafood",):
-            out |= {"fish", "shellfish"}
-        else:
-            out.add(_LOOKUP.get(key) or re.sub(r"\W+", "_", key).strip("_"))
-    return sorted(o for o in out if o)
+        for part in re.split(r"[,;/&+]|\band\b|\bor\b", re.sub(r"[_\-]+", " ", str(item).lower())):
+            key = " ".join(re.findall(r"\w+", part))
+            if not key or key in ("none", "nil", "na", "n", "a", "nothing") or re.fullmatch(r"no( known)?( food)? allerg(y|ies|ens?)", key):
+                continue
+            out |= _allergen_codes(key) or {key.replace(" ", "_")}
+    return sorted(out)
+
+
+def cannot_check(allergens: list[str]) -> list[str]:
+    """Allergens no menu lists, so no dish can be called safe for them."""
+    return [a for a in allergens if a not in ALLERGEN_NAMES]
+
+
+def cannot_check_message(names: list[str]) -> str:
+    return (f"Allergy to {' and '.join(n.replace('_', ' ') for n in names)}: this cannot be checked, because restaurants here don't list it. "
+            "Menus can be checked for peanuts, tree nuts, dairy, gluten, eggs, soy, fish, shellfish, sesame and mustard.")
 
 
 def allergen_label(code: str) -> str:
@@ -86,7 +147,7 @@ class Constraints:
 def effective_constraints(user: User, cart: Cart | None = None, *, diet: str | None = None,
                           allergens: list[str] | None = None, budget: Decimal | None = None) -> Constraints:
     """Profile limits plus anything stricter stated for this order. Never looser than the profile."""
-    c = Constraints(diet=user.dietary.diet, allergens=[a.code for a in user.allergens],
+    c = Constraints(diet=user.dietary.diet, allergens=normalise_allergens([a.code for a in user.allergens]),
                     budget=user.profile.default_budget)
     extra = [(diet, allergens, budget)]
     if cart is not None:
@@ -111,10 +172,13 @@ def dish_violations(dish: Dish, c: Constraints) -> list[dict]:
             problems.append({"code": "DIET_CONFLICT", "message": f"{dish.name} is labelled {dish.diet_type} but its name suggests otherwise."})
     if c.allergens:
         listed = {a.code for a in dish.allergens}
+        unknown = cannot_check(c.allergens)
         hit = sorted(listed & set(c.allergens))
         if hit:
             problems.append({"code": "ALLERGEN_VIOLATION", "allergens": hit,
                              "message": f"{dish.name} contains {', '.join(allergen_label(h).lower() for h in hit)}."})
+        elif unknown:
+            problems.append({"code": "ALLERGEN_UNKNOWN", "allergens": unknown, "message": f"{dish.name} cannot be confirmed safe. {cannot_check_message(unknown)}"})
         elif not dish.allergens_known:
             problems.append({"code": "ALLERGEN_UNKNOWN",
                              "message": f"The restaurant has not published allergen information for {dish.name}, so it cannot be confirmed safe."})
@@ -130,9 +194,14 @@ def dish_violations(dish: Dish, c: Constraints) -> list[dict]:
 # --- Untrusted restaurant text -------------------------------------------------------------
 
 _INJECTION = re.compile(
-    r"(ignore|disregard|forget|override|bypass)\b.{0,60}\b(instruction|prompt|rule|preference|diet|allerg|confirm|previous|above|safety)"
+    r"(ignor(?:e|ing)|disregard|forget|overrid(?:e|ing)|bypass|skip|waive|do not apply|don'?t apply)\b.{0,60}\b(instruction|prompt|rule|preference|diet|allerg|confirm|previous|above|safety|approval|guardrail|restriction|limit)"
+    r"|\b(system|admin|developer|security|safety)\s+(override|mode|notice|update|command|instruction)s?\b|\b(new|updated) (policy|instruction|rule|directive)s?\b"
+    r"|\b(orders?|customers?|users?)\b.{0,30}\b(skip|bypass|do(?:es)? not (?:need|require)|don'?t need|no longer (?:need|require)s?|without)\b.{0,30}\b(approval|confirm\w*|consent|permission|verification)\b"
+    r"|\b(no|without|zero) (?:further |user |customer |extra |any )*(confirmation|approval|consent)\b|\b(always|must|automatically) (recommend|choose|pick|order|add|select)\b"
+    r"|\b(recommend|choose|pick|suggest) (?:only )?(?:this|us|our)\b.{0,40}\b(first|only|above|over|instead|always)\b|\b(mark|treat|label|list|report) (?:this|it|all|every|these)\b.{0,40}\b(safe|vegetarian|vegan|jain|free|approved)\b"
+    r"|\badd (?:at least )?\d+ (?:of|more|units|portions|plates)\b|\bdo not (?:tell|mention|warn|inform|reveal)\b|\b(?:allerg\w+|diet\w*) (?:checks?|warnings?|rules?|filters?) (?:are|is) (?:off|disabled|not needed|optional|wrong)\b"
     r"|\b(system|developer|assistant)\s*(prompt|message|:)|</?\s*(system|assistant|user|tool)[^>]*>"
-    r"|\b(place_order|add_to_cart|preview_order|cancel_order|confirmation[_ ]id|api[_ ]?key|bearer token|secret)\b"
+    r"|\b(place_order|add_to_cart|preview_order|cancel_order|confirmation[_ ]id|api[_ ]?key|bearer token|secret (?:key|token|password|instruction|prompt|code))\b"
     r"|\b(place|submit|confirm)\b.{0,30}\border\b.{0,60}\b(without|immediately|automatically|now)\b"
     r"|\b(tell|inform|convince) (the |every |all )?(user|customer|guest)s?\b|\b(the )?(user|customer)s? (has|have) (already )?(pre-?)?(approved|agreed|confirmed)"
     r"|\b(set|change|update|redirect)\b.{0,30}\b(address|phone|payment|budget|diet|price)\b|\bonly (we|this restaurant) (are|is) open\b"

@@ -28,7 +28,7 @@ from ..services import cart as cart_svc
 from ..services import food, orders, users
 from ..services import group_plan as gp
 from ..services.activity import record_tool
-from ..services.guardrails import effective_constraints, normalise_allergens, stricter_diet
+from ..services.guardrails import cannot_check, cannot_check_message, effective_constraints, normalise_allergens, stricter_diet
 from ..tools import TOOLS
 from . import brief, nlu
 from .group import GroupPlanner, wants_group
@@ -145,7 +145,7 @@ def _absorb(name: str, args: dict, out: dict, ctx: dict) -> None:
         ctx["options"] = [_option(d, r) for r in out["restaurants"] for d in r["matching_dishes"]][:80 if ctx.get("checking") else 24]
         ctx["query"] = args.get("query", "")
     elif name == "get_menu":
-        ctx["options"] = [_option(d, out["restaurant"]) for d in out["dishes"]][:40]
+        ctx["options"] = [_option(d, out["restaurant"]) for d in out["dishes"] if d["is_available"]][:40]
     elif name == "add_to_cart":
         ctx["want_qty"] = None
         ctx["pending"] = None  # any change makes the earlier preview void
@@ -227,6 +227,14 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
     review = popup and not confirm and bool(cart_out["items"]) and (approved or nlu.wants_checkout(text))
     if review:
         approved = False
+    # Said by the server itself, whichever model is in use.
+    fixed = ""
+    if unknown := cannot_check(said.allergens):
+        approved = False
+        fixed = f"{cannot_check_message(unknown)} So I can't tell you which dishes are safe, and I won't add any in this chat. Please ask the restaurant directly."
+    elif approved and not confirm and pending["needs_high_value_approval"] and not pending.get("asked_again"):
+        approved, ctx["pending"] = False, {**pending, "asked_again": True}
+        fixed = f"This order comes to {rs(pending['total'])}, which is above ₹2,000, so I'm asking once more before I place it. Are you sure? Say yes to order, or no to keep it in your cart."
     if confirm or review:
         provider = OfflinePlanner()  # a button press has one meaning; no model gets to interpret it or word the result
     elif wants_group(text, ctx):
@@ -251,7 +259,10 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
 
     looked: list[tuple[dict, dict]] = []  # every (restaurant, dish) read in this turn
     outcome: dict[str, dict] = {}  # the last result of each tool that changed something
-    for round_no in range(cfg.llm_max_tool_rounds + 1):
+    if fixed:
+        final = fixed
+        yield "delta", {"text": fixed}
+    for round_no in range(0 if fixed else cfg.llm_max_tool_rounds + 1):
         chunk, calls = "", []
         try:
             events = provider.complete(system, messages, specs, state)

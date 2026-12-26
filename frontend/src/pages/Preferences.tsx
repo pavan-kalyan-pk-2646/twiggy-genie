@@ -54,7 +54,7 @@ export default function Preferences() {
               {ALLERGENS.map(([k, t]) => <button key={k} type="button" className="chip" aria-pressed={no.includes(k)} onClick={() => toggle(k)}>{t}</button>)}
               {no.filter((k) => !ALLERGENS.some(([a]) => a === k)).map((k) => <button key={k} type="button" className="chip" aria-pressed="true" onClick={() => toggle(k)}>{allergenName(k)}</button>)}
             </div>
-            <label className="mt-5 block max-w-md font-semibold">Anything else<input className="field mt-1.5" placeholder="Celery, lupin" value={other} onChange={(e) => setOther(e.target.value)} /></label>
+            <label className="mt-5 block max-w-md font-semibold">Anything else<input className="field mt-1.5" placeholder="Shrimps, cashew nuts" value={other} onChange={(e) => setOther(e.target.value)} /></label>
           </fieldset>
           <fieldset><legend className="font-display text-3xl">How spicy do you like it?</legend>
             <div className="mt-4 flex flex-wrap gap-2.5">{SPICE.map((t, i) => <button key={t} type="button" className="chip" aria-pressed={spice === i} onClick={() => setSpice(spice === i ? null : i)}>{t}</button>)}</div>

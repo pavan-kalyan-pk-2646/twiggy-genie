@@ -90,7 +90,8 @@ The model proposes and code decides:
 
 - Limits stated in chat are parsed by `nlu.py` and merged into every tool call. A model can tighten them but not drop them.
 - `place_order` runs only if a bill was shown in an **earlier** turn and this message is an unhedged yes, or the Confirm button sent that bill's id. The orchestrator supplies the confirmation id; the model's own value is ignored.
-- One yes allows one attempt. On the website it takes a click: a typed yes opens the confirmation screen, and only **Confirm & place order** sends the bill's id. API and MCP clients without a screen can still answer in words.
+- One yes allows one attempt. On the website it takes a click: a typed yes opens the confirmation screen, and only **Confirm & pay** sends the bill's id. API and MCP clients without a screen can still answer in words.
+- Above ₹2,000, a typed yes is asked for a second time by the server itself. The website has a tick box instead. Over MCP, `place_order` is refused until the client sends `acknowledge_high_value`; the server cannot see whether that client really asked its user.
 - The Confirm button skips the model: the server acts on the bill id and words the result itself. An old bill is refused with a new one, and a second press names the order already placed.
 - If a model says an order was placed and no order tool succeeded, the server adds a correction to the reply.
 - The page works out what became of a bill from orders and the live cart version (`frontend/src/lib/bills.ts`), never from its place in the chat.

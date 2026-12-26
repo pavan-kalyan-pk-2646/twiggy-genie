@@ -19,7 +19,7 @@ from ..config import get_settings
 from ..errors import DomainError, not_found
 from ..models import AccessToken, Address, Allergen, DietaryPreference, User, UserProfile
 from .geo import area_centre, canonical_city, city_centre
-from .guardrails import allergen_label, normalise_allergens, stricter_diet
+from .guardrails import allergen_label, cannot_check, cannot_check_message, normalise_allergens, stricter_diet
 
 _hasher = PasswordHasher()
 _DUMMY_HASH = _hasher.hash(secrets.token_hex(16))
@@ -129,6 +129,8 @@ def update_preferences(s: Session, user: User, data: dict) -> User:
     if "spice_preference" in data:
         user.dietary.spice_preference = data["spice_preference"]
     if data.get("allergens") is not None:
+        if unknown := cannot_check(normalise_allergens(data["allergens"])):  # said now, rather than leaving someone to think they are covered
+            raise DomainError("ALLERGEN_CANNOT_BE_CHECKED", f"{cannot_check_message(unknown)} Remove it to save, and ask the restaurant before you order.", 422)
         user.allergens = get_allergens(s, data["allergens"])
     if "default_budget" in data:
         user.profile.default_budget = data["default_budget"]
@@ -155,7 +157,7 @@ def remember(s: Session, user: User, *, diet: str | None, allergens: list[str], 
         user.dietary.diet = stricter_diet(user.dietary.diet, diet)
         saved.append({"veg": "vegetarian", "jain": "Jain", "eggetarian": "eggetarian"}[user.dietary.diet])
     have = {a.code for a in user.allergens}
-    if new := sorted(set(allergens) - have):
+    if new := sorted(set(allergens) - have - set(cannot_check(allergens))):
         user.allergens = get_allergens(s, sorted(have | set(new)))
         saved.append("no " + " or ".join(allergen_label(a).lower() for a in new))
     if budget:

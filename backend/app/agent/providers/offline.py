@@ -116,6 +116,8 @@ class Turn(ManyItems):
             ctx["pending"] = None
             return self.say("No problem, nothing was ordered. Your cart is still here if you want to change something.",
                             "Koi baat nahi, order place nahi hua. Aapka cart abhi bhi yahin hai.")
+        if items and self.has(r"\bcancel (that|this|them|those)\b(?! order)") and not re.search(r"\btg-", self.t):
+            return (yield from self.drop_that())
         if self.has(r"\bcancel\b") and self.has(r"\border|\bit\b|^cancel\W*$"):
             return (yield from self.cancel())
         if self.has(r"^\W*(status|track( it)?|any update)\W*$") or self.has(r"\b(where('?s| is)|track|status|kahan|kab (tak )?aay?ega|how long|when will)\b") and self.has(r"\b(order|food|it|delivery|khana)\b"):
@@ -239,7 +241,11 @@ class Turn(ManyItems):
 
     def from_there(self) -> dict | None:
         """The listed dish in "Add the Chilli Chicken from Wok and Steam": both names are written out, so nothing has to be guessed."""
-        said = [o for o in self.ctx["options"] if f"from {o['restaurant'].lower()}" in self.t and food.base(o["name"]).lower() in self.t]
+        opts = self.ctx["options"]
+        if opts and self.has(r"\bcheapest\b") and self.has(r"\b(from|at|in) (there|them|(that|this) (place|restaurant|menu|one)|(the|their) menu)\b"):
+            here = [o for o in opts if o["restaurant_id"] == self.shown(opts)[0]["restaurant_id"]]
+            return min(here, key=lambda o: o["price"])
+        said = [o for o in opts if f"from {o['restaurant'].lower()}" in self.t and food.base(o["name"]).lower() in self.t]
         return max(said, key=lambda o: (o["name"].lower() in self.t, len(o["name"])), default=None)
 
     def add_there(self, o: dict) -> Plan:
@@ -708,6 +714,19 @@ class Turn(ManyItems):
         if not self.cart["items"]:
             return f"Removed {i['name']}. Your cart is empty now. What would you like instead?"
         return (yield from self.preview(f"Removed {i['name']}."))
+
+    def drop_that(self) -> Plan:
+        """"Cancel that" before anything is ordered: take the last dish out, and look elsewhere if asked to."""
+        i = self.target() if not self.words else None
+        focus = self.ctx["focus"] or {}
+        i = i or next((x for x in self.cart["items"] if x["dish_id"] == focus.get("dish_id")), self.cart["items"][-1])
+        r = yield from self.call("add_to_cart", dish_id=i["dish_id"], quantity=0, mode="set")
+        if not r["ok"]:
+            return r["error"]["message"]
+        gone = f"Removed {i['name']}. Nothing was ordered."
+        if self.has(r"\b(else|other|another|instead|different)\b"):
+            return f"{gone} {(yield from self.another())}"
+        return f"{gone} " + (f"You still have {self.lines()}." if self.cart["items"] else "Your cart is empty now. What would you like instead?")
 
     def swap(self) -> Plan:
         old = self.target()

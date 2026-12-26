@@ -4,7 +4,7 @@ Written from the output of these commands on 26 December 2026, on Windows 11, Py
 
 | Command | Result |
 |---|---|
-| `python -m pytest tests` | 359 passed, 0 failed. Run in parts |
+| `python -m pytest tests` | 416 passed, 0 failed. Run in parts |
 | `python -m scripts.check_brief http://127.0.0.1:8001` | 27 of 27: the token contract, 15 ordering tasks and traps over MCP, and search filters, checked against the dataset files |
 | `npm test` | 70 passed, 0 failed |
 | `python -m scripts.check_live http://127.0.0.1:8001` | 22 passed, 0 failed |
@@ -13,7 +13,7 @@ Written from the output of these commands on 26 December 2026, on Windows 11, Py
 | `python -m scripts.check_search` | 1,503 of 1,503 searches right; 699 before the 26 December fix. The words were tuned on these dishes, so unseen wording can still miss |
 | `python -m scripts.map_photos http://127.0.0.1:5173` | 3,444 of 3,444 dishes have a matching picture; 93 of 93 files load |
 
-Not tested: speech from a person's microphone, a deployed copy, because there is none yet, and the full intents on a strong language model, because no key has been provided.
+Not tested: speech from a person's microphone, a deployed copy, because there is none yet, and all 40 intents on a language model: eight were tried on Groq's free plan, and seven passed.
 
 ## Live checks
 
@@ -63,7 +63,8 @@ Not tested: speech from a person's microphone, a deployed copy, because there is
 | `test_simulator.py` | 1 |
 | `test_spoken_requests.py` | 6 |
 | `test_website.py` | 5 |
-| **Total** | **359** |
+| `test_safety_wording.py` | 57 |
+| **Total** | **416** |
 
 ## Frontend
 

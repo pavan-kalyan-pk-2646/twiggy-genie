@@ -13,7 +13,8 @@ from .models import User
 from .schemas import (AllergenName, CartOut, Diet, In, LimitsOut, MenuOut, OrderOut, PreviewOut, RestaurantOut, Rupees, SearchOut, DishOut)
 from .services import cart as cart_svc
 from .services import catalog, geo, orders
-from .services.guardrails import dish_violations, effective_constraints
+from .errors import DomainError
+from .services.guardrails import Constraints, cannot_check, cannot_check_message, dish_violations, effective_constraints
 from .services.users import measured_from
 
 
@@ -82,8 +83,15 @@ def _limits(c) -> LimitsOut:
 SPICE = {"mild": (None, 1), "medium": (1, 2), "spicy": (3, None)}
 
 
+def _checkable(c: Constraints) -> Constraints:
+    """An allergy no menu lists would hide every dish without a word. Say why instead."""
+    if unknown := cannot_check(c.allergens):
+        raise DomainError("ALLERGEN_CANNOT_BE_CHECKED", cannot_check_message(unknown), 422)
+    return c
+
+
 def search_restaurants(s: Session, u: User, a: SearchRestaurantsIn) -> SearchOut:
-    c = effective_constraints(u, cart_svc.load_cart(s, u), diet=a.diet, allergens=a.exclude_allergens)
+    c = _checkable(effective_constraints(u, cart_svc.load_cart(s, u), diet=a.diet, allergens=a.exclude_allergens))
     lo, hi = SPICE.get(a.spice, (None, None))
     hits = catalog.search(s, u, catalog.SearchFilters(
         query=a.query, cuisine=a.cuisine, city=a.city, veg_only=a.pure_veg_only, max_price=a.max_price or a.max_total, min_rating=a.min_rating,
@@ -98,7 +106,7 @@ def search_restaurants(s: Session, u: User, a: SearchRestaurantsIn) -> SearchOut
 
 
 def get_menu(s: Session, u: User, a: GetMenuIn) -> MenuOut:
-    c = effective_constraints(u, cart_svc.load_cart(s, u), diet=a.diet, allergens=a.exclude_allergens)
+    c = _checkable(effective_constraints(u, cart_svc.load_cart(s, u), diet=a.diet, allergens=a.exclude_allergens))
     r = catalog.get_restaurant(s, a.restaurant_id)
     addr = measured_from(u, r.city)
     dishes = [d for d in catalog.get_menu(s, r.id) if not a.category or a.category.lower() in d.category.lower()]

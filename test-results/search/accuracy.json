@@ -5442,7 +5442,7 @@
   "city": "Delhi",
   "query": "Find Aloo Paratha",
   "expected": "Aloo Paratha",
-  "got": "These fit what you asked for:\n1. **Aloo Paratha (Combo)** from Tadka Express 33: ₹231, about 28 min\n2. **Aloo Paratha (Large)** from Dragon Express 9: ₹341, about 55 min\n3. **Aloo Paratha (Combo)** from Sweet Kitchen 81: ₹341, about 35 min\n4. **Aloo Paratha** from Spice Junction 105: ₹343, about 53 min\nWhich one shall I add?",
+  "got": "These fit what you asked for:\n1. **Aloo Paratha (Large)** from Dragon Express 9: ₹341, about 55 min\n2. **Aloo Paratha (Combo)** from Tadka Express 33: ₹231, about 28 min\n3. **Aloo Paratha (Combo)** from Sweet Kitchen 81: ₹341, about 35 min\n4. **Aloo Paratha** from Spice Junction 105: ₹343, about 53 min\nWhich one shall I add?",
   "ok": true
  },
  {
@@ -5512,7 +5512,7 @@
   "city": "Delhi",
   "query": "Find Butter Chicken",
   "expected": "Butter Chicken",
-  "got": "These fit what you asked for:\n1. **Butter Chicken (Special)** from Dragon Express 9: ₹409, about 45 min\n2. **Butter Chicken (Combo)** from Tadka Express 33: ₹277, about 30 min\n3. **Butter Chicken (Regular)** from Sweet Kitchen 81: ₹272, about 35 min\n4. **Butter Chicken (Combo)** from Spice Junction 105: ₹343, about 63 min\nWhich one shall I add?",
+  "got": "These fit what you asked for:\n1. **Butter Chicken (Special)** from Dragon Express 9: ₹409, about 45 min\n2. **Butter Chicken (Regular)** from Sweet Kitchen 81: ₹272, about 35 min\n3. **Butter Chicken (Combo)** from Tadka Express 33: ₹277, about 30 min\n4. **Butter Chicken (Combo)** from Spice Junction 105: ₹343, about 63 min\nWhich one shall I add?",
   "ok": true
  },
  {
@@ -5652,7 +5652,7 @@
   "city": "Delhi",
   "query": "Find Chole Bhature",
   "expected": "Chole Bhature",
-  "got": "These fit what you asked for:\n1. **Chole Bhature (Combo)** from Tadka Express 33: ₹184, about 36 min\n2. **Chole Bhature** from Sweet Kitchen 81: ₹272, about 28 min\n3. **Chole Bhature (Regular)** from Dragon Express 9: ₹272, about 48 min\n4. **Chole Bhature (Combo)** from Spice Junction 105: ₹343, about 45 min\nWhich one shall I add?",
+  "got": "These fit what you asked for:\n1. **Chole Bhature** from Sweet Kitchen 81: ₹272, about 28 min\n2. **Chole Bhature (Regular)** from Dragon Express 9: ₹272, about 48 min\n3. **Chole Bhature (Combo)** from Tadka Express 33: ₹184, about 36 min\n4. **Chole Bhature (Combo)** from Spice Junction 105: ₹343, about 45 min\nWhich one shall I add?",
   "ok": true
  },
  {
@@ -5755,7 +5755,7 @@
   "city": "Delhi",
   "query": "Find Dal Makhani",
   "expected": "Dal Makhani",
-  "got": "These fit what you asked for:\n1. **Dal Makhani** from Tadka Express 33: ₹184, about 30 min\n2. **Dal Makhani** from Dragon Express 9: ₹409, about 50 min\n3. **Dal Makhani** from Sweet Kitchen 81: ₹272, about 30 min\n4. **Dal Makhani (Regular)** from Spice Junction 105: ₹343, about 43 min\nWhich one shall I add?",
+  "got": "These fit what you asked for:\n1. **Dal Makhani** from Dragon Express 9: ₹409, about 50 min\n2. **Dal Makhani** from Tadka Express 33: ₹184, about 30 min\n3. **Dal Makhani** from Sweet Kitchen 81: ₹272, about 30 min\n4. **Dal Makhani (Regular)** from Spice Junction 105: ₹343, about 43 min\nWhich one shall I add?",
   "ok": true
  },
  {
@@ -5959,7 +5959,7 @@
   "city": "Delhi",
   "query": "Find Jeera Rice",
   "expected": "Jeera Rice",
-  "got": "These fit what you asked for:\n1. **Jeera Rice** from Tadka Express 33: ₹231, about 33 min\n2. **Jeera Rice** from Dragon Express 9: ₹409, about 42 min\n3. **Jeera Rice** from Sweet Kitchen 81: ₹341, about 25 min\n4. **Jeera Rice (Large)** from Spice Junction 105: ₹228, about 45 min\nWhich one shall I add?",
+  "got": "These fit what you asked for:\n1. **Jeera Rice** from Dragon Express 9: ₹409, about 42 min\n2. **Jeera Rice** from Tadka Express 33: ₹231, about 33 min\n3. **Jeera Rice** from Sweet Kitchen 81: ₹341, about 25 min\n4. **Jeera Rice (Large)** from Spice Junction 105: ₹228, about 45 min\nWhich one shall I add?",
   "ok": true
  },
  {
@@ -5994,7 +5994,7 @@
   "city": "Delhi",
   "query": "Find Kadai Paneer",
   "expected": "Kadai Paneer",
-  "got": "These fit what you asked for:\n1. **Kadai Paneer** from Tadka Express 33: ₹277, about 43 min\n2. **Kadai Paneer (Regular)** from Dragon Express 9: ₹409, about 50 min\n3. **Kadai Paneer** from Sweet Kitchen 81: ₹272, about 40 min\n4. **Kadai Paneer (Combo)** from Spice Junction 105: ₹286, about 53 min\nWhich one shall I add?",
+  "got": "These fit what you asked for:\n1. **Kadai Paneer (Regular)** from Dragon Express 9: ₹409, about 50 min\n2. **Kadai Paneer** from Tadka Express 33: ₹277, about 43 min\n3. **Kadai Paneer** from Sweet Kitchen 81: ₹272, about 40 min\n4. **Kadai Paneer (Combo)** from Spice Junction 105: ₹286, about 53 min\nWhich one shall I add?",
   "ok": true
  },
  {
@@ -6095,7 +6095,7 @@
   "city": "Delhi",
   "query": "Find Paneer Butter Masala",
   "expected": "Paneer Butter Masala",
-  "got": "These fit what you asked for:\n1. **Paneer Butter Masala** from Tadka Express 33: ₹184, about 28 min\n2. **Paneer Butter Masala (Combo)** from Dragon Express 9: ₹341, about 40 min\n3. **Paneer Butter Masala (Large)** from Sweet Kitchen 81: ₹409, about 35 min\n4. **Paneer Butter Masala (Regular)** from Spice Junction 105: ₹228, about 45 min\nWhich one shall I add?",
+  "got": "These fit what you asked for:\n1. **Paneer Butter Masala (Combo)** from Dragon Express 9: ₹341, about 40 min\n2. **Paneer Butter Masala** from Tadka Express 33: ₹184, about 28 min\n3. **Paneer Butter Masala (Large)** from Sweet Kitchen 81: ₹409, about 35 min\n4. **Paneer Butter Masala (Regular)** from Spice Junction 105: ₹228, about 45 min\nWhich one shall I add?",
   "ok": true
  },
  {
@@ -6365,7 +6365,7 @@
   "city": "Delhi",
   "query": "Find Rogan Josh",
   "expected": "Rogan Josh",
-  "got": "These fit what you asked for:\n1. **Rogan Josh (Special)** from Tadka Express 33: ₹277, about 36 min\n2. **Rogan Josh (Special)** from Sweet Kitchen 81: ₹272, about 28 min\n3. **Rogan Josh** from Dragon Express 9: ₹272, about 50 min\n4. **Rogan Josh** from Spice Junction 105: ₹228, about 48 min\nWhich one shall I add?",
+  "got": "These fit what you asked for:\n1. **Rogan Josh (Special)** from Sweet Kitchen 81: ₹272, about 28 min\n2. **Rogan Josh (Special)** from Tadka Express 33: ₹277, about 36 min\n3. **Rogan Josh** from Dragon Express 9: ₹272, about 50 min\n4. **Rogan Josh** from Spice Junction 105: ₹228, about 48 min\nWhich one shall I add?",
   "ok": true
  },
  {

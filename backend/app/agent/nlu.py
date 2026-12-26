@@ -9,13 +9,13 @@ import re
 from dataclasses import dataclass, field
 
 from ..services.geo import CITY_ALIASES, CITY_CENTRES, canonical_city
-from ..services.guardrails import ALLERGEN_SYNONYMS, DIET_ALLOWS, normalise_allergens, stricter_diet
+from ..services.guardrails import ALLERGEN_PHRASES, ALLERGEN_SYNONYMS, DIET_ALLOWS, cannot_check, misspelt_allergen, normalise_allergens, stricter_diet
 
 NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
        "ek": 1, "teen": 3, "char": 4, "chaar": 4, "paanch": 5, "couple": 2, "dozen": 12}
 _N = r"(\d{1,2}|" + "|".join(NUM) + ")"
 _MONEY = r"(?:₹|rs\.?|inr|rupees?)?\s*(\d{2,6})\s*(?:₹|rs\.?|rupees?|bucks|/-)?"
-_ALLERGEN_WORD = "|".join(sorted((re.escape(x) for v in ALLERGEN_SYNONYMS.values() for x in v), key=len, reverse=True)) + "|nuts?|seafood"
+_ALLERGEN_WORD = "|".join(sorted((re.escape(x) + "s?" for g in (ALLERGEN_SYNONYMS, ALLERGEN_PHRASES) for v in g.values() for x in v), key=len, reverse=True)) + "|nuts?|sea ?food"
 _LIST = rf"((?:{_ALLERGEN_WORD})(?:\s*(?:,|and|or|&|/|aur|ya)\s*(?:no\s+)?(?:{_ALLERGEN_WORD}))*)"
 _ALLERGY_PATTERNS = [
     rf"\b(?:no|without|avoid|skip|exclude|bina|free of|don'?t (?:want|eat|add)|can'?t (?:have|eat)|cannot (?:have|eat))\s+(?:any\s+)?{_LIST}\b",
@@ -55,8 +55,38 @@ def _diet(t: str) -> str | None:
     return "veg" if re.search(r"\bveg(an|etarian|gie|etarians)?\b", t) else None
 
 
+_KEEP = {"all", "any", "the", "food", "free"}  # filler elsewhere, but part of "all nuts" and "sea food"
+
+
+def _declared(t: str) -> list[tuple[int, int, str]]:
+    """Allergies named in words the patterns above don't know: (start, end, name). "Allergic to penuts", "a mushroom allergy", "no penuts"."""
+    out = []
+    for m in re.finditer(r"\ballerg(?:ic|y|ies)\s+(?:to|from)\s+([a-z][a-z' ,&/-]*)", t):
+        at, first = m.start(1), True
+        for piece in re.split(r"(,|&|/|\band\b|\bor\b)", m.group(1)):
+            if re.fullmatch(r",|&|/|and|or", piece):
+                at += len(piece)
+                continue
+            words, end = [], at
+            for w in re.finditer(r"[a-z'-]+", piece):
+                if w.group() in _STOP and w.group() not in _KEEP or len(words) == 3:
+                    break
+                words.append(w.group())
+                end = at + w.end()
+            name, whole = " ".join(words), end - at == len(piece.rstrip()) and at + len(piece) >= m.end(1)
+            known = bool(name) and not cannot_check(normalise_allergens([name]))
+            if name and set(words) - _KEEP and (known or first or whole):
+                out.append((m.start() if first else at, end, name))
+            at, first = at + len(piece), False
+    for m in re.finditer(r"\b([a-z]+)\s+allerg(?:y|ies)\b", t):
+        if m.group(1) not in _STOP and m.group(1) not in ("severe", "serious", "bad", "known", "an", "nut", "nuts", "ki", "se", "life-threatening", "terrible", "strong"):
+            out.append((m.start(), m.end(), m.group(1)))
+    out += [(m.start(), m.end(), m.group(1)) for m in re.finditer(r"\b(?:no|without|avoid)\s+([a-z]{5,})\b", t) if m.group(1) not in _STOP and misspelt_allergen(m.group(1))]
+    return out
+
+
 def _allergies(t: str) -> list[str]:
-    found: list[str] = []
+    found: list[str] = [name for _, _, name in _declared(t)]
     for p in _ALLERGY_PATTERNS:
         for m in re.finditer(p, t):
             found += re.split(r"\s*(?:,|&|/|\band\b|\bor\b|\baur\b|\bya\b)\s*(?:no\s+)?", m.group(1))
@@ -145,9 +175,12 @@ def read_limits(text: str) -> Stated:
     return s
 
 
+_NOT_OVER = r"(?:nothing|not|no|never|don'?t (?:go|spend)|without going)\s+(?:any\s+)?(?:over|above|beyond|more than|costlier than)|cheaper than|no more than"
+
+
 def _amounts(t: str) -> Stated:
     s = Stated()
-    m = re.search(rf"\b(?:under|below|less than|within|max(?:imum)?|upto|up to|at most|budget(?: (?:is|of|for (?:all|everyone|the group|us)(?: is)?))?:?|not more than|keep it (?:to|at|under|below)|"
+    m = re.search(rf"\b(?:{_NOT_OVER}|under|below|less than|within|max(?:imum)?|upto|up to|at most|budget(?: (?:is|of|for (?:all|everyone|the group|us)(?: is)?))?:?|not more than|keep it (?:to|at|under|below)|"
                   rf"under a budget of|for under)\s*{_MONEY}(?!\s*(?:min|hour|km|star))", t) \
         or re.search(rf"{_MONEY}\s*(?:ke andar|ke under|se kam|se niche|tak|max|or less|budget)\b(?!\s*min)", t)
     if m and not re.match(r"\s*(min|hr|hour)", t[m.end():]):
@@ -223,6 +256,7 @@ lunch dinner breakfast snack snacks one two three four five six seven eight nine
 kuch mujhe chahiye karo kardo kar do mera meri hai hain teekha tikha teekhi nahi mangwa mangwao mangwado mangao khana bhookh lagi andar ke ka ki ko se kam tak wala wali
 hatao dikhao dikha kya accha achha bhai yaar ek teen mein me main hoon hun hu aur ya bina go ahead keep make just also then plus let lets how about maybe try into
 him her them okay ok yes different another other else somewhere available options option craving mood feel feeling comfort swap replace change instead thing things
+nothing over above beyond costlier cheaper going spend spending trust skip confirmation confirming asking approval permission finish end tell else's found could've would've wondering looking hoping severe severely serious
 checkout check bill preview proceed confirm confirmed cancel track status what's who's there's menu whole item items remove delete drop one ones order orders dish extra up out if all i'm i've don't dont want's here's strictly first second third fourth last bucks rate time takes take deal affordable value sasta saste sasti jaldi""".split())
 
 
@@ -235,11 +269,17 @@ def city_in(text: str) -> str | None:
     return canonical_city(m.group(1).lower()) if m else None
 
 
-def food_words(text: str) -> str:
-    """What is left once limits, numbers and filler are gone: the dish, cuisine or restaurant the customer named."""
-    t = _CITY.sub(" ", text.lower().replace("’", "'"))
+def _without_allergies(t: str) -> str:
+    for start, end, _ in sorted(_declared(t), reverse=True):
+        t = t[:start] + " " + t[end:]
     for p in _ALLERGY_PATTERNS:
         t = re.sub(p, " ", t)
+    return t
+
+
+def food_words(text: str) -> str:
+    """What is left once limits, numbers and filler are gone: the dish, cuisine or restaurant the customer named."""
+    t = _without_allergies(_CITY.sub(" ", text.lower().replace("’", "'")))
     t = re.sub(r"\b(chilli|chili)\b", "chilli", t)
     keep_veg = re.search(r"\bveg(?:gie|etable)? (?:dum |hakka |fried |spring |steamed )?(biryani|noodles?|burgers?|rolls?|pizzas?|momos?|manchurian|rice|chow ?mein|thali|sandwich|wrap|curry|pulao)\b", t)
     words = [w for w in re.findall(r"[a-z][a-z']+", t) if w not in _STOP]
@@ -268,9 +308,8 @@ def parse_items(text: str) -> list[Item]:
     text = re.sub(r"\s+from\s+(?=[A-Z])[^,.;!?\n]*", " ", text)  # "from Wok and Steam" is one place, not two dishes
     t = _CITY.sub(" ", text.lower().replace("’", "'"))
     t = re.sub(r"\b(?:to|in|into|on) (?:my|the|our) (?:cart|basket|order)\b|\bhalf a dozen\b", lambda m: " 6 " if "dozen" in m.group() else " ", t)
-    for p in _ALLERGY_PATTERNS:
-        t = re.sub(p, " ", t)
-    t = re.sub(rf"\b(?:under|below|less than|within|max(?:imum)?|up ?to|at most|budget(?: is| of)?)\s*{_MONEY}(?:\s*(?:min(?:ute)?s?|hours?))?", " ", t)
+    t = _without_allergies(t)
+    t = re.sub(rf"\b(?:{_NOT_OVER}|under|below|less than|within|max(?:imum)?|up ?to|at most|budget(?: is| of)?)\s*{_MONEY}(?:\s*(?:min(?:ute)?s?|hours?))?", " ", t)
     pieces = re.split(r"\s*(?:[,;\n&+]|\b(?:and|also|plus|aur|with|then)\b)\s*", t)
     # "2 chicken biryani 1 butter naan": a new number starts a new dish
     pieces = [q for p in pieces for q in re.split(rf"(?<=[a-z])\s+(?={_COUNT}\s+(?!more\b)[a-z])", p) if q.strip()]

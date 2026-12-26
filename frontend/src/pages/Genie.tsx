@@ -63,7 +63,7 @@ export default function GeniePage() {
       <h1 className="sr-only">Genie</h1>
       <section aria-label="Chat with Genie" className="relative flex min-h-0 min-w-0 flex-1 flex-col">
             <div className="flex items-center gap-1 border-b border-line px-3 py-1.5">
-              <p className="mr-auto flex items-center gap-3 pl-1 text-xl font-bold"><img src="/scene/genie.webp" alt="" className="size-11 rounded-full bg-plum object-cover object-[50%_8%]" />Genie</p>
+              <p className="mr-auto flex items-center gap-3 pl-1 text-xl font-bold"><img src="/brand/face.webp" width={160} height={160} alt="" className="size-11 rounded-full ring-1 ring-gold" />Genie</p>
               {canSpeak && <button type="button" className={icon} aria-pressed={voiceOut} aria-label={voiceOut ? 'Turn off spoken replies' : 'Speak replies aloud'} onClick={() => { if (voiceOut) { speechSynthesis.cancel() } setVoiceOut(!voiceOut) }}>{voiceOut ? <Volume2 className="size-5 text-gold" /> : <VolumeX className="size-5" />}</button>}
               <button type="button" className={icon} aria-label="Plan a meal for a group" title="Plan a meal for a group" aria-expanded={group} onClick={() => setGroup(!group)}><Users className="size-5" /></button>
               <button type="button" className={icon} aria-label="Earlier chats" aria-expanded={!!past} onClick={() => (past ? setPast(null) : void api<{ id: string; title: string }[]>('/api/genie/conversations').then(setPast, (e: Error) => say(e.message, true)))}><History className="size-5" /></button>
@@ -81,7 +81,7 @@ export default function GeniePage() {
             <div ref={list} className="min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6"><div className="mx-auto h-full max-w-3xl">
               {!messages.length ? (
                 <div className="flex min-h-full flex-col justify-center">
-                  <img src="/scene/genie.webp" alt="" className="mb-6 h-56 w-fit object-contain max-sm:h-40" />
+                  <img src="/brand/genie.webp" width={850} height={362} alt="" className="mb-6 h-56 w-auto max-w-full self-start rounded-xl object-contain max-sm:h-auto" />
                   <p className="text-3xl font-bold leading-tight">Your wish, {user.full_name.split(' ')[0] || 'friend'}?</p>
                   <p className="mt-2 text-xl leading-snug text-oat">Tell me a craving, a budget, or how fast you want it. I’ll show you the bill before anything is ordered.</p>
                   <div className="mt-6 flex flex-wrap gap-2"><button type="button" className="chip" onClick={() => setGroup(true)}><Users className="size-4 text-gold" />Feed a group</button>{IDEAS.map((i) => <button key={i} type="button" className="chip h-auto! whitespace-normal! text-left" onClick={() => void ask(i)}>{i}</button>)}</div>

@@ -1,8 +1,7 @@
 import { Eye, EyeOff } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { DishPhoto } from '../components/DishPhoto'
-import { Logo } from '../components/ui'
+import { Banner, Logo } from '../components/ui'
 import { CITIES, useTitle } from '../lib/format'
 import { useStore } from '../lib/store'
 
@@ -28,13 +27,12 @@ export default function Auth({ kind }: { kind: 'login' | 'register' }) {
   }
   return (
     <div className="night grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
-      <div className="relative hidden overflow-hidden lg:block">
-        <DishPhoto large eager name="Hyderabadi Chicken Biryani" className="absolute inset-0 size-full" />
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/20 to-transparent" />
-        <p className="absolute inset-x-12 bottom-12 font-display text-4xl">A world of flavour. A touch of magic.</p>
+      <div className="glow hidden flex-col justify-center lg:flex">
+        <Banner eager sizes="55vw" className="melt" />
+        <p className="px-12 pt-8 text-center font-display text-3xl">A world of flavour. A touch of magic.</p>
       </div>
       <div className="paper flex flex-col px-6 py-8 sm:px-14">
-        <Link to="/" className="w-fit text-ink" aria-label="Twiggy Genie front page"><Logo /></Link>
+        <Link to="/" className="mx-auto w-full max-w-md text-ink lg:mx-0 lg:w-fit" aria-label="Twiggy Genie front page"><Logo className="max-lg:hidden" /><Banner sizes="100vw" className="rounded-xl lg:hidden" /></Link>
         <form onSubmit={submit} className="m-auto w-full max-w-md py-10">
           <h1 className="text-5xl">{isNew ? 'Create your account' : 'Welcome back'}</h1>
           <div className="mt-8 space-y-5">

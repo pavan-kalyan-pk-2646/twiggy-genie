@@ -38,7 +38,7 @@ export function Shell() {
   }, [])
   const loadFavourites = useFavourites((s) => s.load), who = user?.id
   useEffect(() => { if (who) void loadFavourites().catch(() => {}) }, [who, loadFavourites])
-  if (!booted) return <div className="night grid min-h-dvh place-items-center"><Logo className="text-2xl" /></div>
+  if (!booted) return <div className="night grid min-h-dvh place-items-center"><Logo className="text-3xl" /></div>
   if (bootError) return <div className="night min-h-dvh pt-24"><LoadError message={bootError} retry={boot} /></div>
   if (!user) return <Navigate to="/login" replace state={{ from: at.pathname }} />
   const genie = at.pathname === '/genie'
@@ -48,7 +48,7 @@ export function Shell() {
       <a href="#main" className="sr-only z-50 rounded bg-gold px-4 py-2 font-bold text-midnight focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
       <header className="relative z-30 border-b border-line bg-abyss">
         <div className="mx-auto flex h-18 w-full max-w-7xl items-center gap-2 px-4 sm:px-8 lg:gap-6">
-          <Link to="/home" aria-label="Twiggy Genie home"><Logo className="whitespace-nowrap text-[0.85rem] sm:text-[0.95rem]" /></Link>
+          <Link to="/home" aria-label="Twiggy Genie home"><Logo className="text-[0.85rem] sm:text-[0.95rem]" /></Link>
           <nav className="hidden md:flex lg:ml-4 lg:gap-1" aria-label="Main">
             {LINKS.map(([to, label]) => (
               <NavLink key={to} to={to} className={({ isActive }) => `rounded-lg px-2.5 py-2 font-semibold lg:px-4 ${isActive ? 'bg-ocean text-ivory' : 'text-oat hover:text-ivory'}`}>{label}</NavLink>

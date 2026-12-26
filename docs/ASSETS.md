@@ -17,6 +17,10 @@ To rebuild it: `python art/relief.py art/relief-inputs frontend/public` (needs n
 
 **Dishes in the 3D scenes** are pictures on cards that face the camera, not models.
 
+## Logo
+
+`art/brand/twiggy-genie-original.png` is the official Twiggy Genie logo, supplied by the project owner and kept unchanged. `node art/brand/build.mjs` makes everything in `frontend/public/brand/` from it: the full banner in three sizes, the lettering for the navigation bar, the mascot, and the icons. Nothing is redrawn. The earlier `favicon.svg` and `scene/genie.webp` are still in the repository but no longer shown, except that the optional intro film keeps its own earlier Genie.
+
 ## Food photographs
 
 `public/images/food/dishes/` holds 90 photographs, most from Wikimedia Commons and a few from Flickr, all under CC BY, CC BY-SA, CC0 or public-domain terms. Each was chosen by looking at it **and** reading its title: the best-looking "kathi roll" turned out to be pork, and one "egg biryani" was shrimp. `art/photos/commons.json` records the page, author, licence and crop of each one, and the site shows them at `/photo-credits`. `node art/photos/publish-commons.mjs` rebuilds the files.

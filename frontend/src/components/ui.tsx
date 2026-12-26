@@ -1,17 +1,13 @@
 import { Minus, Plus, RotateCw, Star } from 'lucide-react'
 import { DISH_DIET, SPICE } from '../lib/format'
 
-export function Logo({ className = '' }: { className?: string }) {
-  return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <svg viewBox="0 0 64 56" className="h-[1.55em] w-auto" aria-hidden="true">
-        <path d="M33 1c5 6-5 9 0 16 2-4 7-5 5-11 6 5 6 13-1 17h-9c-5-6-1-15 5-22z" fill="#B23A2E" />
-        <path d="M4 27c9 0 12 3 17 3h24c5 0 9-3 15-8-1 10-7 16-15 18-3 1-4 3-4 5h5v6H18v-6h5c0-3-2-5-6-6C10 37 5 34 4 27z" fill="#F5B52E" />
-      </svg>
-      <span className="font-display text-[1.45em] leading-none">Twiggy Genie</span>
-    </span>
-  )
-}
+/** The official logo's lettering, cut from the full picture by art/brand/build.mjs. Its height follows the text size around it. */
+export const Logo = ({ className = '' }: { className?: string }) => <img src="/brand/logo.webp" width={480} height={212} alt="Twiggy Genie" className={`h-[3.7em] w-auto max-w-none ${className}`} />
+
+/** The whole official logo, never cropped or stretched. The browser downloads only the size it needs. */
+export const Banner = ({ className = '', sizes, eager }: { className?: string; sizes: string; eager?: boolean }) => (
+  <img src="/brand/banner-1120.webp" srcSet="/brand/banner-720.webp 720w, /brand/banner-1120.webp 1120w, /brand/banner-1672.webp 1672w" sizes={sizes} width={1672} height={941} alt="Twiggy Genie. Order, crave, enjoy." loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" className={`h-auto w-full ${className}`} />
+)
 
 /** Cusped arch as an objectBoundingBox clip path, shared by every .arch element. */
 export const ArchDefs = () => (

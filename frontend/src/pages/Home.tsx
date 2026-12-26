@@ -7,7 +7,7 @@ import { RestaurantGrid } from '../components/food'
 import { currentAddress, LocationDialog, placeLine } from '../components/LocationDialog'
 import { Reorder } from '../components/Reorder'
 import { SearchBox } from '../components/SearchBox'
-import { LoadError } from '../components/ui'
+import { Banner, LoadError } from '../components/ui'
 import { api } from '../lib/api'
 import { useFavourites } from '../lib/favourites'
 import { allergenName, DIET_LABEL, rupees, STATUS, useLoad, useTitle } from '../lib/format'
@@ -40,19 +40,20 @@ export default function Home() {
   const limits = [DIET_LABEL[user.diet], ...user.allergens.map((a) => `no ${allergenName(a).toLowerCase()}`), user.default_budget ? `up to ${rupees(user.default_budget)}` : ''].filter(Boolean)
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pb-20 sm:px-8">
-      <section className="mt-3 grid items-end gap-x-14 gap-y-7 lg:grid-cols-[1.15fr_1fr]">
+      <section className="mt-3 grid items-center gap-x-14 gap-y-7 lg:grid-cols-[1.15fr_1fr]">
         <div><h1 className="text-3xl sm:text-[2.6rem]">{isNew ? 'Welcome to Twiggy Genie!' : `${hello}${name ? `, ${name}` : ''}!`}</h1>
           <p className="mt-1.5 text-xl text-oat">{isNew ? 'Your next favourite meal is waiting.' : 'What are you craving today?'}</p>
           <button type="button" onClick={() => setPlacing(true)} aria-haspopup="dialog" className="mt-4 flex max-w-full items-center gap-2 rounded-lg text-left font-semibold hover:text-gold"><MapPin className="size-5 shrink-0 text-gold" /><span className="truncate">{spot ? placeLine(spot) : user.city}</span><span className="shrink-0 text-gold underline underline-offset-4">Change</span></button>
           {spot?.precision === 'city' && <p className="text-base text-oat">Distances are from the city centre until you choose an area.</p>}
           <SearchBox className="mt-4" onSearch={(q) => nav(q ? `/menu?q=${encodeURIComponent(q)}` : '/menu')} />
           <p className="mt-3 text-oat">Showing food for: {limits.join(', ')}. <Link to="/preferences" className="font-semibold text-gold underline underline-offset-4">Change</Link></p></div>
-        <form className="rounded-xl bg-plum p-5 ring-1 ring-line" onSubmit={(e: FormEvent) => { e.preventDefault(); ask(wish) }}>
+        <div className="overflow-hidden rounded-xl bg-plum ring-1 ring-line"><Banner eager sizes="(min-width: 1024px) 560px, 100vw" />
+        <form className="p-5" onSubmit={(e: FormEvent) => { e.preventDefault(); ask(wish) }}>
           <label htmlFor="wish" className="flex items-center gap-2 text-lg font-bold"><Sparkles className="size-5 text-gold" />Or let Genie put it together</label>
           <div className="mt-3 flex gap-2"><input id="wish" className="field" placeholder="A burger, fries and a cold coffee under ₹400" value={wish} onChange={(e) => setWish(e.target.value)} maxLength={500} /><button type="button" onClick={voice.toggle} aria-pressed={voice.on} aria-label={voice.on ? 'Stop listening' : 'Speak instead of typing'} className={`btn shrink-0 px-3.5! ${voice.on ? 'bg-coral text-midnight' : 'btn-glass'}`}>{voice.on ? <MicOff className="size-5" /> : <Mic className="size-5" />}</button><button className="btn btn-gold shrink-0">Ask</button></div>
           {(voice.on || voice.error) && <p role="status" className={`mt-2 ${voice.error ? 'text-coral' : 'text-gold'}`}>{voice.on ? 'Listening. Say what you’d like.' : voice.error}</p>}
           <div className="mt-3 flex flex-wrap gap-2">{ideas.map((i) => <button key={i} type="button" className="chip h-auto! whitespace-normal! text-left" onClick={() => ask(i)}>{i}</button>)}</div>
-        </form>
+        </form></div>
       </section>
 
       {(!!h?.active_orders.length || !!cart?.item_count) && (

@@ -6,12 +6,10 @@ import { IntroController } from '../../intro/IntroController'
 import type { Intro } from '../../intro/useIntro'
 import { CITIES } from '../../lib/format'
 import { useStore } from '../../lib/store'
-import { DishPhoto } from '../DishPhoto'
-import { Logo } from '../ui'
+import { Banner, Logo } from '../ui'
 
 const Film = lazy(() => import('./Film'))
 const LINKS = [['#restaurants', 'Restaurants'], ['#feast', 'Dishes'], ['#how', 'How it works'], ['#genie', 'Genie']] as const
-const TABLE = [['Hyderabadi Chicken Biryani', 'col-span-2 aspect-[16/10]'], ['Masala Dosa', 'aspect-square'], ['Paneer Butter Masala', 'aspect-square']] as const
 
 /** The front door: where you are, what you want, and the food itself. The film plays over this page, on request, and leaves nothing running. */
 export function Hero({ intro, wish, search }: { intro: Intro; wish: () => void; search: (city: string, q: string) => void }) {
@@ -22,12 +20,12 @@ export function Hero({ intro, wish, search }: { intro: Intro; wish: () => void; 
       <div inert={away}>
         <header className="border-b border-line bg-abyss">
           <div className="mx-auto flex h-18 max-w-[88rem] items-center gap-3 px-5 sm:px-10">
-            <Logo className="mr-auto whitespace-nowrap" />
+            <Logo className="mr-auto text-[0.85rem] sm:text-[0.95rem]" />
             <nav className="hidden items-center lg:flex" aria-label="Page sections">{LINKS.map(([h, t]) => <a key={h} href={h} className="px-4 py-2 font-semibold text-oat hover:text-ivory">{t}</a>)}</nav>
             {user ? <Link to="/home" className="btn btn-gold btn-sm">Open the app</Link> : <><Link to="/login" className="btn btn-glass btn-sm">Sign in</Link><Link to="/register" className="btn btn-gold btn-sm max-sm:hidden">Sign up</Link></>}
           </div>
         </header>
-        <div className="mx-auto grid max-w-[88rem] items-center gap-10 px-5 py-10 sm:px-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-16">
+        <div className="mx-auto grid max-w-[88rem] items-center gap-10 px-5 py-10 sm:px-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14 lg:py-16">
           <div>
             <h1 className="text-4xl sm:text-6xl">Good food, close to home</h1>
             <p className="mt-4 max-w-[34rem] text-lg text-oat sm:text-xl">Search the menus near you, or tell Genie your craving, your budget and your allergies. Nothing is ordered until you confirm the bill.</p>
@@ -41,7 +39,7 @@ export function Hero({ intro, wish, search }: { intro: Intro; wish: () => void; 
               {intro.canReplay && <button type="button" className="inline-flex min-h-11 items-center gap-2 px-2 font-semibold text-oat hover:text-gold" onClick={intro.replay}><Play className="size-4" />Watch the intro</button>}
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-3" aria-hidden="true">{TABLE.map(([d, shape]) => <DishPhoto key={d} name={d} large eager className={`w-full rounded-xl ${shape}`} />)}</div>
+          <div className="glow max-lg:order-first max-lg:-mx-5 max-lg:-mt-10 max-lg:sm:-mx-10"><Banner eager sizes="(min-width: 1024px) 50vw, 100vw" className="ring-line lg:rounded-2xl lg:ring-1" /></div>
         </div>
       </div>
       <AnimatePresence>

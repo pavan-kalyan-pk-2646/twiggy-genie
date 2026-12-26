@@ -137,6 +137,10 @@
 
   .gate { background: var(--color-midnight); }
 
+  /* Behind the official logo: the warm light of its own background, so the picture sits in the page. */
+  .glow { background: radial-gradient(60% 65% at 50% 45%, rgb(178 88 22 / 0.28), transparent 72%); }
+  .melt { mask: linear-gradient(transparent, #000 9%, #000 91%, transparent); }
+
   /* Engraved-gold lettering for the largest headings. */
   .gilt { color: transparent; background: linear-gradient(178deg, #fff3d2 12%, #f7c367 46%, #b8711a 78%, #f0b24a); background-clip: text; -webkit-background-clip: text; filter: drop-shadow(0 3px 10px rgb(0 0 0 / 0.75)); }
 

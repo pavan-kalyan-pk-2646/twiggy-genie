@@ -19,7 +19,7 @@ export function GenieSection({ ask }: { ask: (wish: string) => void }) {
           </form>
           <ul className="mt-6 flex max-w-xl flex-wrap gap-2">{WISHES.map((w) => <li key={w}><button type="button" className="chip" onClick={() => ask(w)}>{w}</button></li>)}</ul>
         </div>
-        <img src="/scene/genie.webp" alt="The Genie, in a gold turban and coral waistcoat" loading="lazy" className="mx-auto max-h-80 w-full object-contain object-bottom" />
+        <img src="/brand/genie.webp" width={850} height={362} alt="The Genie, in a chef’s hat and red turban, holding up a golden dish" loading="lazy" className="mx-auto h-auto w-full rounded-t-2xl lg:mb-14 lg:rounded-2xl" />
       </div>
     </section>
   )

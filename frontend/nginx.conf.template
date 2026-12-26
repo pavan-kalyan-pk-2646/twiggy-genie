@@ -27,6 +27,6 @@ server {
   }
 
   location /assets/ { expires 1y; try_files $uri =404; }
-  location ~ ^/(food|scene|models)/ { expires 7d; try_files $uri =404; }
+  location ~ ^/(food|scene|models|brand)/ { expires 7d; try_files $uri =404; }
   location / { try_files $uri /index.html; }
 }

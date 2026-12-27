@@ -16,12 +16,12 @@ import { useStore } from '../lib/store'
 import { useVoice } from '../lib/voice'
 import type { HomeData } from '../lib/types'
 
-/** Time of day comes from the device clock; there is no weather or other guessed context. */
+/** Time of day comes from the device clock; there is no weather or other guessed context. Every idea finds food in all six cities of the official dataset. */
 function moment(h: number): [string, string[]] {
-  if (h >= 5 && h < 11) return ['Good morning', ['A light dosa for breakfast', 'Something quick under ₹250']]
-  if (h >= 11 && h < 16) return ['Good afternoon', ['A burger, fries and a cold coffee under ₹500', 'Suggest a meal for two under ₹700']]
-  if (h >= 16 && h < 19) return ['Good evening', ['Something crispy and cheesy', 'A drink with my biryani']]
-  return ['Good evening', ['Suggest some spicy Chinese food', 'Suggest a meal for two under ₹700']]
+  if (h >= 5 && h < 11) return ['Good morning', ['A quick breakfast under ₹300', 'Something quick under ₹300']]
+  if (h >= 11 && h < 16) return ['Good afternoon', ['A quick vegetarian lunch', 'Suggest a meal for two under ₹700']]
+  if (h >= 16 && h < 19) return ['Good evening', ['Something spicy under ₹300', 'Suggest a meal for two under ₹700']]
+  return ['Good evening', ['A vegetarian dinner under ₹350', 'Suggest a meal for two under ₹700']]
 }
 
 const Block = ({ title, to, link, children }: { title: string; to?: string; link?: string; children: ReactNode }) => (
@@ -50,7 +50,7 @@ export default function Home() {
         <div className="overflow-hidden rounded-xl bg-plum ring-1 ring-line"><Banner eager sizes="(min-width: 1024px) 560px, 100vw" />
         <form className="p-5" onSubmit={(e: FormEvent) => { e.preventDefault(); ask(wish) }}>
           <label htmlFor="wish" className="flex items-center gap-2 text-lg font-bold"><Sparkles className="size-5 text-gold" />Or let Genie put it together</label>
-          <div className="mt-3 flex gap-2"><input id="wish" className="field" placeholder="A burger, fries and a cold coffee under ₹500" value={wish} onChange={(e) => setWish(e.target.value)} maxLength={500} /><button type="button" onClick={voice.toggle} aria-pressed={voice.on} aria-label={voice.on ? 'Stop listening' : 'Speak instead of typing'} className={`btn shrink-0 px-3.5! ${voice.on ? 'bg-coral text-midnight' : 'btn-glass'}`}>{voice.on ? <MicOff className="size-5" /> : <Mic className="size-5" />}</button><button className="btn btn-gold shrink-0">Ask</button></div>
+          <div className="mt-3 flex gap-2"><input id="wish" className="field" placeholder="Something spicy under ₹300" value={wish} onChange={(e) => setWish(e.target.value)} maxLength={500} /><button type="button" onClick={voice.toggle} aria-pressed={voice.on} aria-label={voice.on ? 'Stop listening' : 'Speak instead of typing'} className={`btn shrink-0 px-3.5! ${voice.on ? 'bg-coral text-midnight' : 'btn-glass'}`}>{voice.on ? <MicOff className="size-5" /> : <Mic className="size-5" />}</button><button className="btn btn-gold shrink-0">Ask</button></div>
           {(voice.on || voice.error) && <p role="status" className={`mt-2 ${voice.error ? 'text-coral' : 'text-gold'}`}>{voice.on ? 'Listening. Say what you’d like.' : voice.error}</p>}
           <div className="mt-3 flex flex-wrap gap-2">{ideas.map((i) => <button key={i} type="button" className="chip h-auto! whitespace-normal! text-left" onClick={() => ask(i)}>{i}</button>)}</div>
         </form></div>

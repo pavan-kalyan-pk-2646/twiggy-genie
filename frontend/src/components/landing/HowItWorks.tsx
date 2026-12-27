@@ -1,5 +1,5 @@
 const STEPS = [
-  ['Say what you want', 'Browse the menus, or tell Genie.', <p key="a" className="ml-auto w-fit rounded-2xl rounded-br-md bg-violet px-4 py-2.5 text-lg">A burger, fries and a cold coffee under ₹500</p>],
+  ['Say what you want', 'Browse the menus, or tell Genie.', <p key="a" className="ml-auto w-fit rounded-2xl rounded-br-md bg-violet px-4 py-2.5 text-lg">Something spicy under ₹300</p>],
   ['Choose what suits you', 'Your diet and allergies are always applied.', <ul key="b" className="flex flex-wrap gap-2">{['Cuisine', 'Diet', 'Price', 'Rating', 'Delivery time', 'Spice'].map((x) => <li key={x} className="rounded-full px-3.5 py-1.5 font-semibold ring-1 ring-line">{x}</li>)}</ul>],
   ['Confirm and follow it', 'See the full bill first, then every stage.', <ol key="c" className="space-y-1.5">{['Placed', 'Accepted', 'Being prepared', 'On the way', 'Delivered'].map((x) => <li key={x} className="flex items-center gap-3"><span className="size-2.5 rounded-full bg-gold" />{x}</li>)}</ol>],
 ] as const

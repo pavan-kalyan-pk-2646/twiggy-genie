@@ -1,7 +1,7 @@
 import { ArrowUp } from 'lucide-react'
 import { useState } from 'react'
 
-const WISHES = ['Suggest some spicy Chinese food', 'A quick vegetarian lunch', 'Something crispy and cheesy', 'A meal for two under ₹700']
+const WISHES = ['Something spicy under ₹300', 'A quick vegetarian lunch', 'A vegetarian dinner under ₹350', 'Suggest a meal for two under ₹700']
 
 /** Hands the visitor's words to the real assistant. Nothing here is a scripted reply. */
 export function GenieSection({ ask }: { ask: (wish: string) => void }) {

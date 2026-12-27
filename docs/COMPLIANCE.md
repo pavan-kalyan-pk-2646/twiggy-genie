@@ -59,7 +59,7 @@ Audited on 26 December 2026 against the project brief. PASS means a test or comm
 | **10** | **Submission** | | | |
 | 10.1 | README, ARCHITECTURE, `.env.example`, set-up, AI disclosure, diagram, data model, trade-offs, evaluation report | PARTIAL | PASS | Repository root and `docs/` |
 | 10.2 | Test log | FAIL | PASS | [TEST_LOG.md](TEST_LOG.md) |
-| 10.3 | Public GitHub repository | BLOCKED | **BLOCKED** | Committed locally. The owner has to push it |
-| 10.4 | Working deployed application | BLOCKED | **BLOCKED** | `render.yaml` and `Dockerfile` are ready. Needs the owner's Render and Neon accounts |
+| 10.3 | Public GitHub repository | BLOCKED | PASS | https://github.com/pavan-kalyan-pk-2646/twiggy-genie |
+| 10.4 | Working deployed application | BLOCKED | PASS | https://twiggy-genie-mvwk.onrender.com, checked on 27 December with `check_live.py` and `check_brief.py` |
 
 Except for 5.8, all evaluation results above come from the built-in rule-based planner, which is not a language model.

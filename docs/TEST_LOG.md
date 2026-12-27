@@ -13,7 +13,9 @@ Written from the output of these commands on 26 December 2026, on Windows 11, Py
 | `python -m scripts.check_search` | 1,503 of 1,503 searches right; 699 before the 26 December fix. The words were tuned on these dishes, so unseen wording can still miss |
 | `python -m scripts.map_photos http://127.0.0.1:5173` | 3,444 of 3,444 dishes have a matching picture; 93 of 93 files load |
 
-Not tested: speech from a person's microphone, a deployed copy, because there is none yet, and all 40 intents on a language model: eight were tried on Groq's free plan, and seven passed.
+On 27 December 2026 `check_live` (22 of 22) and `check_brief` (27 of 27) also passed against https://twiggy-genie-mvwk.onrender.com, and a full order was placed there through Genie.
+
+Not tested: speech from a person's microphone, and all 40 intents on a language model: eight were tried on Groq's free plan, and seven passed.
 
 ## Live checks
 

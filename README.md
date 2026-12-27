@@ -6,13 +6,20 @@ A food-ordering platform with its own AI assistant, built for India AI Open, Rou
 
 ## Live links
 
-Not deployed yet. Add the public address here after following [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+The site runs on Render's free plan, which sleeps after 15 minutes without visitors. If nobody has opened it for a while, the first page takes about a minute.
 
 | What | Address |
 |---|---|
-| Website | _to be added_ |
-| Evaluator token | `POST <site>/api/eval/token` |
-| MCP server | `<site>/mcp` |
+| Website | https://twiggy-genie-mvwk.onrender.com |
+| Evaluator token | `POST https://twiggy-genie-mvwk.onrender.com/api/eval/token` |
+| MCP server | `https://twiggy-genie-mvwk.onrender.com/mcp` |
+
+Get a token from the live site, then send it as `Authorization: Bearer <token>` to the MCP server or the API:
+
+```bash
+curl -X POST https://twiggy-genie-mvwk.onrender.com/api/eval/token -H "Content-Type: application/json" \
+  -d '{"diet":"veg","allergens":["peanut"],"city":"Hyderabad","budget":500}'
+```
 
 ## Features
 
@@ -217,7 +224,7 @@ None are shipped, so no password is in the repository. Create one on the sign-up
 | Food photographs | Every dish, official and demo |
 | Voice | Tested with simulated speech; a real microphone has not been tested yet |
 | Restaurant map | Working, tested. Street tiles come from OpenStreetMap |
-| Public deployment | Not done |
+| Public deployment | Live on Render and Neon since 27 December 2026. All 22 live checks and 27 brief checks passed against it |
 
 ## Known limitations
 

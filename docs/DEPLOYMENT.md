@@ -1,6 +1,6 @@
 # Deployment
 
-Nothing has been deployed yet. There is no public URL.
+Live since 27 December 2026: https://twiggy-genie-mvwk.onrender.com (Render, Singapore, with the database at Neon).
 
 ## Publish the code
 
@@ -31,7 +31,7 @@ The public address, allowed origin and MCP host come from Render's own variables
 | Render gives 750 hours a month for the whole workspace | Enough for one service. Do not run a second free one beside it |
 | Neon gives 100 compute hours, about 400 hours awake | `SIMULATOR_INTERVAL_SECONDS=3600` lets it sleep. Orders still move on time, because every read brings them up to date. Do not point an uptime monitor at `/health/ready`, which wakes the database; use `/health` |
 
-These steps were rehearsed on 26 December 2026 without Docker: an empty database, the same start commands, one process, and all 22 live checks passed. The container image itself has not been built yet.
+These steps were rehearsed on 26 December 2026 without Docker: an empty database, the same start commands, one process, and all 22 live checks passed. On 27 December Render built the container image, and all 22 live checks and 27 brief checks passed against the public address.
 
 ## Docker Compose
 

@@ -40,7 +40,7 @@ export const useChat = create<ChatState>((set, get) => {
           else if (event === 'delta') { if (get().mode !== 'speaking') set({ mode: 'speaking' }); last((m) => ({ ...m, content: m.content + data.text })) }
           else if (event === 'memory') { useStore.getState().say(`Saved to your preferences: ${data.saved.join(', ')}`); void api<User>('/api/me').then(useStore.getState().setUser, () => {}) }
           else if (event === 'cards') last((m) => ({ ...m, cards: data.cards as Card[] }))
-          else if (event === 'reset') last((m) => ({ ...m, content: '', cards: [] }))
+          else if (event === 'reset') last((m) => ({ ...m, content: '', cards: data.keep_cards ? m.cards : [] }))
           else if (event === 'cart') useStore.getState().setCart(data)
           else if (event === 'card') { if (data.type === 'order' && data.data.status === 'PLACED') useStore.setState({ lastOrder: data.data }); last((m) => ({ ...m, cards: [...m.cards.filter((c) => c.type !== data.type), data as Card] })) }
           else if (event === 'error') { finished = true; last((m) => ({ ...m, streaming: false, error: data.message })) }

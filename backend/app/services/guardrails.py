@@ -195,7 +195,9 @@ def effective_constraints(user: User, cart: Cart | None = None, *, diet: str | N
                     budget=user.profile.default_budget)
     extra = [(diet, allergens, budget)]
     if cart is not None:
-        extra.append((cart.session_diet, cart.session_allergens, cart.session_budget))
+        # An allergy nobody can check belongs to the chat it was said in. Left on the cart, it would refuse every search in every later chat.
+        kept = [a for a in normalise_allergens(cart.session_allergens) if a in ALLERGEN_NAMES]
+        extra.append((cart.session_diet, kept, cart.session_budget))
     for d, a, b in extra:
         c.diet = stricter_diet(c.diet, d)
         c.allergens = sorted(set(c.allergens) | set(normalise_allergens(a)))

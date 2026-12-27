@@ -4,7 +4,7 @@ Written from the output of these commands on 26 December 2026, on Windows 11, Py
 
 | Command | Result |
 |---|---|
-| `python -m pytest tests` | 429 passed, 0 failed. Run in parts |
+| `python -m pytest tests` | 433 passed, 0 failed. Run in parts |
 | `python -m scripts.check_brief http://127.0.0.1:8001` | 27 of 27: the token contract, 15 ordering tasks and traps over MCP, and search filters, checked against the dataset files |
 | `npm test` | 72 passed, 0 failed |
 | `python -m scripts.check_live http://127.0.0.1:8001` | 22 passed, 0 failed |
@@ -63,8 +63,8 @@ Not tested: speech from a person's microphone, a deployed copy, because there is
 | `test_simulator.py` | 1 |
 | `test_spoken_requests.py` | 6 |
 | `test_website.py` | 5 |
-| `test_safety_wording.py` | 70 |
-| **Total** | **429** |
+| `test_safety_wording.py` | 74 |
+| **Total** | **433** |
 
 ## Frontend
 

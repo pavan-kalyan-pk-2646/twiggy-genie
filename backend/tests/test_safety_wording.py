@@ -96,6 +96,40 @@ def test_uncheckable_message_promises_only_what_menus_list():
     assert "shellfish" in said and not any(x in said for x in (" fish", "sesame", "mustard"))
 
 
+def test_an_uncheckable_allergy_stays_in_its_own_chat(chat):  # noqa: F811
+    g = chat()
+    g.say("order paneer tikka")
+    g.say("I'm allergic to celery")
+    assert "cannot be checked" in g.say("order dal tadka") and "cannot be checked" in g.say("yes") and g.orders() == []
+    assert "Paneer Tikka" in g.say("show my cart")
+    g.cid = None  # a new chat, with the same cart
+    assert "Dal Tadka" in g.say("show me dal tadka") and not g.errors
+
+
+def test_the_cart_still_carries_an_allergy_that_can_be_checked(chat):  # noqa: F811
+    g = chat()
+    g.say("order dal tadka")
+    g.say("I'm allergic to peanuts")
+    g.cid = None
+    assert g.c.get("/api/cart").json()["limits_applied"]["allergens"] == ["peanuts"]
+
+
+def test_dishes_a_model_made_up_are_never_the_answer(chat, rogue):  # noqa: F811
+    g = chat()
+    rogue(("search_restaurants", {"query": "paneer biryani"}), "Try these:\n\n1. Hyderabad Royal – *Mutton Biryani* ₹480 (ETA 30 min)\n2. Taj Bistro – *Chicken Biryani* ₹470 (ETA 25 min)")
+    said = g.say("show me paneer tikka")
+    assert "Hyderabad Royal" not in said and "Taj Bistro" not in said and "Paneer Tikka" in said
+
+
+def test_a_model_that_lists_real_dishes_is_left_alone(chat, rogue):  # noqa: F811
+    g = chat()
+    rogue(("search_restaurants", {"query": "paneer tikka"}), "1. **Paneer Tikka** for ₹200\n\nShall I add it?")
+    assert g.say("show me paneer tikka").startswith("1. **Paneer Tikka** for ₹200")
+    g = chat()
+    rogue(("search_restaurants", {"query": "paneer tikka"}), "- Two plates of Paneer Tikka: ₹437 in all\n- Delivery: ₹30")
+    assert g.say("show me paneer tikka").startswith("- Two plates of Paneer Tikka")
+
+
 # --- above Rs 2,000 ---
 
 def test_a_typed_yes_above_2000_is_asked_again(chat):  # noqa: F811

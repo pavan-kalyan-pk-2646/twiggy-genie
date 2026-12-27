@@ -165,6 +165,7 @@ def _option(d: dict, r: dict) -> dict:
             "category": d["category"], "diet_type": d["diet_type"], "rating": d["rating"], "restaurant_id": r["restaurant_id"], "restaurant": r["name"], "cuisines": r["cuisines"]}
 
 
+_HOUSEKEEPING = re.compile(r"\b(track|status|where|cancel|remove|delete|clear|empty|(?:show|view|see|what'?s in) (?:me )?(?:my |the )?cart)\b", re.I)
 CARD = {"search_restaurants": "results", "get_menu": "menu", "preview_order": "preview", "place_order": "order", "track_order": "order", "cancel_order": "order"}
 
 
@@ -229,13 +230,17 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
         approved = False
     # Said by the server itself, whichever model is in use.
     fixed = ""
-    if unknown := cannot_check(said.allergens):
-        approved = False
-        fixed = f"{cannot_check_message(unknown)} So I can't tell you which dishes are safe, and I won't add any in this chat. Please ask the restaurant directly."
+    if unknown := cannot_check(limits["allergens"]):
+        approved = review = False
+        ctx["pending"] = None
+        if said.allergens or not _HOUSEKEEPING.search(text):  # looking at, emptying or tracking what is already there is still fine
+            saved_one = set(unknown) - set(lim["allergens"])
+            way_out = "It is saved in your preferences, where you can change it." if saved_one else "To order without this check, start a new chat."
+            fixed = f"{cannot_check_message(unknown)} So I can't tell you which dishes are safe, and I won't add any in this chat. Please ask the restaurant directly. {way_out}"
     elif approved and not confirm and pending["needs_high_value_approval"] and not pending.get("asked_again"):
         approved, ctx["pending"] = False, {**pending, "asked_again": True}
         fixed = f"This order comes to {rs(pending['total'])}, which is above ₹2,000, so I'm asking once more before I place it. Are you sure? Say yes to order, or no to keep it in your cart."
-    if confirm or review:
+    if confirm or review or unknown:
         provider = OfflinePlanner()  # a button press has one meaning; no model gets to interpret it or word the result
     elif wants_group(text, ctx):
         provider = GroupPlanner()
@@ -295,7 +300,18 @@ def _run(user_id, text, conversation_id, confirm, started, popup=False):
                 usage.output_tokens += ev.output_tokens
         final += chunk
         if not calls:
-            break
+            if isinstance(provider, OfflinePlanner) or not _made_up(chunk, messages, ctx, cart_out):
+                break
+            log.warning("the model listed dishes no tool returned")
+            if outcome:  # the real work stands; only the words are replaced
+                final = _closing(outcome)
+                yield "reset", {"keep_cards": True}
+                yield "delta", {"text": final}
+                break
+            provider, new, cards, looked, final = OfflinePlanner(), [], [], [], ""
+            yield "reset", {}
+            yield "phase", _phase(trace, "answer_checked", "the first answer named dishes that are not on any menu, so it was thrown away")
+            continue
         if round_no == cfg.llm_max_tool_rounds:
             stop = "I'm going in circles on this one. Could you put it another way?"
             final += stop
@@ -430,6 +446,26 @@ def _recommended(looked: list[tuple[dict, dict]], text: str) -> list[dict]:
         seen.add(d["dish_id"])
         out.setdefault(r["restaurant_id"], {**r, "matching_dishes": []})["matching_dishes"].append(d)
     return list(out.values())[:8]
+
+
+_LISTED = re.compile(r"^\s*(?:\d+[.)]|[-*•])\s+(.*₹.*)$", re.M)
+_BILL_LINE = re.compile(r"^\W*(?:sub ?total|packaging|delivery|tax|gst|total|grand total|fees?|budget|to pay)\b", re.I)
+
+
+def _made_up(text: str, messages: list[dict], ctx: dict, cart: dict) -> bool:
+    """Does a reply list a priced dish that no tool returned? A line has to name a dish that was read, or a restaurant that was read with a price that was."""
+    lines = [m for m in _LISTED.findall(text) if not _BILL_LINE.search(m)]
+    if not lines:
+        return False
+    flat = lambda t: f" {' '.join(w for w in food.words(t) if w != 'and')} "  # noqa: E731
+    read = "\n".join(m["content"] for m in messages if m["role"] == "tool") + json.dumps([ctx["options"], cart], ensure_ascii=False)
+    named = lambda pattern: {flat(food.base(json.loads(f'"{n}"'))) for n in re.findall(pattern + r' "((?:[^"\\]|\\.)+)"', read)} - {"  "}  # noqa: E731
+    places = named(r'"restaurant_id": "[^"]*", "name":') | named(r'"(?:restaurant|restaurant_name)":')
+    dishes = named(r'"name":') - places
+    prices = {float(n) for n in re.findall(r'"(?:price|unit_price|line_total|total|total_for_one)": (\d+(?:\.\d+)?)', read)}
+    # A dish under its own name is real, also inside a combination with a total of its own. Otherwise a known place needs a known price beside it.
+    real = lambda t: any(n in flat(t) for n in dishes) or any(n in flat(t) for n in places) and any(float(x.replace(",", "")) in prices for x in re.findall(r"₹\s?(\d[\d,]*(?:\.\d+)?)", t))  # noqa: E731
+    return any(not real(t) for t in lines)
 
 
 def _exact_bill(named: list[dict], text: str) -> str:

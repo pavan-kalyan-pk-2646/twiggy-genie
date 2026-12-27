@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session, joinedload, selectinload
 from ..errors import DomainError
 from ..models import Cart, CartItem, Dish, Restaurant, User
 from . import catalog
-from .guardrails import Constraints, dish_violations, effective_constraints, normalise_allergens, stricter_diet
+from .guardrails import Constraints, cannot_check, cannot_check_message, dish_violations, effective_constraints, normalise_allergens, stricter_diet
 from .options import key as option_key
 from .options import unit_price, violations
 from .users import delivery_address
@@ -100,7 +100,8 @@ def tighten(cart: Cart, *, diet: str | None, allergens: list[str] | None, budget
     if diet:
         cart.session_diet = stricter_diet(cart.session_diet, diet)
     if allergens:
-        cart.session_allergens = sorted(set(cart.session_allergens or []) | set(normalise_allergens(allergens)))
+        known = set(cart.session_allergens or []) | set(normalise_allergens(allergens))
+        cart.session_allergens = sorted(known - set(cannot_check(sorted(known))))
     if budget is not None:
         cart.session_budget = budget
     if before != (cart.session_diet, list(cart.session_allergens or []), cart.session_budget):
@@ -140,6 +141,8 @@ def set_item(s: Session, user: User, dish_ref: uuid.UUID | str, quantity: int, *
     """mode="add" increases the quantity; mode="set" makes it exactly `quantity` (0 removes the dish)."""
     if mode not in ("add", "set") or not (0 if mode == "set" else 1) <= quantity <= MAX_QTY:
         raise DomainError("BAD_QUANTITY", f"Quantity must be between {0 if mode == 'set' else 1} and {MAX_QTY}.", 422)
+    if quantity and (unknown := cannot_check(normalise_allergens(allergens))):
+        raise DomainError("ALLERGEN_CANNOT_BE_CHECKED", cannot_check_message(unknown), 422)
     cart = load_cart(s, user, lock=True)
     dish = catalog.get_dish(s, dish_ref)
     if start_over and cart.items:

@@ -143,7 +143,7 @@ cd ..\frontend
 npm test
 ```
 
-Results on 26 December 2026: 429 backend tests, 72 frontend tests, 22 live checks and 27 checks against the brief, all passing.
+Results on 26 December 2026: 433 backend tests, 72 frontend tests, 22 live checks and 27 checks against the brief, all passing.
 
 | Required test | Where |
 |---|---|

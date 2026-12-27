@@ -30,6 +30,7 @@ function Said({ text }: { text: string }) {
 
 const DOING: Record<string, [string, string]> = {
   understand_request: ['Understanding your request', 'Understood your request'], check_preferences: ['Checking your preferences', 'Checked your preferences'], compare_options: ['Comparing food options', 'Compared food options'], split_request: ['Splitting your request into dishes', 'Split your request into dishes'],
+  answer_checked: ['Checking the answer against the menus', 'Checked the answer against the menus'],
   model_unavailable: ['Switching to the built-in planner', 'Answered by the built-in planner'],
   search_restaurants: ['Searching restaurants', 'Searched restaurants'], get_menu: ['Exploring menus', 'Explored the menu'], add_to_cart: ['Updating your cart', 'Updated your cart'], view_cart: ['Looking at your cart', 'Looked at your cart'],
   preview_order: ['Preparing your bill', 'Prepared your bill'], place_order: ['Placing the order', 'Placed the order'], track_order: ['Finding your order', 'Found your order'], cancel_order: ['Cancelling the order', 'Cancelled the order'],

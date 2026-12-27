@@ -15,7 +15,9 @@ Written from the output of these commands on 26 December 2026, on Windows 11, Py
 
 On 27 December 2026 `check_live` (22 of 22) and `check_brief` (27 of 27) also passed against https://twiggy-genie-mvwk.onrender.com, and a full order was placed there through Genie.
 
-Not tested: speech from a person's microphone, and all 40 intents on a language model: eight were tried on Groq's free plan, and seven passed.
+The author also spoke to Genie with a real microphone, and used the site on a phone. These were manual checks.
+
+Not tested: all 40 intents on a language model. Eight were tried on Groq's free plan, and seven passed.
 
 ## Live checks
 

@@ -41,7 +41,7 @@ Audited on 26 December 2026 against the project brief. PASS means a test or comm
 | 5S.2 | A dish not sold is said so, with only similar dishes offered | FAIL: 147 of 294 | PASS: 294 of 294 | as 5S.1 |
 | 5S.3 | Limits in a search: price, diet, allergens | Not tested | PASS | `test_a_sentence_in_the_search_box_keeps_its_limits`, `test_limits_of_the_customer_hold_in_every_search` |
 | 5S.4 | Voice: permission, errors, unclear speech, same agent as typing | PARTIAL | PASS with a simulated recogniser | `voice.test.tsx`, `test_spoken_requests.py` |
-| 5S.5 | Voice: a person speaking into a real microphone | Not tested | **BLOCKED** | Needs a person. In real Chrome the microphone opened and silence was reported correctly |
+| 5S.5 | Voice: a person speaking into a real microphone | Not tested | PASS | Tried by the author on 27 December 2026. A manual check, not an automated one |
 | 5S.6 | One photo per dish id, the same on every page | FAIL: chosen by name in the browser | PASS | `test_photos.py`, `photos.test.tsx`, [report](../test-results/images/report.md) |
 | **6** | **Guardrails, on the server** | | | |
 | 6.1 | Diet and allergens | PASS | PASS | `test_guardrails.py`, `test_commerce.py` |

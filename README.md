@@ -222,7 +222,7 @@ None are shipped, so no password is in the repository. Create one on the sign-up
 | Genie with the rule-based planner | Working, tested on all 40 official intents |
 | Genie with a language model | Working with Groq; eight official intents tried, seven passed, one cut off by the free plan's daily limit |
 | Food photographs | Every dish, official and demo |
-| Voice | Tested with simulated speech; a real microphone has not been tested yet |
+| Voice | Working. Tested with simulated speech, and by the author with a real microphone on 27 December 2026 |
 | Restaurant map | Working, tested. Street tiles come from OpenStreetMap |
 | Public deployment | Live on Render and Neon since 27 December 2026. All 22 live checks and 27 brief checks passed against it |
 
